@@ -2626,7 +2626,7 @@
     </table:table-row>
     <table:table-row table:style-name="Таблица1.1">
      <table:table-cell table:style-name="Таблица1.A2" office:value-type="string">
-      <text:p text:style-name="P18">Vladimir Bashev</text:p>
+      <text:p text:style-name="P18">Vladimir N. Bashev</text:p>
      </table:table-cell>
      <table:table-cell table:style-name="Таблица1.B2" office:value-type="string">
       <text:p text:style-name="P19">PeerF</text:p>
