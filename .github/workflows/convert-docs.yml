@@ -29,60 +29,54 @@ jobs:
       with:
         fetch-depth: 50  # Needed for state-based git diff comparisons
 
-    - name: Verify pre-built environment
+    - name: Verify environment and install DocExport extension
       run: |
         echo "=== VERIFYING PRE-BUILT ENVIRONMENT ==="
         echo "🔍 LibreOffice version:"
         soffice --version
         echo "🔍 Python version:"
         python3 --version
-        
-        echo "🔍 Checking DocExport extension..."
-        ext_count=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | grep -i docexport | wc -l)
-        echo "   Found $ext_count DocExport extension package(s)"
-        
-        if [ $ext_count -eq 0 ]; then
-          echo "❌ ERROR: DocExport extension not found"
+
+        echo "🔍 Installing DocExport extension from the repository checkout..."
+        if [ ! -f ".github/workflows/DocExport.oxt" ]; then
+          echo "❌ ERROR: .github/workflows/DocExport.oxt not found"
           exit 1
-        elif [ $ext_count -gt 1 ]; then
-          echo "⚠️  WARNING: Multiple DocExport extensions detected ($ext_count instances)"
-          echo "🧹 Attempting to clean up duplicate extensions..."
-          
-          # List all extensions for debugging
-          echo "📋 Current extensions:"
-          unopkg list --shared 2>/dev/null | head -20
-          
-          # Try to remove by identifier
-          echo "🗑️  Removing all DocExport instances..."
-          unopkg remove --shared org.openoffice.legacy.DocExport.oxt 2>/dev/null || true
-          sleep 2
-          
-          # Check if removal worked
-          remaining=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | grep -i docexport | wc -l)
-          echo "   Extension packages remaining after removal: $remaining"
-          
-          if [ $remaining -gt 0 ]; then
-            echo "⚠️  WARNING: Could not remove all duplicate extensions"
-            echo "⚠️  Proceeding anyway - conversion script will provide detailed diagnostics"
-          else
-            # Reinstall single instance
-            echo "📦 Reinstalling DocExport extension..."
-            if [ -f ".github/workflows/DocExport.oxt" ]; then
-              unopkg add --shared .github/workflows/DocExport.oxt
-              new_count=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | grep -i docexport | wc -l)
-              echo "   Extension packages after reinstall: $new_count"
-              
-              if [ $new_count -eq 1 ]; then
-                echo "✓ Successfully cleaned up and reinstalled extension"
-              else
-                echo "⚠️  WARNING: Unexpected extension count after reinstall: $new_count"
-              fi
-            fi
-          fi
-        else
-          echo "✓ DocExport extension found (single instance)"
         fi
-        
+
+        # Always install the extension that is checked out with this workflow.
+        # The container image can lag behind DocExport.oxt changes; using the
+        # repository copy guarantees the converter (including image export
+        # fixes) matches the source tree without waiting for a container rebuild.
+        existing_extensions=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | \
+          grep -i docexport | sed 's/^Identifier: //' || true)
+        if [ -n "$existing_extensions" ]; then
+          printf '%s\n' "$existing_extensions" | while IFS= read -r ext_id; do
+            echo "   Removing existing extension: $ext_id"
+            unopkg remove --shared "$ext_id" 2>/dev/null || true
+          done
+        fi
+
+        # Discard stale unpacked copies from the shared package cache.
+        soffice_program_dir=$(dirname "$(readlink -f "$(command -v soffice)")")
+        shared_cache_dir="$soffice_program_dir/../share/uno_packages/cache"
+        if [ -d "$shared_cache_dir" ]; then
+          rm -rf "$shared_cache_dir"/* 2>/dev/null || true
+        fi
+
+        if ! unopkg add --shared .github/workflows/DocExport.oxt; then
+          echo "❌ ERROR: Failed to install DocExport extension"
+          exit 1
+        fi
+
+        ext_count=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | grep -i docexport | wc -l)
+        echo "   Installed DocExport extension package(s): $ext_count"
+        if [ "$ext_count" -ne 1 ]; then
+          echo "❌ ERROR: Expected exactly one DocExport extension, found $ext_count"
+          unopkg list --shared 2>/dev/null | head -20
+          exit 1
+        fi
+
+        echo "✓ DocExport extension installed from repository"
         echo "✅ Environment verification complete"
 
     - name: Load Conversion State
@@ -448,6 +442,25 @@ jobs:
         echo "=== CLEANING MARKDOWN FILES ==="
         python3 .github/workflows/clean_markdown.py converted_docs/
         echo "=== MARKDOWN CLEANUP COMPLETE ==="
+
+    - name: Normalize Image Extensions
+      if: steps.changed-files.outputs.any_changed == 'true'
+      run: |
+        echo "=== NORMALIZING IMAGE EXTENSIONS ==="
+        # Defensive post-processing for exporters that write SVG/JPEG bytes to
+        # a file named after the graphic object (for example "Figure1.png").
+        # Renames the file and updates the generated Markdown references.
+        python3 .github/workflows/normalize_image_extensions.py converted_docs/
+        echo "=== IMAGE EXTENSION NORMALIZATION COMPLETE ==="
+
+    - name: Validate Image Extensions
+      if: steps.changed-files.outputs.any_changed == 'true'
+      run: |
+        echo "=== VALIDATING IMAGE EXTENSIONS ==="
+        # Fail before deployment if any image type could not be reconciled with
+        # its extension; publishing broken figures is worse than failing CI.
+        python3 .github/workflows/normalize_image_extensions.py converted_docs/ --check
+        echo "=== IMAGE EXTENSION VALIDATION COMPLETE ==="
 
     - name: Update Conversion State
       id: update-state

@@ -1,0 +1,73 @@
+name: Test Image Export
+
+on:
+  pull_request:
+    paths:
+      - 'components/87DCE41D006D4F4685F6401FB5E63D50/**'
+      - 'tests/**'
+      - '.github/workflows/DocExport.oxt'
+      - '.github/workflows/Dockerfile'
+      - '.github/workflows/build-container.yml'
+      - '.github/workflows/convert-docs.yml'
+      - '.github/workflows/normalize_image_extensions.py'
+      - '.github/workflows/test-image-export.yml'
+  push:
+    branches: [ main, dev ]
+    paths:
+      - 'components/87DCE41D006D4F4685F6401FB5E63D50/**'
+      - 'tests/**'
+      - '.github/workflows/DocExport.oxt'
+      - '.github/workflows/Dockerfile'
+      - '.github/workflows/build-container.yml'
+      - '.github/workflows/convert-docs.yml'
+      - '.github/workflows/normalize_image_extensions.py'
+      - '.github/workflows/test-image-export.yml'
+  workflow_dispatch:
+
+jobs:
+  test-image-export:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/${{ github.repository_owner }}/ecodocs-libreoffice:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+    - name: Checkout source
+      uses: actions/checkout@v4
+
+    - name: Install DocExport extension from repository
+      run: |
+        echo "=== INSTALLING DOCEXPORT EXTENSION FROM REPOSITORY ==="
+        existing_extensions=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | \
+          grep -i docexport | sed 's/^Identifier: //' || true)
+        if [ -n "$existing_extensions" ]; then
+          printf '%s\n' "$existing_extensions" | while IFS= read -r ext_id; do
+            echo "Removing existing extension: $ext_id"
+            unopkg remove --shared "$ext_id" 2>/dev/null || true
+          done
+        fi
+
+        soffice_program_dir=$(dirname "$(readlink -f "$(command -v soffice)")")
+        shared_cache_dir="$soffice_program_dir/../share/uno_packages/cache"
+        if [ -d "$shared_cache_dir" ]; then
+          rm -rf "$shared_cache_dir"/* 2>/dev/null || true
+        fi
+
+        unopkg add --shared .github/workflows/DocExport.oxt
+        ext_count=$(unopkg list --shared 2>/dev/null | grep "^Identifier:" | grep -i docexport | wc -l)
+        echo "Installed DocExport extension package(s): $ext_count"
+        if [ "$ext_count" -ne 1 ]; then
+          echo "❌ ERROR: Expected exactly one DocExport extension, found $ext_count"
+          exit 1
+        fi
+
+    - name: Run unit tests
+      run: python3 -m unittest discover -s tests -v
+
+    - name: Convert regression fixtures and validate image types
+      run: bash tests/regression_image_export.sh

@@ -21,6 +21,7 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 - **`.github/workflows/create_metadata.py`**: Adds VitePress-compatible frontmatter
 - **`.github/workflows/update_state.py`**: Manages conversion state tracking
 - **`.github/workflows/generate_registry.py`**: Generates USPD document registry
+- **`.github/workflows/normalize_image_extensions.py`**: Repairs and validates image extensions against file content
 - **`.github/workflows/DocExport.oxt`**: LibreOffice extension for ODT→Markdown conversion
 
 ### Workflow Sequence
@@ -28,9 +29,14 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 2. **Change Detection**: Identifies modified FODT files since last successful run
 3. **Language Detection**: Analyzes filename prefixes to determine target language directory
 4. **Conversion**: Processes files through direct FODT/ODT→Markdown pipeline
-5. **State Update**: Creates new state file with success/failure tracking
-6. **Deployment**: Copies markdown files to language-specific directories and updates state
-7. **Registry Generation**: Creates USPD_REGISTRY.md from all deployed markdown files
+5. **Image Extension Normalization**: Renames images whose extension does not match their content and updates Markdown references
+6. **State Update**: Creates new state file with success/failure tracking
+7. **Deployment**: Copies markdown files to language-specific directories and updates state
+8. **Registry Generation**: Creates USPD_REGISTRY.md from all deployed markdown files
+
+The conversion job always installs `.github/workflows/DocExport.oxt` from the
+checkout before converting, so the exporter used in CI matches the source tree
+even if the pre-built container image lags behind extension changes.
 
 ### Conversion Pipeline
 1. **Direct Processing**: LibreOffice DocExport extension handles both .fodt and .odt files directly
@@ -39,6 +45,41 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 4. **UTF-8 Encoding**: Python-based encoding normalization
 5. **Metadata Addition**: VitePress frontmatter injection with CID-based renaming
 6. **Image Handling**: Automatic extraction to `img_filename/` folders
+7. **Image Extension Normalization**: Verifies magic bytes/SVG content and repairs extensions before deployment
+
+### Image Extension Handling
+
+LibreOffice reports embedded drawings with their original MIME type (for
+example `image/svg+xml`). A file named after the graphic object
+(`Рисунок1.png`) can therefore contain SVG bytes. VitePress trusts the
+extension, serves the file as `image/png`, and the browser fails to render it
+(issue #6).
+
+Two layers keep the exported files consistent:
+
+1. **Exporter** (`DocExport.oxt`, `DocView.xba`): chooses the output extension
+   from `Graphic.MimeType`, falls back to the original file name, and replaces
+   incorrect existing extensions. SVG content is written as `.svg`.
+2. **Workflow guard** (`normalize_image_extensions.py`): scans
+   `converted_docs/` after conversion, renames any remaining mismatched image,
+   updates the generated Markdown references, and then validates the result. CI
+   fails before deployment if a mismatch cannot be repaired.
+
+The regression test in `tests/regression_image_export.sh` converts
+`components/87DCE41D006D4F4685F6401FB5E63D50` (the Eco.JSON1 source documents)
+and asserts that every extracted figure has a content-matching extension and
+that every Markdown reference resolves. It runs in the
+`.github/workflows/test-image-export.yml` workflow.
+
+To inspect or validate a converted tree locally:
+
+```bash
+# Repair mismatches in place
+python3 .github/workflows/normalize_image_extensions.py converted_docs/
+
+# Validate only (non-zero exit code on mismatch)
+python3 .github/workflows/normalize_image_extensions.py converted_docs/ --check
+```
 
 ### Language Detection Mechanism
 
