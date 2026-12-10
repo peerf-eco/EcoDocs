@@ -97,14 +97,49 @@ ECO.Component.fodt     # No prefix match → en (default)
 ## Container Environment
 
 **Pre-built Container**: `ghcr.io/{repository}/ecodocs-libreoffice:latest`
-- Ubuntu 22.04 with LibreOffice pre-installed
-- DocExport.oxt extension (shared and user contexts)
-- Python 3 with required packages
+- Ubuntu 22.04 with the latest stable LibreOffice Writer from The Document Foundation
+  (currently 26.8.3, installed under `/opt/libreoffice26.8`)
+- DocExport.oxt extension installed in the shared UNO context (provides the
+  `ExportDir` macro used by `convert_docs_extension.sh`)
+- Python 3 with required packages, plus fonts for Word-compatible layout
 - Fast startup (~30 seconds vs ~5 minutes installation)
 
 **Container Build**: Manual trigger via `build-container.yml` workflow
+```bash
+gh workflow run build-container.yml
+```
 - Rebuilds when Dockerfile or DocExport.oxt changes
 - Uses GitHub Container Registry with layer caching
+- Pushes a single-platform, single-manifest image (`provenance: false`).
+  Older builds used Buildx provenance, which adds untagged child manifests to
+  the OCI index. If those children are deleted while the tagged index remains,
+  the tag points at a missing image (Docker error:
+  `content at .../manifests/sha256:... not found`). Do **not** delete untagged
+  versions of this GHCR package.
+- To upgrade LibreOffice, bump `LIBREOFFICE_VERSION` and `LIBREOFFICE_SERIES`
+  in `.github/workflows/Dockerfile`, then run the build workflow.
+- **Visibility**: the GHCR package is currently **private**, so pulls require
+  authentication (the workflow supplies `GITHUB_TOKEN`). GitHub no longer
+  exposes package-visibility changes through its REST API; to allow anonymous
+  pulls, change it in the package settings:
+  `https://github.com/orgs/peerf-eco/packages/container/ecodocs-libreoffice/settings`
+  → **Danger Zone** → **Change visibility** → **Public**.
+
+### Container Image Recovery (2026-12-10)
+
+- **Symptom**: `convert-and-sync` failed during *Initialize containers* with
+  `content at .../manifests/sha256:d542a34e... not found`.
+- **Cause**: `:latest` still pointed to an old OCI index
+  (`sha256:18895437...`), but the platform image and attestation child
+  manifests referenced by that index had been deleted. The index was dangling.
+- **Fix**: rebuilt the image with LibreOffice **26.8.3.1** (latest stable from
+  The Document Foundation) and the existing `DocExport.oxt`; pushed it as a
+  single image manifest with `provenance: false`; re-ran the failed workflow
+  successfully.
+- **Cleanup**: removed the broken version/tag
+  `ghcr.io/peerf-eco/ecodocs-libreoffice:bbd3e02b3c5bf509844a52dff01723c971c1d9ee`
+  (digest `sha256:18895437...`). The current tags are `latest` and
+  `lo-26.8.3`, both pointing to the same image manifest.
 
 ## Key Technical Insights
 
