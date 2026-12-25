@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .container-uk { fill: #f2f2f2; stroke: #111111; stroke-width: 2; stroke-dasharray: 6,3; }
+      .box-app { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-sys { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-hal { fill: #bfbfbf; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- A4 绘图边框 -->
+  <rect x="2" y="2" width="636" height="326" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Unikernel Application 单一镜像的外层容器 -->
+  <rect x="20" y="14" width="600" height="236" rx="4" class="container-uk"/>
+  <text x="320" y="33" text-anchor="middle" class="title">Unikernel Application（单一静态镜像 .elf / .bin / .hex）</text>
+
+  <!-- 应用逻辑层 -->
+  <rect x="34" y="44" width="572" height="44" rx="3" class="box-app"/>
+  <text x="320" y="63" text-anchor="middle" class="title">应用逻辑与 Eco.Framework 组件</text>
+  <text x="320" y="78" text-anchor="middle" class="sublabel">在单一地址空间中通过虚函数表指针（pVTbl）直接调用方法</text>
+
+  <!-- 系统组件层（2 行，每行 2 块） -->
+  <rect x="34" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="114" text-anchor="middle" class="title">接口总线（Eco.InterfaceBus1）</text>
+  <text x="174" y="129" text-anchor="middle" class="sublabel">静态组件工厂注册表</text>
+
+  <rect x="326" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="114" text-anchor="middle" class="title">内存管理器（Eco.MemoryManager1）</text>
+  <text x="466" y="129" text-anchor="middle" class="sublabel">静态池与堆管理</text>
+
+  <rect x="34" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="162" text-anchor="middle" class="title">任务调度器</text>
+  <text x="174" y="177" text-anchor="middle" class="sublabel">协作式或抢占式多任务</text>
+
+  <rect x="326" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="162" text-anchor="middle" class="title">中断（IRQ）与系统定时器</text>
+  <text x="466" y="177" text-anchor="middle" class="sublabel">硬件事件处理与时间片</text>
+
+  <!-- 驱动与 HAL 层 -->
+  <rect x="34" y="194" width="572" height="46" rx="3" class="box-hal"/>
+  <text x="320" y="213" text-anchor="middle" class="title">外设驱动组件与 HAL 层（Bare-Metal）</text>
+  <text x="320" y="229" text-anchor="middle" class="sublabel">直接访问寄存器与控制器：UART、SPI、I2C、CAN、GPIO、DMA、ADC/DAC</text>
+
+  <!-- 硬件 / 模拟器 / 仿真器层 -->
+  <rect x="20" y="262" width="600" height="52" rx="3" class="box-hw"/>
+  <text x="320" y="284" text-anchor="middle" class="hw-text">裸机（Bare-Metal）、模拟器与仿真器</text>
+  <text x="320" y="301" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">微控制器（AVR、ARM Cortex-M、RISC-V）  |  单板计算机（Lichee RV、Raspberry Pi）  |  仿真器（QEMU 等）</text>
+</svg>

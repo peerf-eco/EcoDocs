@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="395" viewBox="0 0 640 395">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .box-client { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-syslib { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-env { fill: #efefef; stroke: #111111; stroke-width: 1.5; }
+      .box-comp { fill: #ffffff; stroke: #111111; stroke-width: 1.2; }
+      .box-bridge { fill: #ffffff; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 4,2; }
+      .box-osal { fill: #cccccc; stroke: #111111; stroke-width: 1.5; }
+      .box-os { fill: #b8b8b8; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- A4 绘图边框 -->
+  <rect x="2" y="2" width="636" height="391" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- 左列：客户端及其系统库 Eco.System1 -->
+  <rect x="20" y="14" width="185" height="106" rx="3" class="box-client"/>
+  <text x="112" y="36" text-anchor="middle" class="title">客户端 / 应用程序</text>
+  <text x="112" y="54" text-anchor="middle" class="sublabel">程序入口点</text>
+  <text x="112" y="69" text-anchor="middle" class="sublabel">（语言无关；</text>
+  <text x="112" y="83" text-anchor="middle" class="sublabel">例如：C（C89）/ C++）</text>
+
+  <rect x="20" y="126" width="185" height="68" rx="3" class="box-syslib"/>
+  <text x="112" y="145" text-anchor="middle" class="title">Eco.System1 库</text>
+  <text x="112" y="160" text-anchor="middle" class="sublabel">（仅供客户端使用）</text>
+  <text x="112" y="174" text-anchor="middle" class="sublabel">OS 代际、总线启动</text>
+  <text x="112" y="187" text-anchor="middle" class="sublabel">与组件加载</text>
+
+  <!-- 右侧块：Eco.Framework 组件环境 -->
+  <rect x="216" y="14" width="404" height="180" rx="3" class="box-env"/>
+  <text x="418" y="33" text-anchor="middle" class="title">Eco.Framework 组件环境</text>
+  <text x="418" y="47" text-anchor="middle" class="sublabel">统一 ACOM 接口（不在 Eco.System1 中编译）</text>
+
+  <!-- 应用组件与桥接组件 -->
+  <rect x="226" y="56" width="187" height="44" rx="2" class="box-comp"/>
+  <text x="319" y="74" text-anchor="middle" class="label" style="font-weight:bold;">应用组件</text>
+  <text x="319" y="89" text-anchor="middle" class="sublabel">业务逻辑、算法、UI</text>
+
+  <rect x="423" y="56" width="187" height="44" rx="2" class="box-bridge"/>
+  <text x="516" y="74" text-anchor="middle" class="label" style="font-weight:bold;">桥接组件</text>
+  <text x="516" y="89" text-anchor="middle" class="sublabel">Python、Java（字节码）、JS 等</text>
+
+  <!-- Eco.Framework 系统组件（2×2） -->
+  <rect x="226" y="106" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="319" y="121" text-anchor="middle" class="label" style="font-weight:bold;">接口总线</text>
+  <text x="319" y="135" text-anchor="middle" class="sublabel">IEcoInterfaceBus1（注册/搜索）</text>
+
+  <rect x="423" y="106" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="516" y="121" text-anchor="middle" class="label" style="font-weight:bold;">内存管理器</text>
+  <text x="516" y="135" text-anchor="middle" class="sublabel">IEcoMemoryManager1（池）</text>
+
+  <rect x="226" y="148" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="319" y="163" text-anchor="middle" class="label" style="font-weight:bold;">文件管理器</text>
+  <text x="319" y="177" text-anchor="middle" class="sublabel">IEcoFileSystem1（文件系统操作）</text>
+
+  <rect x="423" y="148" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="516" y="163" text-anchor="middle" class="label" style="font-weight:bold;">设备管理器</text>
+  <text x="516" y="177" text-anchor="middle" class="sublabel">IEcoDeviceManager1（设备树）</text>
+
+  <!-- 第 3 层：OSAL 适配器 -->
+  <rect x="20" y="204" width="600" height="42" rx="3" class="box-osal"/>
+  <text x="320" y="222" text-anchor="middle" class="title">OSAL——操作系统抽象层（平台适配器）</text>
+  <text x="320" y="237" text-anchor="middle" class="sublabel">将统一的 ACOM 调用转换为原生系统调用（WinAPI / POSIX / Cocoa / NDK）</text>
+
+  <!-- 第 4 层：宿主操作系统 -->
+  <rect x="20" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="76" y="280" text-anchor="middle" class="title">Windows</text>
+  <text x="76" y="296" text-anchor="middle" class="sublabel">Win32 / NT</text>
+
+  <rect x="142" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="198" y="280" text-anchor="middle" class="title">Linux</text>
+  <text x="198" y="296" text-anchor="middle" class="sublabel">GNU / POSIX</text>
+
+  <rect x="264" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="320" y="280" text-anchor="middle" class="title">macOS X</text>
+  <text x="320" y="296" text-anchor="middle" class="sublabel">Darwin / BSD</text>
+
+  <rect x="386" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="442" y="280" text-anchor="middle" class="title">iOS</text>
+  <text x="442" y="296" text-anchor="middle" class="sublabel">XNU / Cocoa</text>
+
+  <rect x="508" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="564" y="280" text-anchor="middle" class="title">Android</text>
+  <text x="564" y="296" text-anchor="middle" class="sublabel">Linux / Bionic</text>
+
+  <!-- 第 5 层：硬件 -->
+  <rect x="20" y="320" width="600" height="56" rx="3" class="box-hw"/>
+  <text x="320" y="344" text-anchor="middle" class="hw-text">硬件</text>
+  <text x="320" y="362" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">架构：x86、x86-64、ARM、AArch64、RISC-V、MIPS</text>
+</svg>

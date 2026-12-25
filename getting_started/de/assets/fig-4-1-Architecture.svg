@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="365" viewBox="0 0 640 365">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #333333; }
+      .box-client { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-iid { fill: #e6e6e6; stroke: #111111; stroke-width: 1.6; }
+      .box-impl { fill: #f4f4f4; stroke: #111111; stroke-width: 1.3; }
+      .box-simd { fill: #ffffff; stroke: #111111; stroke-width: 1.1; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.4; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: bold; fill: #ffffff; }
+      .hw-sub { font-family: Arial, Helvetica, sans-serif; font-size: 9px; fill: #eeeeee; }
+      .arrow { stroke: #111111; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- A4-Zeichnungsrahmen -->
+  <rect x="2" y="2" width="636" height="361" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Ebene 1: Client -->
+  <rect x="20" y="14" width="600" height="44" rx="3" class="box-client"/>
+  <text x="320" y="33" text-anchor="middle" class="title">Clientanwendung (einzelnes Binary und Quellcode)</text>
+  <text x="320" y="49" text-anchor="middle" class="sublabel">Ruft pMath-&gt;pVTbl-&gt;VectorAdd(pMath, a, b, out, count) auf — weiß nicht, auf welcher Hardware die Berechnung läuft</text>
+
+  <!-- Ebene 2: Einzelner IID-Vertrag -->
+  <rect x="110" y="72" width="420" height="42" rx="3" class="box-iid"/>
+  <text x="320" y="90" text-anchor="middle" class="title">Einzelner ACOM-Vertrag: IEcoVectorMath1 (IID)</text>
+  <text x="320" y="105" text-anchor="middle" class="sublabel">Konkrete Implementierung (CID), ausgewählt über den Schnittstellenbus (IEcoInterfaceBus1)</text>
+
+  <line x1="320" y1="58" x2="320" y2="72" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Ebene 3: Drei Implementierungszweige -->
+  <!-- Spalte 1: Universelles C89 -->
+  <rect x="20" y="134" width="184" height="142" rx="3" class="box-impl"/>
+  <text x="112" y="153" text-anchor="middle" class="title">1. Universell</text>
+  <text x="112" y="168" text-anchor="middle" class="label" style="font-weight:bold;">(Portables C89)</text>
+  <rect x="30" y="178" width="164" height="88" rx="2" class="box-simd"/>
+  <text x="112" y="196" text-anchor="middle" class="sublabel" style="font-weight:bold;">Reiner C-Standard (C89)</text>
+  <text x="112" y="212" text-anchor="middle" class="sublabel">Portabilität durch</text>
+  <text x="112" y="225" text-anchor="middle" class="sublabel">einen Compiler für jede</text>
+  <text x="112" y="238" text-anchor="middle" class="sublabel">Zielplattform</text>
+  <text x="112" y="255" text-anchor="middle" class="sublabel">(Referenz / Fallback)</text>
+
+  <!-- Spalte 2: Vektorisierte SIMD -->
+  <rect x="218" y="134" width="204" height="142" rx="3" class="box-impl"/>
+  <text x="320" y="153" text-anchor="middle" class="title">2. SIMD-Optimierung</text>
+  <text x="320" y="168" text-anchor="middle" class="label" style="font-weight:bold;">(Für die CPU-Architektur)</text>
+
+  <rect x="228" y="178" width="184" height="26" rx="2" class="box-simd"/>
+  <text x="320" y="195" text-anchor="middle" class="sublabel"><tspan font-weight="bold">x86-64:</tspan> SSE / AVX2 / AVX-512</text>
+
+  <rect x="228" y="209" width="184" height="26" rx="2" class="box-simd"/>
+  <text x="320" y="226" text-anchor="middle" class="sublabel"><tspan font-weight="bold">ARM / AArch64:</tspan> NEON / SVE</text>
+
+  <rect x="228" y="240" width="184" height="26" rx="2" class="box-simd"/>
+  <text x="320" y="257" text-anchor="middle" class="sublabel"><tspan font-weight="bold">RISC-V:</tspan> Vector Ext (RVV)</text>
+
+  <!-- Spalte 3: Hardwarebeschleuniger -->
+  <rect x="436" y="134" width="184" height="142" rx="3" class="box-impl"/>
+  <text x="528" y="153" text-anchor="middle" class="title">3. Hardware</text>
+  <text x="528" y="168" text-anchor="middle" class="label" style="font-weight:bold;">(Spezialisierte Beschleuniger)</text>
+
+  <rect x="446" y="178" width="164" height="26" rx="2" class="box-simd"/>
+  <text x="528" y="195" text-anchor="middle" class="sublabel"><tspan font-weight="bold">GPU:</tspan> Vulkan / OpenCL / CUDA</text>
+
+  <rect x="446" y="209" width="164" height="26" rx="2" class="box-simd"/>
+  <text x="528" y="226" text-anchor="middle" class="sublabel"><tspan font-weight="bold">NPU / KPU:</tspan> Tensor-Kerne</text>
+
+  <rect x="446" y="240" width="164" height="26" rx="2" class="box-simd"/>
+  <text x="528" y="257" text-anchor="middle" class="sublabel"><tspan font-weight="bold">DSP / FPGA:</tspan> Koprozessoren</text>
+
+  <!-- Pfeile vom IID zu 3 Implementierungen -->
+  <line x1="220" y1="114" x2="112" y2="134" class="arrow" marker-end="url(#arr)"/>
+  <line x1="320" y1="114" x2="320" y2="134" class="arrow" marker-end="url(#arr)"/>
+  <line x1="420" y1="114" x2="528" y2="134" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Ebene 4: Hardware-Ausführung -->
+  <rect x="20" y="292" width="184" height="54" rx="3" class="box-hw"/>
+  <text x="112" y="314" text-anchor="middle" class="hw-text">Jede CPU / MCU</text>
+  <text x="112" y="330" text-anchor="middle" class="hw-sub">Skalare Ausführung (1 Op./Zyklus)</text>
+
+  <rect x="218" y="292" width="204" height="54" rx="3" class="box-hw"/>
+  <text x="320" y="314" text-anchor="middle" class="hw-text">CPU-Vektorregister</text>
+  <text x="320" y="330" text-anchor="middle" class="hw-sub">4..16 Elemente parallel pro Zyklus</text>
+
+  <rect x="436" y="292" width="184" height="54" rx="3" class="box-hw"/>
+  <text x="528" y="314" text-anchor="middle" class="hw-text">Rechenkerne</text>
+  <text x="528" y="330" text-anchor="middle" class="hw-sub">Massive Parallelität und DMA</text>
+
+  <!-- Pfeile Implementierung -> Hardware -->
+  <line x1="112" y1="276" x2="112" y2="292" class="arrow" marker-end="url(#arr)"/>
+  <line x1="320" y1="276" x2="320" y2="292" class="arrow" marker-end="url(#arr)"/>
+  <line x1="528" y1="276" x2="528" y2="292" class="arrow" marker-end="url(#arr)"/>
+</svg>

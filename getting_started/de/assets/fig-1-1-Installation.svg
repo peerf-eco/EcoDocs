@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="315" viewBox="0 0 640 315">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #333333; }
+      .mono { font-family: "Courier New", Courier, monospace; font-size: 10px; font-weight: bold; fill: #111111; }
+      .col { fill: #f4f4f4; stroke: #111111; stroke-width: 1.5; }
+      .item { fill: #ffffff; stroke: #111111; stroke-width: 1.1; }
+      .header-dark { fill: #4d4d4d; stroke: #111111; stroke-width: 1.3; }
+      .header-text { font-family: "Courier New", Courier, monospace; font-size: 11px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- A4-Zeichnungsrahmen -->
+  <rect x="2" y="2" width="636" height="311" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <text x="320" y="23" text-anchor="middle" class="title">Organisation der Dateistruktur und Umgebungsvariablen der Eco-Plattform</text>
+
+  <!-- Spalte 1: ECO_TOOLCHAIN -->
+  <rect x="16" y="38" width="196" height="260" rx="4" class="col"/>
+  <rect x="24" y="46" width="180" height="34" rx="2" class="header-dark"/>
+  <text x="114" y="61" text-anchor="middle" class="header-text">ECO_TOOLCHAIN</text>
+  <text x="114" y="74" text-anchor="middle" class="sublabel" style="fill:#eeeeee;">Toolchains</text>
+
+  <rect x="24" y="88" width="180" height="44" rx="2" class="item"/>
+  <text x="114" y="104" text-anchor="middle" class="mono">eco-*-gcc-13.2.0-*/</text>
+  <text x="114" y="119" text-anchor="middle" class="sublabel">GCC-Cross-Compiler</text>
+
+  <rect x="24" y="138" width="180" height="38" rx="2" class="item"/>
+  <text x="114" y="153" text-anchor="middle" class="mono">eco-gnu-make-4.4.1-*/</text>
+  <text x="114" y="167" text-anchor="middle" class="sublabel">Build-System GNU Make</text>
+
+  <rect x="24" y="182" width="180" height="48" rx="2" class="item"/>
+  <text x="114" y="198" text-anchor="middle" class="mono">eco-qemu / openocd /</text>
+  <text x="114" y="210" text-anchor="middle" class="mono">avrdude / esptool</text>
+  <text x="114" y="223" text-anchor="middle" class="sublabel">Emulation, Debugging, Flashen</text>
+
+  <rect x="24" y="236" width="180" height="52" rx="2" class="item"/>
+  <text x="114" y="252" text-anchor="middle" class="mono">eco-cli / FPGA tools</text>
+  <text x="114" y="266" text-anchor="middle" class="sublabel">Paketmanager und FPGAs</text>
+  <text x="114" y="279" text-anchor="middle" class="sublabel">(Yosys, nextpnr, Verilator)</text>
+
+  <!-- Spalte 2: ECO_FRAMEWORK -->
+  <rect x="222" y="38" width="196" height="260" rx="4" class="col"/>
+  <rect x="230" y="46" width="180" height="34" rx="2" class="header-dark"/>
+  <text x="320" y="61" text-anchor="middle" class="header-text">ECO_FRAMEWORK</text>
+  <text x="320" y="74" text-anchor="middle" class="sublabel" style="fill:#eeeeee;">Entwicklungsumgebung (DEVKIT)</text>
+
+  <rect x="230" y="88" width="180" height="36" rx="2" class="item"/>
+  <text x="320" y="103" text-anchor="middle" class="mono">Eco.ComponentName/</text>
+  <text x="320" y="117" text-anchor="middle" class="sublabel">Stammverzeichnis der Komponente</text>
+
+  <rect x="242" y="130" width="168" height="34" rx="2" class="item"/>
+  <text x="326" y="145" text-anchor="middle" class="mono">SharedFiles/</text>
+  <text x="326" y="158" text-anchor="middle" class="sublabel">Öffentliche ACOM-Schnittstellen</text>
+
+  <rect x="242" y="170" width="168" height="38" rx="2" class="item"/>
+  <text x="326" y="185" text-anchor="middle" class="mono">BuildFiles/</text>
+  <text x="326" y="199" text-anchor="middle" class="sublabel">StaticRelease / DynamicRelease</text>
+
+  <rect x="242" y="214" width="168" height="34" rx="2" class="item"/>
+  <text x="326" y="229" text-anchor="middle" class="mono">HeaderFiles / SourceFiles</text>
+  <text x="326" y="242" text-anchor="middle" class="sublabel">Interne Header-Dateien und Code</text>
+
+  <rect x="242" y="254" width="168" height="34" rx="2" class="item"/>
+  <text x="326" y="269" text-anchor="middle" class="mono">DesignFiles / UnitTestFiles</text>
+  <text x="326" y="282" text-anchor="middle" class="sublabel">Dokumentation und Tests</text>
+
+  <!-- Spalte 3: ECO_FRAMEWORK_RT -->
+  <rect x="428" y="38" width="196" height="260" rx="4" class="col"/>
+  <rect x="436" y="46" width="180" height="34" rx="2" class="header-dark"/>
+  <text x="526" y="61" text-anchor="middle" class="header-text">ECO_FRAMEWORK_RT</text>
+  <text x="526" y="74" text-anchor="middle" class="sublabel" style="fill:#eeeeee;">Laufzeitumgebung (RUNTIME)</text>
+
+  <rect x="436" y="88" width="180" height="58" rx="2" class="item"/>
+  <text x="526" y="105" text-anchor="middle" class="mono">&lt;UGUID&gt;.dll / .so</text>
+  <text x="526" y="120" text-anchor="middle" class="sublabel">Kompilierte dynamische</text>
+  <text x="526" y="133" text-anchor="middle" class="sublabel">Komponentenbibliotheken</text>
+
+  <rect x="436" y="156" width="180" height="68" rx="2" class="item"/>
+  <text x="526" y="173" text-anchor="middle" class="mono">IDL/&lt;UGUID&gt;/</text>
+  <text x="526" y="188" text-anchor="middle" class="sublabel">Verzeichnis binärer und textueller</text>
+  <text x="526" y="201" text-anchor="middle" class="sublabel">Schnittstellenverträge (IEco*.idl)</text>
+  <text x="526" y="214" text-anchor="middle" class="sublabel">und Projektdokumentation</text>
+
+  <rect x="436" y="234" width="180" height="54" rx="2" class="item"/>
+  <text x="526" y="251" text-anchor="middle" class="mono">ecoPackage.json</text>
+  <text x="526" y="266" text-anchor="middle" class="sublabel">Lokales Metadatenregister</text>
+  <text x="526" y="279" text-anchor="middle" class="sublabel">installierter Pakete</text>
+</svg>

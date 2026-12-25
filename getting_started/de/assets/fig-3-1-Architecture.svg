@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .panel { fill: #f4f4f4; stroke: #111111; stroke-width: 1.5; }
+      .box-client { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-wrap { fill: #e6e6e6; stroke: #111111; stroke-width: 1.4; }
+      .box-legacy { fill: #4d4d4d; stroke: #111111; stroke-width: 1.4; }
+      .text-white { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      .sub-white { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #eeeeee; }
+      .arrow { stroke: #111111; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- A4-Zeichnungsrahmen -->
+  <rect x="2" y="2" width="636" height="326" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Oberste Ebene: Client -->
+  <rect x="20" y="14" width="600" height="44" rx="3" class="box-client"/>
+  <text x="320" y="33" text-anchor="middle" class="title">Clientanwendung (arbeitet ausschließlich über Standard-ACOM-Verträge)</text>
+  <text x="320" y="49" text-anchor="middle" class="sublabel">Unabhängig von der internen Implementierung und den Headern der Legacy-Bibliothek</text>
+
+  <!-- Linker Zweig: OOA-Wrapper -->
+  <rect x="20" y="74" width="290" height="238" rx="4" class="panel"/>
+  <text x="165" y="94" text-anchor="middle" class="title">Variante A: OOA-Wrapper (zustandsbehaftet)</text>
+
+  <rect x="34" y="106" width="262" height="42" rx="2" class="box-client"/>
+  <text x="165" y="124" text-anchor="middle" class="label" style="font-weight:bold;">Schnittstelle IEcoLegacyOOA</text>
+  <text x="165" y="139" text-anchor="middle" class="sublabel">pVTbl: Configure(), Process(), Release()</text>
+
+  <rect x="34" y="162" width="262" height="58" rx="2" class="box-wrap"/>
+  <text x="165" y="180" text-anchor="middle" class="label" style="font-weight:bold;">Instanz CEcoLegacyOOA</text>
+  <text x="165" y="195" text-anchor="middle" class="sublabel">Speichert m_cRef und die Zustandsstruktur</text>
+  <text x="165" y="209" text-anchor="middle" class="sublabel" style="font-weight:bold;">legacy_ctx_t m_legacyCtx</text>
+
+  <rect x="34" y="236" width="262" height="62" rx="2" class="box-legacy"/>
+  <text x="165" y="256" text-anchor="middle" class="text-white">Zustandsbehafteter Legacy-Code</text>
+  <text x="165" y="272" text-anchor="middle" class="sub-white">legacy_init(&amp;m_legacyCtx, ...)</text>
+  <text x="165" y="286" text-anchor="middle" class="sub-white">legacy_step(&amp;m_legacyCtx, ...)</text>
+
+  <!-- Rechter Zweig: SOA-Wrapper -->
+  <rect x="330" y="74" width="290" height="238" rx="4" class="panel"/>
+  <text x="475" y="94" text-anchor="middle" class="title">Variante B: SOA-Wrapper (zustandslos)</text>
+
+  <rect x="344" y="106" width="262" height="42" rx="2" class="box-client"/>
+  <text x="475" y="124" text-anchor="middle" class="label" style="font-weight:bold;">Schnittstelle IEcoLegacySOA</text>
+  <text x="475" y="139" text-anchor="middle" class="sublabel">pVTbl: Foo(a, b)</text>
+
+  <rect x="344" y="162" width="262" height="58" rx="2" class="box-wrap"/>
+  <text x="475" y="180" text-anchor="middle" class="label" style="font-weight:bold;">Dienst CEcoLegacySOA (Singleton)</text>
+  <text x="475" y="195" text-anchor="middle" class="sublabel">Speichert keine Zustandsdaten (0 Bytes)</text>
+  <text x="475" y="209" text-anchor="middle" class="sublabel">Direkte Argumentweiterleitung (Zero-Copy)</text>
+
+  <rect x="344" y="236" width="262" height="62" rx="2" class="box-legacy"/>
+  <text x="475" y="256" text-anchor="middle" class="text-white">Reiner Legacy-Code (zustandslos)</text>
+  <text x="475" y="272" text-anchor="middle" class="sub-white">int32_t legacy_foo(int32_t a, int32_t b)</text>
+  <text x="475" y="286" text-anchor="middle" class="sub-white">(Quellcode unverändert)</text>
+
+  <!-- Pfeile -->
+  <line x1="165" y1="58" x2="165" y2="106" class="arrow" marker-end="url(#arr)"/>
+  <line x1="475" y1="58" x2="475" y2="106" class="arrow" marker-end="url(#arr)"/>
+  <line x1="165" y1="148" x2="165" y2="162" class="arrow" marker-end="url(#arr)"/>
+  <line x1="475" y1="148" x2="475" y2="162" class="arrow" marker-end="url(#arr)"/>
+  <line x1="165" y1="220" x2="165" y2="236" class="arrow" marker-end="url(#arr)"/>
+  <line x1="475" y1="220" x2="475" y2="236" class="arrow" marker-end="url(#arr)"/>
+</svg>

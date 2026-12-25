@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="335" viewBox="0 0 640 335">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .box-app { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-uni { fill: #e6e6e6; stroke: #111111; stroke-width: 1.5; }
+      .box-spec { fill: #ffffff; stroke: #111111; stroke-width: 1.3; stroke-dasharray: 5,2; }
+      .box-drv { fill: #cccccc; stroke: #111111; stroke-width: 1.4; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      .hw-sub { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #eeeeee; }
+      .arrow { stroke: #111111; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- A4-Zeichnungsrahmen -->
+  <rect x="2" y="2" width="636" height="331" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Ebene 1: Anwendungscode / Algorithmus -->
+  <rect x="20" y="14" width="600" height="52" rx="3" class="box-app"/>
+  <text x="320" y="34" text-anchor="middle" class="title">Anwendungslogik / Verarbeitungsalgorithmus (einheitlicher Code ohne #ifdef)</text>
+  <text x="320" y="51" text-anchor="middle" class="sublabel">1) Arbeitet über einheitliche Verträge   2) Prüft per QueryInterface auf Hardwarebeschleuniger</text>
+
+  <!-- Ebene 2: Schnittstellenverträge -->
+  <!-- Linker Block: Einheitliche -->
+  <rect x="20" y="82" width="285" height="68" rx="3" class="box-uni"/>
+  <text x="162" y="101" text-anchor="middle" class="title">Einheitliche Schnittstellen</text>
+  <text x="162" y="117" text-anchor="middle" class="sublabel">Gemeinsam für alle MCUs und SoCs:</text>
+  <text x="162" y="133" text-anchor="middle" class="label" style="font-weight:bold;">IEcoGPIO1 | IEcoUART1 | IEcoSPI1</text>
+
+  <!-- Rechter Block: Spezialisierte -->
+  <rect x="325" y="82" width="295" height="68" rx="3" class="box-spec"/>
+  <text x="472" y="101" text-anchor="middle" class="title">Spezialisierte Schnittstellen</text>
+  <text x="472" y="117" text-anchor="middle" class="sublabel">Einzigartige On-Die-Blöcke (Rückgabe NULL, falls fehlend):</text>
+  <text x="472" y="133" text-anchor="middle" class="label" style="font-weight:bold;">IEcoKPU1 (NPU) | IEcoCustomDMA1 | IEcoCrypto1</text>
+
+  <!-- Pfeile von der Anwendung zu den Verträgen -->
+  <line x1="162" y1="66" x2="162" y2="82" class="arrow" marker-end="url(#arr)"/>
+  <line x1="472" y1="66" x2="472" y2="82" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Ebene 3: Treiberkomponenten für konkrete Produkte (3 Spalten) -->
+  <rect x="20" y="172" width="188" height="68" rx="3" class="box-drv"/>
+  <text x="114" y="191" text-anchor="middle" class="title">Produkt-A-Treiber</text>
+  <text x="114" y="207" text-anchor="middle" class="sublabel">Implementiert: GPIO, UART, SPI</text>
+  <text x="114" y="222" text-anchor="middle" class="sublabel">+ Spezielle NPU-Schnittstelle (KPU)</text>
+
+  <rect x="226" y="172" width="188" height="68" rx="3" class="box-drv"/>
+  <text x="320" y="191" text-anchor="middle" class="title">Produkt-B-Treiber</text>
+  <text x="320" y="207" text-anchor="middle" class="sublabel">Implementiert: GPIO, UART, SPI</text>
+  <text x="320" y="222" text-anchor="middle" class="sublabel">+ Spezielle Crypto/DMA-Schnittstelle</text>
+
+  <rect x="432" y="172" width="188" height="68" rx="3" class="box-drv"/>
+  <text x="526" y="191" text-anchor="middle" class="title">Produkt-C-Treiber</text>
+  <text x="526" y="207" text-anchor="middle" class="sublabel">Implementiert: GPIO, UART, SPI</text>
+  <text x="526" y="222" text-anchor="middle" class="sublabel">(Keine speziellen Blöcke -> NULL)</text>
+
+  <!-- Pfeile von den Verträgen zu den Treibern -->
+  <line x1="114" y1="150" x2="114" y2="172" class="arrow" marker-end="url(#arr)"/>
+  <line x1="250" y1="150" x2="290" y2="172" class="arrow" marker-end="url(#arr)"/>
+  <line x1="390" y1="150" x2="350" y2="172" class="arrow" marker-end="url(#arr)"/>
+  <line x1="280" y1="150" x2="490" y2="172" class="arrow" marker-end="url(#arr)"/>
+  <line x1="430" y1="150" x2="150" y2="172" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Ebene 4: MCU-/SoC-Hardware -->
+  <rect x="20" y="256" width="188" height="58" rx="3" class="box-hw"/>
+  <text x="114" y="277" text-anchor="middle" class="hw-text">SoC Kendryte K210</text>
+  <text x="114" y="293" text-anchor="middle" class="hw-sub">RISC-V + neuronaler Beschleuniger KPU</text>
+
+  <rect x="226" y="256" width="188" height="58" rx="3" class="box-hw"/>
+  <text x="320" y="277" text-anchor="middle" class="hw-text">MCU STM32F4 / H7</text>
+  <text x="320" y="293" text-anchor="middle" class="hw-sub">ARM Cortex-M + Crypto / DMA</text>
+
+  <rect x="432" y="256" width="188" height="58" rx="3" class="box-hw"/>
+  <text x="526" y="277" text-anchor="middle" class="hw-text">MCU ATmega328P</text>
+  <text x="526" y="293" text-anchor="middle" class="hw-sub">AVR 8-Bit (Basisperipherie)</text>
+
+  <!-- Pfeile Treiber -> Hardware -->
+  <line x1="114" y1="240" x2="114" y2="256" class="arrow" marker-end="url(#arr)"/>
+  <line x1="320" y1="240" x2="320" y2="256" class="arrow" marker-end="url(#arr)"/>
+  <line x1="526" y1="240" x2="526" y2="256" class="arrow" marker-end="url(#arr)"/>
+</svg>

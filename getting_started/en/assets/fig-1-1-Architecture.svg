@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="395" viewBox="0 0 640 395">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .box-client { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-syslib { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-env { fill: #efefef; stroke: #111111; stroke-width: 1.5; }
+      .box-comp { fill: #ffffff; stroke: #111111; stroke-width: 1.2; }
+      .box-bridge { fill: #ffffff; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 4,2; }
+      .box-osal { fill: #cccccc; stroke: #111111; stroke-width: 1.5; }
+      .box-os { fill: #b8b8b8; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- A4 drawing frame -->
+  <rect x="2" y="2" width="636" height="391" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Left column: Client and its system library Eco.System1 -->
+  <rect x="20" y="14" width="185" height="106" rx="3" class="box-client"/>
+  <text x="112" y="36" text-anchor="middle" class="title">Client / Application</text>
+  <text x="112" y="54" text-anchor="middle" class="sublabel">Program entry point</text>
+  <text x="112" y="69" text-anchor="middle" class="sublabel">(Language-independent;</text>
+  <text x="112" y="83" text-anchor="middle" class="sublabel">example: C (C89) / C++)</text>
+
+  <rect x="20" y="126" width="185" height="68" rx="3" class="box-syslib"/>
+  <text x="112" y="145" text-anchor="middle" class="title">Eco.System1 library</text>
+  <text x="112" y="160" text-anchor="middle" class="sublabel">(For the client only)</text>
+  <text x="112" y="174" text-anchor="middle" class="sublabel">OS generation, bus startup</text>
+  <text x="112" y="187" text-anchor="middle" class="sublabel">and component loading</text>
+
+  <!-- Right block: Eco.Framework component environment -->
+  <rect x="216" y="14" width="404" height="180" rx="3" class="box-env"/>
+  <text x="418" y="33" text-anchor="middle" class="title">Eco.Framework component environment</text>
+  <text x="418" y="47" text-anchor="middle" class="sublabel">Unified ACOM interfaces (do not compile in Eco.System1)</text>
+
+  <!-- Application components and bridges -->
+  <rect x="226" y="56" width="187" height="44" rx="2" class="box-comp"/>
+  <text x="319" y="74" text-anchor="middle" class="label" style="font-weight:bold;">Application components</text>
+  <text x="319" y="89" text-anchor="middle" class="sublabel">Business logic, algorithms, UI</text>
+
+  <rect x="423" y="56" width="187" height="44" rx="2" class="box-bridge"/>
+  <text x="516" y="74" text-anchor="middle" class="label" style="font-weight:bold;">Bridge components</text>
+  <text x="516" y="89" text-anchor="middle" class="sublabel">Python, Java (bytecode), JS, etc.</text>
+
+  <!-- Eco.Framework system components (2x2) -->
+  <rect x="226" y="106" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="319" y="121" text-anchor="middle" class="label" style="font-weight:bold;">Interface Bus</text>
+  <text x="319" y="135" text-anchor="middle" class="sublabel">IEcoInterfaceBus1 (Registry/Search)</text>
+
+  <rect x="423" y="106" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="516" y="121" text-anchor="middle" class="label" style="font-weight:bold;">Memory Manager</text>
+  <text x="516" y="135" text-anchor="middle" class="sublabel">IEcoMemoryManager1 (Pools)</text>
+
+  <rect x="226" y="148" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="319" y="163" text-anchor="middle" class="label" style="font-weight:bold;">File Manager</text>
+  <text x="319" y="177" text-anchor="middle" class="sublabel">IEcoFileSystem1 (FS operations)</text>
+
+  <rect x="423" y="148" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="516" y="163" text-anchor="middle" class="label" style="font-weight:bold;">Device Manager</text>
+  <text x="516" y="177" text-anchor="middle" class="sublabel">IEcoDeviceManager1 (Device Tree)</text>
+
+  <!-- Layer 3: OSAL adapters -->
+  <rect x="20" y="204" width="600" height="42" rx="3" class="box-osal"/>
+  <text x="320" y="222" text-anchor="middle" class="title">OSAL — Operating System Abstraction Layer (platform adapters)</text>
+  <text x="320" y="237" text-anchor="middle" class="sublabel">Translation of unified ACOM calls into native system calls (WinAPI / POSIX / Cocoa / NDK)</text>
+
+  <!-- Layer 4: Host OSes -->
+  <rect x="20" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="76" y="280" text-anchor="middle" class="title">Windows</text>
+  <text x="76" y="296" text-anchor="middle" class="sublabel">Win32 / NT</text>
+
+  <rect x="142" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="198" y="280" text-anchor="middle" class="title">Linux</text>
+  <text x="198" y="296" text-anchor="middle" class="sublabel">GNU / POSIX</text>
+
+  <rect x="264" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="320" y="280" text-anchor="middle" class="title">macOS X</text>
+  <text x="320" y="296" text-anchor="middle" class="sublabel">Darwin / BSD</text>
+
+  <rect x="386" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="442" y="280" text-anchor="middle" class="title">iOS</text>
+  <text x="442" y="296" text-anchor="middle" class="sublabel">XNU / Cocoa</text>
+
+  <rect x="508" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="564" y="280" text-anchor="middle" class="title">Android</text>
+  <text x="564" y="296" text-anchor="middle" class="sublabel">Linux / Bionic</text>
+
+  <!-- Layer 5: Hardware -->
+  <rect x="20" y="320" width="600" height="56" rx="3" class="box-hw"/>
+  <text x="320" y="344" text-anchor="middle" class="hw-text">HARDWARE</text>
+  <text x="320" y="362" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">Architectures: x86, x86-64, ARM, AArch64, RISC-V, MIPS</text>
+</svg>
