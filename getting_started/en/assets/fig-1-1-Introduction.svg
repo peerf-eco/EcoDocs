@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="335" viewBox="0 0 640 335">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .axis-title { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #333333; }
+      .axis { stroke: #111111; stroke-width: 2; fill: none; }
+      .guide { stroke: #888888; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+      .comp-base { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .comp-ext { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .comp-gen { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .text-white { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: bold; fill: #ffffff; }
+      .legend-box { fill: #f4f4f4; stroke: #111111; stroke-width: 1.2; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- A4 drawing frame -->
+  <rect x="2" y="2" width="636" height="331" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="320" y="23" text-anchor="middle" class="title">ACOM component evolution space (CID × IID × GID)</text>
+
+  <!-- Origin: (65, 275) — shifted down and left -->
+  <circle cx="65" cy="275" r="3.5" fill="#111111"/>
+
+  <!-- Y axis: IID (up) -->
+  <line x1="65" y1="275" x2="65" y2="62" class="axis" marker-end="url(#arr)"/>
+  <text x="20" y="50" text-anchor="start" class="axis-title">IID (interface axis)</text>
+
+  <!-- X axis: CID (right) -->
+  <line x1="65" y1="275" x2="365" y2="275" class="axis" marker-end="url(#arr)"/>
+  <text x="225" y="314" text-anchor="middle" class="axis-title">CID (implementation / vendor axis)</text>
+
+  <!-- Z axis: GID (into depth-right at an angle) -->
+  <line x1="65" y1="275" x2="225" y2="165" class="axis" marker-end="url(#arr)"/>
+  <text x="232" y="162" text-anchor="start" class="axis-title">GID (generation axis)</text>
+
+  <!-- Auxiliary dashed projections for plane A-B-C-D -->
+  <line x1="65" y1="112" x2="295" y2="112" class="guide"/>
+  <line x1="295" y1="275" x2="295" y2="112" class="guide"/>
+
+  <!-- Component A (Base: IID_X, CID_1, GID_1) -->
+  <rect x="78" y="232" width="84" height="36" rx="2" class="comp-base"/>
+  <text x="120" y="248" text-anchor="middle" class="label" style="font-weight:bold;">Component A</text>
+  <text x="120" y="261" text-anchor="middle" class="sublabel">IX (Gen. 1)</text>
+
+  <!-- Component B (Another implementation along the CID axis: IID_X, CID_2, GID_1) -->
+  <rect x="252" y="232" width="88" height="36" rx="2" class="comp-base"/>
+  <text x="296" y="248" text-anchor="middle" class="label" style="font-weight:bold;">Component B</text>
+  <text x="296" y="261" text-anchor="middle" class="sublabel">IX (Impl. 2)</text>
+
+  <!-- Component C (Functionality extension along the IID axis: IID_X + IID_Y) -->
+  <rect x="78" y="94" width="84" height="36" rx="2" class="comp-ext"/>
+  <text x="120" y="110" text-anchor="middle" class="label" style="font-weight:bold;">Component C</text>
+  <text x="120" y="123" text-anchor="middle" class="sublabel">IX + IY</text>
+
+  <!-- Component D (Inclusion/aggregation along CID and IID) -->
+  <rect x="252" y="94" width="88" height="36" rx="2" class="comp-ext"/>
+  <text x="296" y="110" text-anchor="middle" class="label" style="font-weight:bold;">Component D</text>
+  <text x="296" y="123" text-anchor="middle" class="sublabel">IX + IY (Aggr.)</text>
+
+  <!-- Component F (New generation along the GID axis — placed along the GID ray without intersections) -->
+  <rect x="172" y="182" width="84" height="34" rx="2" class="comp-gen"/>
+  <text x="214" y="197" text-anchor="middle" class="text-white">Component F</text>
+  <text x="214" y="210" text-anchor="middle" class="sublabel" style="fill:#eeeeee;">IX (Gen. 2)</text>
+
+  <!-- Right panel: Legend and explanations -->
+  <rect x="398" y="48" width="224" height="268" rx="4" class="legend-box"/>
+  <text x="510" y="70" text-anchor="middle" class="title">Development directions</text>
+
+  <text x="410" y="94" class="label" style="font-weight:bold;">1. Along the CID axis (A → B):</text>
+  <text x="410" y="109" class="sublabel">Different vendors and implementations</text>
+  <text x="410" y="122" class="sublabel">of one IX contract (C89, SIMD, GPU).</text>
+
+  <text x="410" y="148" class="label" style="font-weight:bold;">2. Along the IID axis (A → C):</text>
+  <text x="410" y="163" class="sublabel">Adding new interfaces (IY)</text>
+  <text x="410" y="176" class="sublabel">while fully preserving the old ones (IX).</text>
+
+  <text x="410" y="202" class="label" style="font-weight:bold;">3. Along the GID axis (A → F):</text>
+  <text x="410" y="217" class="sublabel">Moving to a new OS/CPU generation</text>
+  <text x="410" y="230" class="sublabel">while maintaining backward compatibility.</text>
+
+  <line x1="410" y1="248" x2="610" y2="248" stroke="#bbbbbb" stroke-width="1"/>
+  <text x="410" y="267" class="sublabel" style="font-weight:bold;">The main ACOM law:</text>
+  <text x="410" y="282" class="sublabel">A published interface (IID)</text>
+  <text x="410" y="295" class="sublabel">must never be changed.</text>
+</svg>

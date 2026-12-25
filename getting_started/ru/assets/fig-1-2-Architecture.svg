@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .container-uk { fill: #f2f2f2; stroke: #111111; stroke-width: 2; stroke-dasharray: 6,3; }
+      .box-app { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-sys { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-hal { fill: #bfbfbf; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Рамка чертежа под А4 -->
+  <rect x="2" y="2" width="636" height="326" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Внешний контейнер единого образа Unikernel Application -->
+  <rect x="20" y="14" width="600" height="236" rx="4" class="container-uk"/>
+  <text x="320" y="33" text-anchor="middle" class="title">Unikernel-приложение (Единый статический образ .elf / .bin / .hex)</text>
+
+  <!-- Слой прикладной логики -->
+  <rect x="34" y="44" width="572" height="44" rx="3" class="box-app"/>
+  <text x="320" y="63" text-anchor="middle" class="title">Прикладная логика и компоненты Eco.Framework</text>
+  <text x="320" y="78" text-anchor="middle" class="sublabel">Прямой вызов методов через указатели на таблицы виртуальных функций (pVTbl) в едином адресном пространстве</text>
+
+  <!-- Слой системных компонентов (2 ряда по 2 блока) -->
+  <rect x="34" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="114" text-anchor="middle" class="title">Интерфейсная шина (Eco.InterfaceBus1)</text>
+  <text x="174" y="129" text-anchor="middle" class="sublabel">Реестр статических фабрик компонентов</text>
+
+  <rect x="326" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="114" text-anchor="middle" class="title">Менеджер памяти (Eco.MemoryManager1)</text>
+  <text x="466" y="129" text-anchor="middle" class="sublabel">Статические пулы и управление кучей</text>
+
+  <rect x="34" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="162" text-anchor="middle" class="title">Планировщик задач (Scheduler)</text>
+  <text x="174" y="177" text-anchor="middle" class="sublabel">Кооперативная или вытесняющая многозадачность</text>
+
+  <rect x="326" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="162" text-anchor="middle" class="title">Прерывания (IRQ) и системные таймеры</text>
+  <text x="466" y="177" text-anchor="middle" class="sublabel">Обработка аппаратных событий и квантов времени</text>
+
+  <!-- Слой драйверов и HAL -->
+  <rect x="34" y="194" width="572" height="46" rx="3" class="box-hal"/>
+  <text x="320" y="213" text-anchor="middle" class="title">Компоненты драйверов периферии и слой HAL (Bare-Metal)</text>
+  <text x="320" y="229" text-anchor="middle" class="sublabel">Прямой доступ к регистрам и контроллерам: UART, SPI, I2C, CAN, GPIO, DMA, АЦП/ЦАП</text>
+
+  <!-- Слой аппаратуры / симуляторов / эмуляторов -->
+  <rect x="20" y="262" width="600" height="52" rx="3" class="box-hw"/>
+  <text x="320" y="284" text-anchor="middle" class="hw-text">ГОЛОЕ ЖЕЛЕЗО (Bare-Metal), СИМУЛЯТОРЫ И ЭМУЛЯТОРЫ</text>
+  <text x="320" y="301" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">Микроконтроллеры (AVR, ARM Cortex-M, RISC-V)  |  Одноплатные ПК (Lichee RV, Raspberry Pi)  |  Эмуляторы (QEMU и др.)</text>
+</svg>

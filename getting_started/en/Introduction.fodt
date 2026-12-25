@@ -1,150 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<office:document xmlns:css3t="http://www.w3.org/TR/css3-text/" xmlns:grddl="http://www.w3.org/2003/g/data-view#" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:dom="http://www.w3.org/2001/xml-events" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:form="urn:oasis:names:tc:opendocument:xmlns:form:1.0" xmlns:math="http://www.w3.org/1998/Math/MathML" xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:ooo="http://openoffice.org/2004/office" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0" xmlns:ooow="http://openoffice.org/2004/writer" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:drawooo="http://openoffice.org/2010/draw" xmlns:oooc="http://openoffice.org/2004/calc" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" xmlns:tableooo="http://openoffice.org/2009/table" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:dr3d="urn:oasis:names:tc:opendocument:xmlns:dr3d:1.0" xmlns:rpt="http://openoffice.org/2005/report" xmlns:formx="urn:openoffice:names:experimental:ooxml-odf-interop:xmlns:form:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:chart="urn:oasis:names:tc:opendocument:xmlns:chart:1.0" xmlns:officeooo="http://openoffice.org/2009/office" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:field="urn:openoffice:names:experimental:ooo-ms-interop:xmlns:field:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">
- <office:meta><meta:initial-creator>Vladimir Bashev</meta:initial-creator><meta:editing-cycles>103</meta:editing-cycles><meta:print-date>2024-06-09T17:34:00</meta:print-date><meta:creation-date>2020-10-14T17:45:00</meta:creation-date><dc:date>2026-07-28T15:42:24.308441860</dc:date><meta:editing-duration>P1DT22H19M56S</meta:editing-duration><meta:generator>LibreOffice/24.2.7.2$Linux_X86_64 LibreOffice_project/420$Build-2</meta:generator><meta:document-statistic meta:table-count="0" meta:image-count="0" meta:object-count="0" meta:page-count="1" meta:paragraph-count="22" meta:word-count="155" meta:character-count="1169" meta:non-whitespace-character-count="1037"/><meta:user-defined meta:name="AppVersion">14.0000</meta:user-defined><meta:template xlink:type="simple" xlink:actuate="onRequest" xlink:title="Normal.dotm" xlink:href=""/></office:meta>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:ooo="http://openoffice.org/2004/office" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:rpt="http://openoffice.org/2005/report" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:dr3d="urn:oasis:names:tc:opendocument:xmlns:dr3d:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:chart="urn:oasis:names:tc:opendocument:xmlns:chart:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:ooow="http://openoffice.org/2004/writer" xmlns:oooc="http://openoffice.org/2004/calc" xmlns:field="urn:openoffice:names:experimental:ooo-ms-interop:xmlns:field:1.0" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:tableooo="http://openoffice.org/2009/table" xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0" xmlns:drawooo="http://openoffice.org/2010/draw" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" xmlns:math="http://www.w3.org/1998/Math/MathML" xmlns:form="urn:oasis:names:tc:opendocument:xmlns:form:1.0" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:dom="http://www.w3.org/2001/xml-events" xmlns:formx="urn:openoffice:names:experimental:ooxml-odf-interop:xmlns:form:1.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:grddl="http://www.w3.org/2003/g/data-view#" xmlns:css3t="http://www.w3.org/TR/css3-text/" xmlns:officeooo="http://openoffice.org/2009/office" office:version="1.4" office:mimetype="application/vnd.oasis.opendocument.text">
+ <office:meta><meta:initial-creator>Vladimir Bashev</meta:initial-creator><meta:editing-cycles>106</meta:editing-cycles><meta:print-date>2024-06-09T17:34:00</meta:print-date><meta:creation-date>2020-10-14T17:45:00</meta:creation-date><dc:date>2026-12-25T18:57:40.625783400</dc:date><meta:editing-duration>P1DT22H49M40S</meta:editing-duration><meta:generator>LibreOffice/26.8.3.1$Windows_X86_64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b</meta:generator><meta:document-statistic meta:table-count="1" meta:image-count="2" meta:object-count="0" meta:page-count="7" meta:paragraph-count="72" meta:word-count="1227" meta:character-count="10356" meta:non-whitespace-character-count="9053"/><meta:user-defined meta:name="AppVersion">14.0000</meta:user-defined><meta:template xlink:type="simple" xlink:actuate="onRequest" xlink:title="Normal.dotm" xlink:href=""/></office:meta>
  <office:settings>
   <config:config-item-set config:name="ooo:view-settings">
-   <config:config-item config:name="ViewAreaTop" config:type="long">0</config:config-item>
+   <config:config-item config:name="ViewAreaTop" config:type="long">113</config:config-item>
    <config:config-item config:name="ViewAreaLeft" config:type="long">0</config:config-item>
-   <config:config-item config:name="ViewAreaWidth" config:type="long">66121</config:config-item>
-   <config:config-item config:name="ViewAreaHeight" config:type="long">32043</config:config-item>
+   <config:config-item config:name="ViewAreaWidth" config:type="long">46357</config:config-item>
+   <config:config-item config:name="ViewAreaHeight" config:type="long">25666</config:config-item>
    <config:config-item config:name="ShowRedlineChanges" config:type="boolean">true</config:config-item>
    <config:config-item config:name="InBrowseMode" config:type="boolean">false</config:config-item>
    <config:config-item-map-indexed config:name="Views">
     <config:config-item-map-entry>
      <config:config-item config:name="ViewId" config:type="string">view2</config:config-item>
-     <config:config-item config:name="ViewLeft" config:type="long">25098</config:config-item>
-     <config:config-item config:name="ViewTop" config:type="long">26615</config:config-item>
+     <config:config-item config:name="ViewLeft" config:type="long">14677</config:config-item>
+     <config:config-item config:name="ViewTop" config:type="long">165054</config:config-item>
      <config:config-item config:name="VisibleLeft" config:type="long">0</config:config-item>
-     <config:config-item config:name="VisibleTop" config:type="long">0</config:config-item>
-     <config:config-item config:name="VisibleRight" config:type="long">66119</config:config-item>
-     <config:config-item config:name="VisibleBottom" config:type="long">32041</config:config-item>
+     <config:config-item config:name="VisibleTop" config:type="long">113</config:config-item>
+     <config:config-item config:name="VisibleRight" config:type="long">46355</config:config-item>
+     <config:config-item config:name="VisibleBottom" config:type="long">25777</config:config-item>
      <config:config-item config:name="ZoomType" config:type="short">0</config:config-item>
      <config:config-item config:name="ViewLayoutColumns" config:type="short">1</config:config-item>
      <config:config-item config:name="ViewLayoutBookMode" config:type="boolean">false</config:config-item>
      <config:config-item config:name="ZoomFactor" config:type="short">100</config:config-item>
      <config:config-item config:name="IsSelectedFrame" config:type="boolean">false</config:config-item>
      <config:config-item config:name="KeepRatio" config:type="boolean">false</config:config-item>
+     <config:config-item config:name="WindowState" config:type="string">840,160,1818,1204;1;,,,;</config:config-item>
      <config:config-item config:name="AnchoredTextOverflowLegacy" config:type="boolean">false</config:config-item>
      <config:config-item config:name="LegacySingleLineFontwork" config:type="boolean">false</config:config-item>
      <config:config-item config:name="ConnectorUseSnapRect" config:type="boolean">false</config:config-item>
      <config:config-item config:name="IgnoreBreakAfterMultilineField" config:type="boolean">false</config:config-item>
+     <config:config-item config:name="UseTrailingEmptyLinesInLayout" config:type="boolean">false</config:config-item>
     </config:config-item-map-entry>
    </config:config-item-map-indexed>
   </config:config-item-set>
   <config:config-item-set config:name="ooo:configuration-settings">
-   <config:config-item config:name="PrintProspectRTL" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="PrintPageBackground" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintDrawings" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintFaxName" config:type="string"/>
-   <config:config-item config:name="PrintReversed" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="PrintAnnotationMode" config:type="short">0</config:config-item>
-   <config:config-item config:name="PrintHiddenText" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="PrintEmptyPages" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintGraphics" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="NoNumberingShowFollowBy" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="DoNotBreakWrappedTables" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="HyphenateURLs" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="ImagePreferredDPI" config:type="int">0</config:config-item>
-   <config:config-item config:name="FootnoteInColumnToPageEnd" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="GutterAtTop" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="ContinuousEndnotes" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="FrameAutowidthWithMorePara" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="SubtractFlysAnchoredAtFlys" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="SurroundTextWrapSmall" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintControls" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="TreatSingleColumnBreakAsPageBreak" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="TabOverSpacing" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="AutoFirstLineIndentDisregardLineSpace" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="TabOverMargin" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="EmbedComplexScriptFonts" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="EmbedAsianScriptFonts" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintTextPlaceholder" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="ApplyTextAttrToEmptyLineAtEndOfParagraph" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="EmbedSystemFonts" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="EmbedFonts" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="DisableOffPagePositioning" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="BackgroundParaOverDrawings" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="TabOverflow" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="AllowPrintJobCancel" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="AddVerticalFrameOffsets" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="ProtectBookmarks" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="AddFrameOffsets" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintBlackFonts" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="TableRowKeep" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="ApplyParagraphMarkFormatToNumbering" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrinterIndependentLayout" config:type="string">high-resolution</config:config-item>
-   <config:config-item config:name="JustifyLinesWithShrinking" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="RsidRoot" config:type="int">1179529</config:config-item>
-   <config:config-item config:name="PrintProspect" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="CollapseEmptyCellPara" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintPaperFromSetup" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="CurrentDatabaseCommand" config:type="string"/>
-   <config:config-item config:name="CurrentDatabaseDataSource" config:type="string"/>
-   <config:config-item config:name="SaveThumbnail" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="EmbeddedDatabaseName" config:type="string"/>
-   <config:config-item config:name="UnbreakableNumberings" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="SaveGlobalDocumentLinks" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="MsWordCompTrailingBlanks" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintTables" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintLeftPages" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="AddParaTableSpacing" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="PrinterPaperFromSetup" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="CurrentDatabaseCommandType" config:type="int">0</config:config-item>
-   <config:config-item config:name="ChartAutoUpdate" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="OutlineLevelYieldsNumbering" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="UseOldNumbering" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="AddParaSpacingToTableCells" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="FieldAutoUpdate" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PropLineSpacingShrinksFirstLine" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="TabAtLeftIndentForParagraphsInList" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrintRightPages" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="DoNotCaptureDrawObjsOnPage" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="LoadReadonly" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="HeaderSpacingBelowLastPara" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="SaveVersionOnClose" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="ClippedPictures" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="MathBaselineAlignment" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="AlignTabStopPosition" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="UseFormerLineSpacing" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="PrintSingleJobs" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="DoNotMirrorRtlDrawObjs" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrinterName" config:type="string">Generic Printer</config:config-item>
-   <config:config-item config:name="AddParaLineSpacingToTableCells" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="IsKernAsianPunctuation" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="DoNotJustifyLinesWithManualBreak" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="CharacterCompressionType" config:type="short">0</config:config-item>
-   <config:config-item config:name="IsLabelDocument" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="EmbedLatinScriptFonts" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="PrinterSetup" config:type="base64Binary">tAH+/0dlbmVyaWMgUHJpbnRlcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU0dFTlBSVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAMAoAAAAAAAAAAEAAhSAAAEdAAASm9iRGF0YSAxCnByaW50ZXI9R2VuZXJpYyBQcmludGVyCm9yaWVudGF0aW9uPVBvcnRyYWl0CmNvcGllcz0xCmNvbGxhdGU9ZmFsc2UKbWFyZ2luYWRqdXN0bWVudD0wLDAsJzAsMApjb2xvcmRlcHRoPTI0CmNvbG9yZGV2aWNlPTAKUFBEQ29udGV4dERhdGEKUGFnZVNpemU6QTQAABIAQ09NUEFUX0RVUExFWF9NT0RFDwBEdXBsZXhNb2RlOjpPZmYMAFBSSU5URVJfTkFNRQ8AR2VuZXJpYyBQcmludGVyCwBEUklWRVJfTkFNRQcAU0dFTlBSVA==</config:config-item>
-   <config:config-item config:name="UseVariableWidthNBSP" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="EmbedOnlyUsedFonts" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="ApplyUserData" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="AddParaTableSpacingAtStart" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="InvertBorderSpacing" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="ProtectFields" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="AddExternalLeading" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="LinkUpdateMode" config:type="short">1</config:config-item>
-   <config:config-item config:name="UseFormerObjectPositioning" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="UnxForceZeroExtLeading" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="UseFormerTextWrapping" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="ConsiderTextWrapOnObjPos" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="StylesNoDefault" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="IgnoreFirstLineIndentInNumbering" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="NoGapAfterNoteNumber" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="EmptyDbFieldHidesPara" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="DoNotResetParaAttrsForNumFont" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="IgnoreTabsAndBlanksForLineCalculation" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="ClipAsCharacterAnchoredWriterFlyFrames" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="DropCapPunctuation" config:type="boolean">true</config:config-item>
-   <config:config-item config:name="UseOldPrinterMetrics" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="RedlineProtectionKey" config:type="base64Binary"/>
-   <config:config-item config:name="TabsRelativeToIndent" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="Rsid" config:type="int">3761562</config:config-item>
-   <config:config-item config:name="UpdateFromTemplate" config:type="boolean">true</config:config-item>
    <config:config-item config:name="ProtectForm" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="MsWordCompMinLineHeightByFly" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrinterName" config:type="string">EPSON L3250 Series</config:config-item>
+   <config:config-item config:name="EmbeddedDatabaseName" config:type="string"/>
+   <config:config-item config:name="CurrentDatabaseDataSource" config:type="string"/>
+   <config:config-item config:name="LinkUpdateMode" config:type="short">1</config:config-item>
+   <config:config-item config:name="AddParaTableSpacingAtStart" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="UnbreakableNumberings" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="FieldAutoUpdate" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="AddVerticalFrameOffsets" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="AddParaTableSpacing" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ChartAutoUpdate" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="CurrentDatabaseCommand" config:type="string"/>
+   <config:config-item config:name="PrinterSetup" config:type="base64Binary">tAv+/0VQU09OIEwzMjUwIFNlcmllcwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATWljcm9zb2Z0IElQUCBDbGFzcyBEcml2ZXIAAAAAAAAWAAEAhgoAAAAAAAAIAFZUAAAkbQAAM1ROVwAAAAAKAEUAUABTAE8ATgAgAEwAMwAyADUAMAAgAFMAZQByAGkAZQBzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAMG3ACgCQOvAAIBAAEA6gpvCGQAAQAPAGgBAgABAGgBAwABAEwAZQB0AHQAZQByAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAIAAAABAAAA/////0dJUzQAAAAAAAAAAAAAAABESU5VIgCAAdwDxAVsnRh4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0AAAABAAAAAgABAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAFNNVEoAAAAAEABwAXsAQgA3ADEANgA2ADEARgA0AC0AQQA0AEQAQwAtADQAMwBEAEYALQBCAEMAMQA2AC0AMwA5AEQAMwAzADcARAAxADUAQQA5ADUAfQAAAElucHV0QmluAE1haW4AUkVTRExMAFVuaXJlc0RMTABQYXBlclNpemUAQTQAUGFnZUJvcmRlcmxlc3MATm9uZQBNZWRpYVR5cGUAU1RBTkRBUkQAT3V0cHV0QmluAEZhY2VVcABKb2JQYWdlT3JkZXIAUmV2ZXJzZQBPcmllbnRhdGlvbgBQT1JUUkFJVABQYWdlT3V0cHV0UXVhbGl0eQBOb3JtYWwAQ29sbGF0ZQBPTgBQYWdlU2NhbGluZwBOb25lAFJlc29sdXRpb24ARFBJMzYweDM2MABDb2xvck1vZGUAQ29sb3IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxAUAAFY0RE0BAAAAAAAAAFZQUEnI0PdVKAAAAKwFAAC4BQAAAAAAAIQFAAAJAAAADAAAALgAAABuAHMAMAAwADAAMAAAAAAAAAAAAAAAAABoAHQAdABwADoALwAvAHMAYwBoAGUAbQBhAHMALgBtAGkAYwByAG8AcwBvAGYAdAAuAGMAbwBtAC8AdwBpAG4AZABvAHcAcwAvADIAMAAxADgALwAwADQALwBwAHIAaQBuAHQAaQBuAGcALwBwAHIAaQBuAHQAcwBjAGgAZQBtAGEAawBlAHkAdwBvAHIAZABzAC8ASQBwAHAAAAC0AAAAcABzAGYAAAAAAAAAAAAAAAAAAAAAAAAAaAB0AHQAcAA6AC8ALwBzAGMAaABlAG0AYQBzAC4AbQBpAGMAcgBvAHMAbwBmAHQALgBjAG8AbQAvAHcAaQBuAGQAbwB3AHMALwAyADAAMAAzAC8AMAA4AC8AcAByAGkAbgB0AGkAbgBnAC8AcAByAGkAbgB0AHMAYwBoAGUAbQBhAGYAcgBhAG0AZQB3AG8AcgBrAAAAAAC0AAAAcABzAGYAMgAAAAAAAAAAAAAAAAAAAAAAaAB0AHQAcAA6AC8ALwBzAGMAaABlAG0AYQBzAC4AbQBpAGMAcgBvAHMAbwBmAHQALgBjAG8AbQAvAHcAaQBuAGQAbwB3AHMALwAyADAAMQAzAC8AMQAyAC8AcAByAGkAbgB0AGkAbgBnAC8AcAByAGkAbgB0AHMAYwBoAGUAbQBhAGYAcgBhAG0AZQB3AG8AcgBrADIAAACwAAAAcABzAGsAAAAAAAAAAAAAAAAAAAAAAAAAaAB0AHQAcAA6AC8ALwBzAGMAaABlAG0AYQBzAC4AbQBpAGMAcgBvAHMAbwBmAHQALgBjAG8AbQAvAHcAaQBuAGQAbwB3AHMALwAyADAAMAAzAC8AMAA4AC8AcAByAGkAbgB0AGkAbgBnAC8AcAByAGkAbgB0AHMAYwBoAGUAbQBhAGsAZQB5AHcAbwByAGQAcwAAALgAAABwAHMAawAxADEAAAAAAAAAAAAAAAAAAABoAHQAdABwADoALwAvAHMAYwBoAGUAbQBhAHMALgBtAGkAYwByAG8AcwBvAGYAdAAuAGMAbwBtAC8AdwBpAG4AZABvAHcAcwAvADIAMAAxADMALwAwADUALwBwAHIAaQBuAHQAaQBuAGcALwBwAHIAaQBuAHQAcwBjAGgAZQBtAGEAawBlAHkAdwBvAHIAZABzAHYAMQAxAAAAAAC4AAAAcABzAGsAMQAyAAAAAAAAAAAAAAAAAAAAaAB0AHQAcAA6AC8ALwBzAGMAaABlAG0AYQBzAC4AbQBpAGMAcgBvAHMAbwBmAHQALgBjAG8AbQAvAHcAaQBuAGQAbwB3AHMALwAyADAAMQAzAC8AMQAyAC8AcAByAGkAbgB0AGkAbgBnAC8AcAByAGkAbgB0AHMAYwBoAGUAbQBhAGsAZQB5AHcAbwByAGQAcwB2ADEAMgAAAAAAaAAAAHgAbQBsAAAAAAAAAAAAAAAAAAAAAAAAAGgAdAB0AHAAOgAvAC8AdwB3AHcALgB3ADMALgBvAHIAZwAvAFgATQBMAC8AMQA5ADkAOAAvAG4AYQBtAGUAcwBwAGEAYwBlAAAAAABgAAAAeABzAGQAAAAAAAAAAAAAAAAAAAAAAAAAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAHcAMwAuAG8AcgBnAC8AMgAwADAAMQAvAFgATQBMAFMAYwBoAGUAbQBhAAAAAABwAAAAeABzAGkAAAAAAAAAAAAAAAAAAAAAAAAAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAHcAMwAuAG8AcgBnAC8AMgAwADAAMQAvAFgATQBMAFMAYwBoAGUAbQBhAC0AaQBuAHMAdABhAG4AYwBlAAAADAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEgBDT01QQVRfRFVQTEVYX01PREUTAER1cGxleE1vZGU6OlVua25vd24MAFBSSU5URVJfTkFNRRIARVBTT04gTDMyNTAgU2VyaWVzCwBEUklWRVJfTkFNRRoATWljcm9zb2Z0IElQUCBDbGFzcyBEcml2ZXI=</config:config-item>
+   <config:config-item config:name="AlignTabStopPosition" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrinterPaperFromSetup" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="IsKernAsianPunctuation" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="CharacterCompressionType" config:type="short">0</config:config-item>
+   <config:config-item config:name="ApplyUserData" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="DoNotJustifyLinesWithManualBreak" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="SaveThumbnail" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="DoNotMirrorRtlDrawObjs" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="SaveGlobalDocumentLinks" config:type="boolean">false</config:config-item>
    <config:config-item config:name="SmallCapsPercentage66" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="CurrentDatabaseCommandType" config:type="int">0</config:config-item>
+   <config:config-item config:name="SaveVersionOnClose" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="UpdateFromTemplate" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="DoNotCaptureDrawObjsOnPage" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="UseFormerObjectPositioning" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="EmbedSystemFonts" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrinterIndependentLayout" config:type="string">high-resolution</config:config-item>
+   <config:config-item config:name="IsLabelDocument" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="AddFrameOffsets" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="AddExternalLeading" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="MsWordCompMinLineHeightByFly" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="UseOldNumbering" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="OutlineLevelYieldsNumbering" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="DoNotResetParaAttrsForNumFont" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="IgnoreFirstLineIndentInNumbering" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="AllowPrintJobCancel" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="UseFormerLineSpacing" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="AddParaSpacingToTableCells" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="AddParaLineSpacingToTableCells" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="UseFormerTextWrapping" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="RedlineProtectionKey" config:type="base64Binary"/>
+   <config:config-item config:name="ConsiderTextWrapOnObjPos" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="NoGapAfterNoteNumber" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="TableRowKeep" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="TabsRelativeToIndent" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="IgnoreTabsAndBlanksForLineCalculation" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="IgnoreHiddenCharsForLineCalculation" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="TabAtLeftIndentForParagraphsInList" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="Rsid" config:type="int">3836425</config:config-item>
+   <config:config-item config:name="RsidRoot" config:type="int">1179529</config:config-item>
+   <config:config-item config:name="LoadReadonly" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ClipAsCharacterAnchoredWriterFlyFrames" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="UnxForceZeroExtLeading" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="UseOldPrinterMetrics" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="MsWordCompTrailingBlanks" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="MathBaselineAlignment" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="InvertBorderSpacing" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="CollapseEmptyCellPara" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="TabOverflow" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="StylesNoDefault" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ClippedPictures" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="BackgroundParaOverDrawings" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="EmbedFonts" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="EmbedOnlyUsedFonts" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="EmbedLatinScriptFonts" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="EmbedAsianScriptFonts" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="EmptyDbFieldHidesPara" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="EmbedComplexScriptFonts" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="TabOverMargin" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="TabOverSpacing" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="TreatSingleColumnBreakAsPageBreak" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="MsWordUlTrailSpace" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="SurroundTextWrapSmall" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="ApplyParagraphMarkFormatToNumbering" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PropLineSpacingShrinksFirstLine" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="SubtractFlysAnchoredAtFlys" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="DisableOffPagePositioning" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="ContinuousEndnotes" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="ProtectBookmarks" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ProtectFields" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="HyphenateURLs" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="HeaderSpacingBelowLastPara" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="FrameAutowidthWithMorePara" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="GutterAtTop" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="FootnoteInColumnToPageEnd" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="ImagePreferredDPI" config:type="int">0</config:config-item>
+   <config:config-item config:name="AutoFirstLineIndentDisregardLineSpace" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="DoNotBreakWrappedTables" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="JustifyLinesWithShrinking" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="NoNumberingShowFollowBy" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="DropCapPunctuation" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="UseVariableWidthNBSP" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintBlackFonts" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ApplyTextAttrToEmptyLineAtEndOfParagraph" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ApplyParagraphMarkFormatToEmptyLineAtEndOfParagraph" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="HiddenParagraphMarkPerLineProperties" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PaintHellOverHeaderFooter" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="MinRowHeightInclBorder" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="MsWordCompGridMetrics" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="NoClippingWithWrapPolygon" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="AdjustTableLineHeightsToGridHeight" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="BalanceSpacesAndIdeographicSpaces" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ForceTopAlignmentInCellWithFloatingAnchor" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintPaperFromSetup" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="ListLabelAlignmentIgnoresDirection" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintAnnotationMode" config:type="short">0</config:config-item>
+   <config:config-item config:name="PrintGraphics" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintLeftPages" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintControls" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintPageBackground" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintTextPlaceholder" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintDrawings" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintHiddenText" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintProspect" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintTables" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintProspectRTL" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintReversed" config:type="boolean">false</config:config-item>
+   <config:config-item config:name="PrintRightPages" config:type="boolean">true</config:config-item>
+   <config:config-item config:name="PrintFaxName" config:type="string"/>
+   <config:config-item config:name="PrintEmptyPages" config:type="boolean">true</config:config-item>
   </config:config-item-set>
  </office:settings>
  <office:scripts>
@@ -166,7 +179,8 @@
   <style:font-face style:name="Liberation Serif" svg:font-family="&apos;Liberation Serif&apos;" style:font-family-generic="roman" style:font-pitch="variable"/>
   <style:font-face style:name="Lucida Sans" svg:font-family="&apos;Lucida Sans&apos;" style:font-family-generic="system" style:font-pitch="variable"/>
   <style:font-face style:name="Microsoft YaHei" svg:font-family="&apos;Microsoft YaHei&apos;" style:font-family-generic="system" style:font-pitch="variable"/>
-  <style:font-face style:name="NSimSun" svg:font-family="NSimSun" style:font-family-generic="system" style:font-pitch="variable"/>
+  <style:font-face style:name="NSimSun" svg:font-family="NSimSun" style:font-family-generic="modern" style:font-pitch="fixed"/>
+  <style:font-face style:name="NSimSun1" svg:font-family="NSimSun" style:font-family-generic="system" style:font-pitch="variable"/>
   <style:font-face style:name="OpenSymbol" svg:font-family="OpenSymbol" style:font-charset="x-symbol"/>
   <style:font-face style:name="Segoe UI" svg:font-family="&apos;Segoe UI&apos;" style:font-family-generic="swiss" style:font-pitch="variable"/>
   <style:font-face style:name="Segoe UI1" svg:font-family="&apos;Segoe UI&apos;" style:font-family-generic="system" style:font-pitch="variable"/>
@@ -176,14 +190,14 @@
  <office:styles>
   <style:default-style style:family="graphic">
    <style:graphic-properties svg:stroke-color="#3465a4" draw:fill-color="#729fcf" fo:wrap-option="no-wrap" draw:shadow-offset-x="0.1181in" draw:shadow-offset-y="0.1181in" draw:start-line-spacing-horizontal="0.1114in" draw:start-line-spacing-vertical="0.1114in" draw:end-line-spacing-horizontal="0.1114in" draw:end-line-spacing-vertical="0.1114in" style:writing-mode="lr-tb" style:flow-with-text="false"/>
-   <style:paragraph-properties style:text-autospace="ideograph-alpha" style:line-break="strict" loext:tab-stop-distance="0in" style:writing-mode="lr-tb" style:font-independent-line-spacing="false">
+   <style:paragraph-properties style:text-autospace="ideograph-alpha" style:line-break="strict" loext:tab-stop-distance="0in" style:font-independent-line-spacing="false">
     <style:tab-stops/>
    </style:paragraph-properties>
-   <style:text-properties style:use-window-font-color="true" loext:opacity="0%" style:font-name="Liberation Serif" fo:font-size="12pt" fo:language="en" fo:country="US" style:letter-kerning="true" style:font-name-asian="NSimSun" style:font-size-asian="10.5pt" style:language-asian="zh" style:country-asian="CN" style:font-name-complex="Arial1" style:font-size-complex="12pt" style:language-complex="hi" style:country-complex="IN"/>
+   <style:text-properties style:use-window-font-color="true" loext:opacity="0%" style:font-name="Liberation Serif" fo:font-size="12pt" fo:language="en" fo:country="US" style:letter-kerning="true" style:font-name-asian="NSimSun1" style:font-size-asian="10.5pt" style:language-asian="zh" style:country-asian="CN" style:font-name-complex="Arial1" style:font-size-complex="12pt" style:language-complex="hi" style:country-complex="IN" loext:font-optical-sizing="auto"/>
   </style:default-style>
   <style:default-style style:family="paragraph">
-   <style:paragraph-properties fo:orphans="2" fo:widows="2" fo:hyphenation-ladder-count="no-limit" style:text-autospace="ideograph-alpha" style:punctuation-wrap="hanging" style:line-break="strict" style:tab-stop-distance="0.4925in" style:writing-mode="lr-tb"/>
-   <style:text-properties style:use-window-font-color="true" loext:opacity="0%" style:font-name="Liberation Serif" fo:font-size="12pt" fo:language="en" fo:country="US" style:letter-kerning="true" style:font-name-asian="NSimSun" style:font-size-asian="10.5pt" style:language-asian="zh" style:country-asian="CN" style:font-name-complex="Arial1" style:font-size-complex="12pt" style:language-complex="hi" style:country-complex="IN" fo:hyphenate="false" fo:hyphenation-remain-char-count="2" fo:hyphenation-push-char-count="2" loext:hyphenation-no-caps="false" loext:hyphenation-no-last-word="false" loext:hyphenation-word-char-count="no-limit" loext:hyphenation-zone="no-limit"/>
+   <style:paragraph-properties fo:orphans="2" fo:widows="2" fo:hyphenation-ladder-count="no-limit" fo:hyphenation-keep="auto" loext:hyphenation-keep-type="column" loext:hyphenation-keep-line="false" style:text-autospace="ideograph-alpha" style:punctuation-wrap="hanging" style:line-break="strict" style:tab-stop-distance="0.4925in" style:writing-mode="lr-tb"/>
+   <style:text-properties style:use-window-font-color="true" loext:opacity="0%" style:font-name="Liberation Serif" fo:font-size="12pt" fo:language="en" fo:country="US" style:letter-kerning="true" style:font-name-asian="NSimSun1" style:font-size-asian="10.5pt" style:language-asian="zh" style:country-asian="CN" style:font-name-complex="Arial1" style:font-size-complex="12pt" style:language-complex="hi" style:country-complex="IN" loext:font-optical-sizing="auto" fo:hyphenate="false" fo:hyphenation-remain-char-count="2" fo:hyphenation-push-char-count="2" loext:hyphenation-no-caps="false" loext:hyphenation-no-last-word="false" loext:hyphenation-word-char-count="no-limit" loext:hyphenation-zone="no-limit" loext:hyphenation-compound-remain-char-count="2" loext:hyphenation-compound-push-char-count="2"/>
   </style:default-style>
   <style:default-style style:family="table">
    <style:table-properties table:border-model="collapsing"/>
@@ -191,8 +205,10 @@
   <style:default-style style:family="table-row">
    <style:table-row-properties fo:keep-together="auto"/>
   </style:default-style>
-  <style:style style:name="Standard" style:family="paragraph" style:class="text"/>
-  <style:style style:name="Heading" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Text_20_body" style:class="text">
+  <style:style style:name="Standard" style:family="paragraph" style:class="text">
+   <style:text-properties style:font-name="Liberation Sans" fo:font-family="&apos;Liberation Sans&apos;" style:font-family-generic="swiss" style:font-pitch="variable"/>
+  </style:style>
+  <style:style style:name="Heading" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Text_20_body" style:class="chapter">
    <style:paragraph-properties fo:margin-top="0.1665in" fo:margin-bottom="0.0835in" style:contextual-spacing="false" fo:keep-with-next="always"/>
    <style:text-properties style:font-name="Liberation Sans" fo:font-family="&apos;Liberation Sans&apos;" style:font-family-generic="swiss" style:font-pitch="variable" fo:font-size="14pt" style:font-name-asian="Microsoft YaHei" style:font-family-asian="&apos;Microsoft YaHei&apos;" style:font-family-generic-asian="system" style:font-pitch-asian="variable" style:font-size-asian="14pt" style:font-name-complex="Arial1" style:font-family-complex="Arial" style:font-family-generic-complex="system" style:font-pitch-complex="variable" style:font-size-complex="14pt"/>
   </style:style>
@@ -210,11 +226,11 @@
    <style:paragraph-properties text:number-lines="false" text:line-number="0"/>
    <style:text-properties fo:language="zxx" fo:country="none" style:font-size-asian="12pt" style:language-asian="zxx" style:country-asian="none" style:font-name-complex="Arial" style:font-family-complex="Arial" style:font-family-generic-complex="swiss" style:language-complex="zxx" style:country-complex="none"/>
   </style:style>
-  <style:style style:name="Heading_20_1" style:display-name="Heading 1" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" loext:linked-style-name="Заголовок_20_1_20_Знак" style:default-outline-level="1" style:class="text">
+  <style:style style:name="Heading_20_1" style:display-name="Heading 1" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" loext:linked-style-name="Заголовок_20_1_20_Знак" style:default-outline-level="1" style:class="chapter">
    <style:paragraph-properties fo:margin-top="0.1665in" fo:margin-bottom="0.0835in" style:contextual-spacing="false"/>
    <style:text-properties fo:font-size="130%" fo:font-weight="bold" style:font-size-asian="130%" style:font-weight-asian="bold" style:font-size-complex="130%" style:font-weight-complex="bold"/>
   </style:style>
-  <style:style style:name="Heading_20_4" style:display-name="Heading 4" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Standard" loext:linked-style-name="Заголовок_20_4_20_Знак" style:default-outline-level="4" style:list-style-name="" style:class="text">
+  <style:style style:name="Heading_20_4" style:display-name="Heading 4" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Standard" loext:linked-style-name="Заголовок_20_4_20_Знак" style:default-outline-level="4" style:list-style-name="" style:class="chapter">
    <style:paragraph-properties fo:margin-top="0.028in" fo:margin-bottom="0in" style:contextual-spacing="false" fo:keep-together="always" fo:keep-with-next="always"/>
    <style:text-properties fo:color="#2e74b5" loext:opacity="100%" style:font-name="Calibri Light" fo:font-family="&apos;Calibri Light&apos;" style:font-family-generic="roman" style:font-pitch="variable" fo:font-style="italic" style:font-name-asian="Calibri1" style:font-family-asian="Calibri" style:font-family-generic-asian="system" style:font-pitch-asian="variable" style:font-style-asian="italic" style:font-name-complex="Lucida Sans" style:font-family-complex="&apos;Lucida Sans&apos;" style:font-family-generic-complex="system" style:font-pitch-complex="variable" style:font-style-complex="italic">
     <loext:char-complex-color loext:theme-type="accent1" loext:color-type="theme">
@@ -276,7 +292,7 @@
    <style:text-properties style:font-name="Segoe UI" fo:font-family="&apos;Segoe UI&apos;" style:font-family-generic="swiss" style:font-pitch="variable" fo:font-size="9pt" style:font-size-asian="9pt" style:font-name-complex="Segoe UI1" style:font-family-complex="&apos;Segoe UI&apos;" style:font-family-generic-complex="system" style:font-pitch-complex="variable" style:font-size-complex="9pt"/>
   </style:style>
   <style:style style:name="_30_1_5f_Стиль" style:display-name="01_Стиль" style:family="paragraph" style:parent-style-name="Standard" loext:linked-style-name="_30_1_5f_Стиль_20_Знак">
-   <style:paragraph-properties fo:margin-left="0.248in" fo:text-align="justify" style:justify-single-word="false">
+   <style:paragraph-properties fo:margin-left="0.248in" fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false">
     <style:tab-stops>
      <style:tab-stop style:position="0.25in"/>
     </style:tab-stops>
@@ -290,11 +306,11 @@
    <style:text-properties style:font-name="Liberation Sans" fo:font-family="&apos;Liberation Sans&apos;" style:font-family-generic="swiss" style:font-pitch="variable"/>
   </style:style>
   <style:style style:name="Table_20_Heading" style:display-name="Table Heading" style:family="paragraph" style:parent-style-name="Table_20_Contents" style:class="extra">
-   <style:paragraph-properties fo:text-align="center" style:justify-single-word="false" text:number-lines="false" text:line-number="0"/>
+   <style:paragraph-properties fo:text-align="center" style:justify-single-word="false" text:number-lines="false" text:line-number="0" loext:paragraph-composer="false"/>
    <style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="code_5f_vbscript" style:display-name="code_vbscript" style:family="paragraph" style:parent-style-name="code_5f_cpp"/>
-  <style:style style:name="Heading_20_2" style:display-name="Heading 2" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" style:default-outline-level="2" style:class="text">
+  <style:style style:name="Heading_20_2" style:display-name="Heading 2" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" style:default-outline-level="2" style:class="chapter">
    <style:paragraph-properties fo:margin-top="0.139in" fo:margin-bottom="0.0835in" style:contextual-spacing="false"/>
    <style:text-properties fo:font-size="115%" fo:font-weight="bold" style:font-size-asian="115%" style:font-weight-asian="bold" style:font-size-complex="115%" style:font-weight-complex="bold"/>
   </style:style>
@@ -312,7 +328,7 @@
     </style:tab-stops>
    </style:paragraph-properties>
   </style:style>
-  <style:style style:name="Heading_20_3" style:display-name="Heading 3" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" style:default-outline-level="3" style:class="text">
+  <style:style style:name="Heading_20_3" style:display-name="Heading 3" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" style:default-outline-level="3" style:class="chapter">
    <style:paragraph-properties fo:margin-top="0.0972in" fo:margin-bottom="0.0835in" style:contextual-spacing="false"/>
    <style:text-properties fo:font-size="101%" fo:font-weight="bold" style:font-size-asian="101%" style:font-weight-asian="bold" style:font-size-complex="101%" style:font-weight-complex="bold"/>
   </style:style>
@@ -334,6 +350,10 @@
      <style:tab-stop style:position="6.6929in" style:type="right"/>
     </style:tab-stops>
    </style:paragraph-properties>
+  </style:style>
+  <style:style style:name="Horizontal_20_Line" style:display-name="Horizontal Line" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Text_20_body" style:class="html">
+   <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0.1965in" style:contextual-spacing="false" style:border-line-width-bottom="0.0008in 0.0016in 0.0008in" fo:padding="0in" fo:border-left="none" fo:border-right="none" fo:border-top="none" fo:border-bottom="0.14pt double #808080" text:number-lines="false" text:line-number="0" style:join-border="false"/>
+   <style:text-properties fo:font-size="6pt" style:font-size-asian="6pt" style:font-size-complex="6pt"/>
   </style:style>
   <style:style style:name="Default_20_Paragraph_20_Font" style:display-name="Default Paragraph Font" style:family="text"/>
   <style:style style:name="Заголовок_20_1_20_Знак" style:display-name="Заголовок 1 Знак" style:family="text" style:parent-style-name="Default_20_Paragraph_20_Font">
@@ -616,6 +636,12 @@
   </style:style>
   <style:style style:name="Visited_20_Internet_20_Link" style:display-name="Visited Internet Link" style:family="text">
    <style:text-properties fo:color="#800000" loext:opacity="100%" fo:language="zxx" fo:country="none" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color" style:language-asian="zxx" style:country-asian="none" style:language-complex="zxx" style:country-complex="none"/>
+  </style:style>
+  <style:style style:name="Strong_20_Emphasis" style:display-name="Strong Emphasis" style:family="text">
+   <style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
+  </style:style>
+  <style:style style:name="Source_20_Text" style:display-name="Source Text" style:family="text">
+   <style:text-properties style:font-name="Liberation Mono" fo:font-family="&apos;Liberation Mono&apos;" style:font-family-generic="modern" style:font-pitch="fixed" style:font-name-asian="NSimSun" style:font-family-asian="NSimSun" style:font-family-generic-asian="modern" style:font-pitch-asian="fixed" style:font-name-complex="Liberation Mono" style:font-family-complex="&apos;Liberation Mono&apos;" style:font-family-generic-complex="modern" style:font-pitch-complex="fixed"/>
   </style:style>
   <style:style style:name="Graphics" style:family="graphic">
    <style:graphic-properties text:anchor-type="paragraph" svg:x="0in" svg:y="0in" style:wrap="dynamic" style:number-wrapped-paragraphs="no-limit" style:wrap-contour="false" style:vertical-pos="top" style:vertical-rel="paragraph" style:horizontal-pos="center" style:horizontal-rel="paragraph" fo:background-color="transparent" draw:fill="none" draw:fill-color="#729fcf"/>
@@ -1928,200 +1954,540 @@
   </loext:theme>
  </office:styles>
  <office:automatic-styles>
+  <style:style style:name="Table1" style:family="table">
+   <style:table-properties style:width="6.6931in" table:align="left"/>
+  </style:style>
+  <style:style style:name="Table1.A" style:family="table-column">
+   <style:table-column-properties style:column-width="1.866in"/>
+  </style:style>
+  <style:style style:name="Table1.B" style:family="table-column">
+   <style:table-column-properties style:column-width="2.1792in"/>
+  </style:style>
+  <style:style style:name="Table1.C" style:family="table-column">
+   <style:table-column-properties style:column-width="2.6479in"/>
+  </style:style>
+  <style:style style:name="Table1.A1" style:family="table-cell">
+   <style:table-cell-properties style:vertical-align="middle" fo:padding-left="0in" fo:padding-right="0in" fo:padding-top="0in" fo:padding-bottom="0.0194in" fo:border-left="none" fo:border-right="none" fo:border-top="none" fo:border-bottom="0.05pt solid #dcdfe5"/>
+  </style:style>
+  <style:style style:name="Table1.A6" style:family="table-cell">
+   <style:table-cell-properties style:vertical-align="middle" fo:padding="0in" fo:border="none"/>
+  </style:style>
   <style:style style:name="P1" style:family="paragraph" style:parent-style-name="Header">
    <style:text-properties fo:language="en" fo:country="US" officeooo:rsid="04cce7b4" officeooo:paragraph-rsid="04cce7b4"/>
   </style:style>
-  <style:style style:name="P2" style:family="paragraph" style:parent-style-name="Header">
-   <style:text-properties fo:language="en" fo:country="US" officeooo:rsid="04cce7b4" officeooo:paragraph-rsid="04cce7b4"/>
+  <style:style style:name="P2" style:family="paragraph" style:parent-style-name="Heading_20_1">
+   <style:paragraph-properties style:writing-mode="lr-tb"/>
+   <style:text-properties fo:font-size="18pt" style:font-size-asian="18pt" style:font-size-complex="18pt"/>
   </style:style>
-  <style:style style:name="P3" style:family="paragraph" style:parent-style-name="Heading_20_2">
-   <style:text-properties fo:language="en" fo:country="US"/>
-  </style:style>
-  <style:style style:name="P4" style:family="paragraph" style:parent-style-name="Heading_20_2">
-   <style:text-properties fo:language="en" fo:country="US" officeooo:paragraph-rsid="0038856e"/>
-  </style:style>
-  <style:style style:name="P5" style:family="paragraph" style:parent-style-name="Standard">
-   <style:text-properties fo:language="en" fo:country="US"/>
-  </style:style>
-  <style:style style:name="P6" style:family="paragraph" style:parent-style-name="Heading_20_1" style:master-page-name="">
-   <loext:graphic-properties draw:fill="none"/>
-   <style:paragraph-properties fo:margin-left="0in" fo:margin-right="0in" fo:margin-top="0.1665in" fo:margin-bottom="0in" style:contextual-spacing="false" fo:line-height="108%" fo:text-align="start" style:justify-single-word="false" fo:keep-together="always" fo:orphans="2" fo:widows="2" fo:text-indent="0in" style:auto-text-indent="false" style:page-number="auto" fo:background-color="transparent" fo:keep-with-next="always" style:writing-mode="lr-tb"/>
-   <style:text-properties style:font-name="Liberation Sans" fo:language="en" fo:country="US"/>
-  </style:style>
-  <style:style style:name="P7" style:family="paragraph" style:parent-style-name="Standard">
-   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false"/>
-   <style:text-properties style:font-name="Liberation Sans" fo:language="en" fo:country="US" officeooo:paragraph-rsid="0038856e"/>
-  </style:style>
-  <style:style style:name="P8" style:family="paragraph" style:parent-style-name="Standard">
-   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false"/>
+  <style:style style:name="P3" style:family="paragraph" style:parent-style-name="Standard">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
    <style:text-properties style:font-name="Liberation Sans" fo:font-size="12pt" fo:language="en" fo:country="US" style:font-size-asian="12pt" style:font-name-complex="Times New Roman1" style:font-size-complex="12pt"/>
   </style:style>
-  <style:style style:name="P9" style:family="paragraph" style:parent-style-name="Standard">
-   <style:text-properties style:font-name="Liberation Sans" fo:font-size="12pt" fo:language="en" fo:country="US" style:font-size-asian="12pt" style:font-name-complex="Arial1" style:font-size-complex="12pt"/>
+  <style:style style:name="P4" style:family="paragraph" style:parent-style-name="Heading_20_1">
+   <style:text-properties fo:font-size="16pt" style:font-size-asian="16pt" style:font-size-complex="16pt"/>
   </style:style>
-  <style:style style:name="P10" style:family="paragraph" style:parent-style-name="Standard">
-   <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0.111in" style:contextual-spacing="true" fo:line-height="107%"/>
-   <style:text-properties style:font-name="Liberation Sans" fo:font-size="14pt" fo:language="en" fo:country="US" style:font-size-asian="14pt" style:font-size-complex="14pt"/>
+  <style:style style:name="P5" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
   </style:style>
-  <style:style style:name="P11" style:family="paragraph" style:parent-style-name="Standard">
-   <style:text-properties style:font-name="Liberation Sans" fo:font-size="14pt" fo:language="en" fo:country="US" style:font-size-asian="14pt" style:font-size-complex="14pt"/>
+  <style:style style:name="P6" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L1">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
   </style:style>
-  <style:style style:name="P12" style:family="paragraph" style:parent-style-name="Heading_20_1" style:list-style-name="L1" style:master-page-name="First_20_Page">
-   <loext:graphic-properties draw:fill="none"/>
-   <style:paragraph-properties fo:margin-left="0in" fo:margin-right="0in" fo:margin-top="0.1665in" fo:margin-bottom="0in" style:contextual-spacing="false" fo:line-height="108%" fo:text-align="start" style:justify-single-word="false" fo:keep-together="always" fo:orphans="2" fo:widows="2" fo:text-indent="0in" style:auto-text-indent="false" style:page-number="auto" fo:background-color="transparent" fo:keep-with-next="always" style:writing-mode="lr-tb"/>
-   <style:text-properties fo:color="#000000" loext:opacity="100%" style:font-name="Liberation Sans" fo:language="en" fo:country="US" fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
+  <style:style style:name="P7" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L1">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
   </style:style>
-  <style:style style:name="P13" style:family="paragraph" style:parent-style-name="Heading_20_2">
-   <style:text-properties fo:language="en" fo:country="US"/>
+  <style:style style:name="P8" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
   </style:style>
-  <style:style style:name="P14" style:family="paragraph" style:parent-style-name="Heading_20_2">
-   <style:text-properties fo:language="en" fo:country="US" officeooo:rsid="0029936f"/>
+  <style:style style:name="P9" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L2">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
   </style:style>
-  <style:style style:name="P15" style:family="paragraph" style:parent-style-name="Heading_20_2">
-   <style:text-properties fo:language="en" fo:country="US" officeooo:paragraph-rsid="0038856e"/>
+  <style:style style:name="P10" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:text-properties style:font-name="Liberation Serif"/>
   </style:style>
-  <style:style style:name="P16" style:family="paragraph" style:parent-style-name="Heading_20_2">
-   <style:text-properties fo:language="en" fo:country="US" officeooo:paragraph-rsid="0039659a"/>
+  <style:style style:name="P11" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
+   <style:text-properties style:font-name="Liberation Serif"/>
   </style:style>
-  <style:style style:name="P17" style:family="paragraph" style:parent-style-name="Standard" style:list-style-name="L2">
-   <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0.111in" style:contextual-spacing="true" fo:line-height="107%"/>
-   <style:text-properties style:font-name="Liberation Sans" fo:font-size="14pt" fo:language="en" fo:country="US" style:font-size-asian="14pt" style:font-size-complex="14pt"/>
+  <style:style style:name="P12" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties style:writing-mode="lr-tb"/>
   </style:style>
-  <style:style style:name="P18" style:family="paragraph" style:parent-style-name="Standard">
-   <style:text-properties style:font-name="Liberation Sans" fo:font-size="14pt" fo:language="en" fo:country="US" officeooo:paragraph-rsid="0039659a" style:font-size-asian="14pt" style:font-size-complex="14pt"/>
+  <style:style style:name="P13" style:family="paragraph" style:parent-style-name="Heading_20_1">
+   <style:text-properties fo:font-size="14pt" style:font-size-asian="14pt" style:font-size-complex="14pt"/>
   </style:style>
-  <style:style style:name="P19" style:family="paragraph" style:parent-style-name="Standard">
-   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false"/>
-   <style:text-properties style:font-name="Liberation Sans" fo:language="en" fo:country="US" officeooo:paragraph-rsid="0039659a"/>
+  <style:style style:name="P14" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
+   <style:text-properties style:font-name="Liberation Serif" fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
   </style:style>
-  <style:style style:name="P20" style:family="paragraph" style:parent-style-name="Standard">
-   <style:text-properties style:font-name="Liberation Sans" fo:font-size="14pt" fo:language="en" fo:country="US" officeooo:paragraph-rsid="0039659a" style:font-size-asian="14pt" style:font-size-complex="14pt"/>
+  <style:style style:name="P15" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L3">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P16" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L4">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P17" style:family="paragraph" style:parent-style-name="code_5f_cpp">
+   <style:paragraph-properties style:writing-mode="lr-tb"/>
+   <style:text-properties fo:font-size="10pt" style:font-size-asian="10pt" style:font-size-complex="10pt"/>
+  </style:style>
+  <style:style style:name="P18" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L5">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P19" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L5">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P20" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties fo:margin-left="0in" fo:margin-right="0in" fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false" fo:text-indent="0in" style:auto-text-indent="false" style:writing-mode="lr-tb"/>
+   <style:text-properties style:font-name="Liberation Sans"/>
+  </style:style>
+  <style:style style:name="P21" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L6">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P22" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties style:writing-mode="lr-tb"/>
+   <style:text-properties style:font-name="Liberation Sans"/>
+  </style:style>
+  <style:style style:name="P23" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
+   <style:text-properties style:font-name="Liberation Sans"/>
+  </style:style>
+  <style:style style:name="P24" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L7">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" style:writing-mode="lr-tb" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P25" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="L7">
+   <style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" loext:paragraph-composer="false"/>
+  </style:style>
+  <style:style style:name="P26" style:family="paragraph" style:parent-style-name="Text_20_body">
+   <style:text-properties style:font-name="Liberation Sans"/>
   </style:style>
   <style:style style:name="T1" style:family="text">
-   <style:text-properties fo:color="#000000" loext:opacity="100%" fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
+   <style:text-properties style:font-name="Liberation Serif"/>
   </style:style>
   <style:style style:name="T2" style:family="text">
-   <style:text-properties officeooo:rsid="0029936f"/>
+   <style:text-properties style:text-line-through-style="none" style:text-line-through-type="none" style:font-name="Liberation Sans" fo:font-size="12pt" style:text-underline-style="none" fo:font-weight="normal" style:text-blinking="false" loext:padding="0in" loext:border="none"/>
   </style:style>
   <style:style style:name="T3" style:family="text">
-   <style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
+   <style:text-properties style:text-line-through-style="none" style:text-line-through-type="none" style:font-name="Liberation Sans" fo:font-size="12pt" style:text-underline-style="none" fo:font-weight="bold" style:text-blinking="false" loext:padding="0in" loext:border="none"/>
   </style:style>
   <style:style style:name="T4" style:family="text">
-   <style:text-properties officeooo:rsid="0038856e"/>
+   <style:text-properties style:text-line-through-style="none" style:text-line-through-type="none" style:font-name="Liberation Sans" fo:font-size="10.5pt" style:text-underline-style="none" fo:font-weight="bold" style:text-blinking="false" loext:padding-left="0in" loext:padding-right="0in" loext:padding-top="0in" loext:padding-bottom="0.0193in" loext:border-left="none" loext:border-right="none" loext:border-top="none" loext:border-bottom="0.06pt solid #f2f4f7"/>
   </style:style>
   <style:style style:name="T5" style:family="text">
-   <style:text-properties fo:color="#810081" loext:opacity="100%" style:font-name="Liberation Sans" fo:font-size="12pt" style:font-size-asian="12pt" style:font-name-complex="Times New Roman1" style:font-size-complex="12pt"/>
+   <style:text-properties style:text-line-through-style="none" style:text-line-through-type="none" style:font-name="Liberation Sans" fo:font-size="10.5pt" style:text-underline-style="none" fo:font-weight="normal" style:text-blinking="false" loext:padding-left="0in" loext:padding-right="0in" loext:padding-top="0in" loext:padding-bottom="0.0193in" loext:border-left="none" loext:border-right="none" loext:border-top="none" loext:border-bottom="0.06pt solid #f2f4f7"/>
   </style:style>
   <style:style style:name="T6" style:family="text">
-   <style:text-properties fo:color="#810081" loext:opacity="100%" style:font-name="Liberation Sans" fo:font-size="10pt" style:font-size-asian="10pt" style:font-name-complex="Arial1" style:font-size-complex="10pt"/>
+   <style:text-properties style:font-name="Liberation Sans"/>
   </style:style>
   <style:style style:name="T7" style:family="text">
-   <style:text-properties style:font-name="Liberation Sans" fo:language="en" fo:country="US"/>
+   <style:text-properties style:text-line-through-style="none" style:text-line-through-type="none" fo:font-size="12pt" style:text-underline-style="none" fo:font-weight="bold" style:text-blinking="false" loext:padding="0in" loext:border="none"/>
+  </style:style>
+  <style:style style:name="fr1" style:family="graphic" style:parent-style-name="Graphics">
+   <style:graphic-properties style:vertical-pos="from-top" style:vertical-rel="paragraph" style:horizontal-pos="from-left" style:horizontal-rel="paragraph" style:mirror="none" fo:clip="rect(0in, 0in, 0in, 0in)" draw:luminance="0%" draw:contrast="0%" draw:red="0%" draw:green="0%" draw:blue="0%" draw:gamma="100%" draw:color-inversion="false" draw:image-opacity="100%" draw:color-mode="standard"/>
+  </style:style>
+  <style:style style:name="fr2" style:family="graphic" style:parent-style-name="Graphics">
+   <style:graphic-properties style:horizontal-pos="center" style:horizontal-rel="paragraph" style:mirror="none" fo:clip="rect(0in, 0in, 0in, 0in)" draw:luminance="0%" draw:contrast="0%" draw:red="0%" draw:green="0%" draw:blue="0%" draw:gamma="100%" draw:color-inversion="false" draw:image-opacity="100%" draw:color-mode="standard"/>
   </style:style>
   <text:list-style style:name="L1">
-   <text:list-level-style-number text:level="1" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%" style:num-format="1">
+   <text:list-level-style-number text:level="1" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="2" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%" style:num-format="1" text:display-levels="2">
+   <text:list-level-style-number text:level="2" text:style-name="Numbering_20_Symbols" loext:num-list-format="%2%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="3" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%" style:num-format="1" text:display-levels="3">
+   <text:list-level-style-number text:level="3" text:style-name="Numbering_20_Symbols" loext:num-list-format="%3%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="4" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%" style:num-format="1" text:display-levels="4">
+   <text:list-level-style-number text:level="4" text:style-name="Numbering_20_Symbols" loext:num-list-format="%4%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="5" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%.%5%" style:num-format="1" text:display-levels="5">
+   <text:list-level-style-number text:level="5" text:style-name="Numbering_20_Symbols" loext:num-list-format="%5%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="6" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%.%5%.%6%" style:num-format="1" text:display-levels="6">
+   <text:list-level-style-number text:level="6" text:style-name="Numbering_20_Symbols" loext:num-list-format="%6%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="7" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%.%5%.%6%.%7%" style:num-format="1" text:display-levels="7">
+   <text:list-level-style-number text:level="7" text:style-name="Numbering_20_Symbols" loext:num-list-format="%7%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="8" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%.%5%.%6%.%7%.%8%" style:num-format="1" text:display-levels="8">
+   <text:list-level-style-number text:level="8" text:style-name="Numbering_20_Symbols" loext:num-list-format="%8%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="9" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%.%5%.%6%.%7%.%8%.%9%" style:num-format="1" text:display-levels="9">
+   <text:list-level-style-number text:level="9" text:style-name="Numbering_20_Symbols" loext:num-list-format="%9%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
-   <text:list-level-style-number text:level="10" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%.%2%.%3%.%4%.%5%.%6%.%7%.%8%.%9%.%10%" style:num-format="1" text:display-levels="10">
+   <text:list-level-style-number text:level="10" text:style-name="Numbering_20_Symbols" loext:num-list-format="%10%." style:num-suffix="." style:num-format="1">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
     </style:list-level-properties>
    </text:list-level-style-number>
   </text:list-style>
   <text:list-style style:name="L2">
-   <text:list-level-style-bullet text:level="1" text:style-name="Bullet_20_Symbols" loext:num-list-format="%1%" text:bullet-char="-">
+   <text:list-level-style-bullet text:level="1" text:style-name="Bullet_20_Symbols" loext:num-list-format="%1%" text:bullet-char="•">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
     </style:list-level-properties>
-    <style:text-properties style:font-name="OpenSymbol"/>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="2" text:style-name="Bullet_20_Symbols" loext:num-list-format="%2%" text:bullet-char="◦">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="3" text:style-name="Bullet_20_Symbols" loext:num-list-format="%3%" text:bullet-char="▪">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="4" text:style-name="Bullet_20_Symbols" loext:num-list-format="%4%" text:bullet-char="•">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="5" text:style-name="Bullet_20_Symbols" loext:num-list-format="%5%" text:bullet-char="◦">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="6" text:style-name="Bullet_20_Symbols" loext:num-list-format="%6%" text:bullet-char="▪">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="7" text:style-name="Bullet_20_Symbols" loext:num-list-format="%7%" text:bullet-char="•">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="8" text:style-name="Bullet_20_Symbols" loext:num-list-format="%8%" text:bullet-char="◦">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="9" text:style-name="Bullet_20_Symbols" loext:num-list-format="%9%" text:bullet-char="▪">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
    <text:list-level-style-bullet text:level="10" text:style-name="Bullet_20_Symbols" loext:num-list-format="%10%" text:bullet-char="•">
     <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
      <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
     </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
    </text:list-level-style-bullet>
+  </text:list-style>
+  <text:list-style style:name="L3">
+   <text:list-level-style-number text:level="1" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="2" text:style-name="Numbering_20_Symbols" loext:num-list-format="%2%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="3" text:style-name="Numbering_20_Symbols" loext:num-list-format="%3%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="4" text:style-name="Numbering_20_Symbols" loext:num-list-format="%4%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="5" text:style-name="Numbering_20_Symbols" loext:num-list-format="%5%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="6" text:style-name="Numbering_20_Symbols" loext:num-list-format="%6%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="7" text:style-name="Numbering_20_Symbols" loext:num-list-format="%7%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="8" text:style-name="Numbering_20_Symbols" loext:num-list-format="%8%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="9" text:style-name="Numbering_20_Symbols" loext:num-list-format="%9%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="10" text:style-name="Numbering_20_Symbols" loext:num-list-format="%10%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+  </text:list-style>
+  <text:list-style style:name="L4">
+   <text:list-level-style-bullet text:level="1" text:style-name="Bullet_20_Symbols" loext:num-list-format="%1%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="2" text:style-name="Bullet_20_Symbols" loext:num-list-format="%2%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="3" text:style-name="Bullet_20_Symbols" loext:num-list-format="%3%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="4" text:style-name="Bullet_20_Symbols" loext:num-list-format="%4%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="5" text:style-name="Bullet_20_Symbols" loext:num-list-format="%5%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="6" text:style-name="Bullet_20_Symbols" loext:num-list-format="%6%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="7" text:style-name="Bullet_20_Symbols" loext:num-list-format="%7%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="8" text:style-name="Bullet_20_Symbols" loext:num-list-format="%8%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="9" text:style-name="Bullet_20_Symbols" loext:num-list-format="%9%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="10" text:style-name="Bullet_20_Symbols" loext:num-list-format="%10%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+  </text:list-style>
+  <text:list-style style:name="L5">
+   <text:list-level-style-bullet text:level="1" text:style-name="Bullet_20_Symbols" loext:num-list-format="%1%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="2" text:style-name="Bullet_20_Symbols" loext:num-list-format="%2%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="3" text:style-name="Bullet_20_Symbols" loext:num-list-format="%3%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="4" text:style-name="Bullet_20_Symbols" loext:num-list-format="%4%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="5" text:style-name="Bullet_20_Symbols" loext:num-list-format="%5%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="6" text:style-name="Bullet_20_Symbols" loext:num-list-format="%6%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="7" text:style-name="Bullet_20_Symbols" loext:num-list-format="%7%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="8" text:style-name="Bullet_20_Symbols" loext:num-list-format="%8%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="9" text:style-name="Bullet_20_Symbols" loext:num-list-format="%9%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="10" text:style-name="Bullet_20_Symbols" loext:num-list-format="%10%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+  </text:list-style>
+  <text:list-style style:name="L6">
+   <text:list-level-style-bullet text:level="1" text:style-name="Bullet_20_Symbols" loext:num-list-format="%1%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="2" text:style-name="Bullet_20_Symbols" loext:num-list-format="%2%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="3" text:style-name="Bullet_20_Symbols" loext:num-list-format="%3%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="4" text:style-name="Bullet_20_Symbols" loext:num-list-format="%4%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="5" text:style-name="Bullet_20_Symbols" loext:num-list-format="%5%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="6" text:style-name="Bullet_20_Symbols" loext:num-list-format="%6%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="7" text:style-name="Bullet_20_Symbols" loext:num-list-format="%7%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="8" text:style-name="Bullet_20_Symbols" loext:num-list-format="%8%" text:bullet-char="◦">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="9" text:style-name="Bullet_20_Symbols" loext:num-list-format="%9%" text:bullet-char="▪">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+   <text:list-level-style-bullet text:level="10" text:style-name="Bullet_20_Symbols" loext:num-list-format="%10%" text:bullet-char="•">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
+    </style:list-level-properties>
+    <style:text-properties fo:font-family="OpenSymbol"/>
+   </text:list-level-style-bullet>
+  </text:list-style>
+  <text:list-style style:name="L7">
+   <text:list-level-style-number text:level="1" text:style-name="Numbering_20_Symbols" loext:num-list-format="%1%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.5in" fo:text-indent="-0.25in" fo:margin-left="0.5in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="2" text:style-name="Numbering_20_Symbols" loext:num-list-format="%2%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="3" text:style-name="Numbering_20_Symbols" loext:num-list-format="%3%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="4" text:style-name="Numbering_20_Symbols" loext:num-list-format="%4%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="5" text:style-name="Numbering_20_Symbols" loext:num-list-format="%5%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="6" text:style-name="Numbering_20_Symbols" loext:num-list-format="%6%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="7" text:style-name="Numbering_20_Symbols" loext:num-list-format="%7%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="8" text:style-name="Numbering_20_Symbols" loext:num-list-format="%8%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="9" text:style-name="Numbering_20_Symbols" loext:num-list-format="%9%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
+   <text:list-level-style-number text:level="10" text:style-name="Numbering_20_Symbols" loext:num-list-format="%10%." style:num-suffix="." style:num-format="1">
+    <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+     <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
+    </style:list-level-properties>
+   </text:list-level-style-number>
   </text:list-style>
   <style:page-layout style:name="pm1">
    <style:page-layout-properties fo:page-width="8.2681in" fo:page-height="11.6929in" style:num-format="1" style:print-orientation="portrait" fo:margin-top="0.7874in" fo:margin-bottom="0.7874in" fo:margin-left="0.7874in" fo:margin-right="0.7874in" style:writing-mode="lr-tb" style:layout-grid-color="#c0c0c0" style:layout-grid-lines="20" style:layout-grid-base-height="0.278in" style:layout-grid-ruby-height="0.139in" style:layout-grid-mode="none" style:layout-grid-ruby-below="false" style:layout-grid-print="false" style:layout-grid-display="false" style:layout-grid-base-width="0.278in" style:layout-grid-snap-to="true" style:footnote-max-height="0in" loext:margin-gutter="0in">
@@ -2161,7 +2527,7 @@
   </style:master-page>
  </office:master-styles>
  <office:body>
-  <office:text>
+  <office:text text:use-soft-page-breaks="true">
    <text:sequence-decls>
     <text:sequence-decl text:display-outline-level="0" text:name="Illustration"/>
     <text:sequence-decl text:display-outline-level="0" text:name="Table"/>
@@ -2169,50 +2535,393 @@
     <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
     <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
    </text:sequence-decls>
+   <text:h text:style-name="P2" text:outline-level="1" text:is-list-header="true">Introduction </text:h>
+   <text:p text:style-name="P3"/>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">1. What are the Eco Platform and Eco OS</text:h>
+   <text:p text:style-name="P5"><text:span text:style-name="T1">Any computing system is a single </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">ecosystem</text:span></text:span><text:span text:style-name="T1"> consisting of three interrelated layers:</text:span></text:p>
    <text:list text:style-name="L1">
-    <text:list-header>
-     <text:h text:style-name="P12" text:outline-level="1">Introduction</text:h>
-    </text:list-header>
+    <text:list-item>
+     <text:p text:style-name="P6"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Hardware:</text:span></text:span><text:span text:style-name="T1"> microcontrollers (MCU), central processing units (CPU), systems-on-chip (SoC) and peripheral devices of various architectures (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">x86</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">ARM</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">RISC-V</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">AVR</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">MIPS</text:span></text:span><text:span text:style-name="T1">).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P6"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">System software and component environment:</text:span></text:span><text:span text:style-name="T1"> the operating system </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Eco OS</text:span></text:span><text:span text:style-name="T1"> (RF patent No. 2718235) and the component environment </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">Eco.Framework</text:span></text:span></text:span><text:span text:style-name="T1">, which provide resource management and standard building blocks.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Application software:</text:span></text:span><text:span text:style-name="T1"> programs and algorithms that solve specific user tasks.</text:span></text:p>
+    </text:list-item>
    </text:list>
-   <text:p text:style-name="P8"/>
-   <text:p text:style-name="P8">Welcome to the ECO SDK Documentation Portal! This comprehensive guide will help you understand and implement the various components available in the ECO SDK.</text:p>
-   <text:h text:style-name="P3" text:outline-level="2" text:is-list-header="true"><text:bookmark-start text:name="__RefHeading___Toc72871_228845717"/>What is Eco.Framework?<text:bookmark-end text:name="__RefHeading___Toc72871_228845717"/></text:h>
-   <text:p text:style-name="P8"/>
-   <text:p text:style-name="P8">The ECO SDK provides a collection of powerful components and utilities for building robust applications. Each component is designed with performance, reliability, and ease of use in mind.</text:p>
-   <text:p text:style-name="P9"/>
-   <text:h text:style-name="P14" text:outline-level="2" text:is-list-header="true"><text:bookmark-start text:name="__RefHeading___Toc72873_228845717"/>Getting Started<text:bookmark-end text:name="__RefHeading___Toc72873_228845717"/></text:h>
-   <text:p text:style-name="P10">This documentation portal provides detailed information about:</text:p>
-   <text:p text:style-name="P10"/>
+   <text:p text:style-name="P8"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Why C (ANSI C89 standard) was chosen as the main language for examples:</text:span></text:span><text:span text:style-name="T1"><text:line-break/>ACOM technology is </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">language-independent</text:span></text:span><text:span text:style-name="T1"> (it relies on a binary standard for the layout of pointers in memory), but the basic system components </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">Eco.Framework</text:span></text:span><text:span text:style-name="T1"> and the examples in the documentation are written in </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">the C language (C89 standard)</text:span></text:span><text:span text:style-name="T1"> for the following reasons:</text:span></text:p>
    <text:list text:style-name="L2">
     <text:list-item>
-     <text:p text:style-name="P17"><text:span text:style-name="T3">Component Documentation</text:span>: Comprehensive guides for each SDK component</text:p>
+     <text:p text:style-name="P9"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Absolute portability:</text:span></text:span><text:span text:style-name="T1"> C89 standard compilers exist for every processor architecture — from the simplest 8-bit microcontrollers to modern 64-bit multi-core servers and neural accelerators.</text:span></text:p>
     </text:list-item>
     <text:list-item>
-     <text:p text:style-name="P17"><text:span text:style-name="T3">API Reference</text:span>: Detailed API documentation with examples</text:p>
+     <text:p text:style-name="P9"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Predictability and compactness:</text:span></text:span><text:span text:style-name="T1"> the C language adds no hidden runtime overhead and guarantees deterministic response time and minimal machine code size.</text:span></text:p>
     </text:list-item>
     <text:list-item>
-     <text:p text:style-name="P17"><text:span text:style-name="T3">Best Practices</text:span>: Guidelines for optimal implementation</text:p>
-    </text:list-item>
-    <text:list-item>
-     <text:p text:style-name="P17"><text:span text:style-name="T3">Architecture</text:span>: Understanding the system architecture</text:p>
+     <text:p text:style-name="P9"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Reliability and standardization:</text:span></text:span><text:span text:style-name="T1"> for critically important industries (aviation, aerospace, automotive, energy), there are strict industry standards for safe coding in C (for example, </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">MISRA C</text:span></text:span><text:span text:style-name="T1">).</text:span></text:p>
     </text:list-item>
    </text:list>
-   <text:h text:style-name="P4" text:outline-level="2" text:is-list-header="true"><text:bookmark-start text:name="__RefHeading___Toc72875_228845717 Copy 1"/>Quick Links<text:bookmark-end text:name="__RefHeading___Toc72875_228845717 Copy 1"/></text:h>
-   <text:p text:style-name="P7"/>
-   <text:p text:style-name="P11">- [Components Overview](/en/components/) - Browse all available components</text:p>
-   <text:p text:style-name="P11">- [Coding Styles](/<text:span text:style-name="T4">ru</text:span>/guides/style-conventions-ru) - Code styles and conventions</text:p>
-   <text:p text:style-name="P11">- [Best Practices](/en/guides/best-practices) - Implementation guidelines</text:p>
-   <text:p text:style-name="P11"/>
-   <text:h text:style-name="P16" text:outline-level="2" text:is-list-header="true"><text:bookmark-start text:name="__RefHeading___Toc72875_228845717 Copy 1 Copy 1"/>Quick Links<text:bookmark-end text:name="__RefHeading___Toc72875_228845717 Copy 1 Copy 1"/></text:h>
-   <text:p text:style-name="P19"/>
-   <text:p text:style-name="P18">- <text:a xlink:type="simple" xlink:href="./en/components/" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">Components Overview</text:a> - Browse all available components</text:p>
-   <text:p text:style-name="P18">- <text:a xlink:type="simple" xlink:href="./ru/guides/style-conventions-ru" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">Coding Styles</text:a> - Code styles and conventions</text:p>
-   <text:p text:style-name="P18">- <text:a xlink:type="simple" xlink:href="./en/guides/best-practices" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">Best Practices</text:a> - Implementation guidelines</text:p>
-   <text:p text:style-name="P18"/>
-   <text:h text:style-name="P16" text:outline-level="2" text:is-list-header="true"><text:bookmark-start text:name="__RefHeading___Toc72875_228845717"/>Support<text:bookmark-end text:name="__RefHeading___Toc72875_228845717"/></text:h>
-   <text:p text:style-name="P19"><text:span text:style-name="T7">For additional support and community discussions, check our </text:span><text:a xlink:type="simple" xlink:href="https://github.com/peerf-eco" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">GitHub repository</text:a><text:span text:style-name="T7">.</text:span></text:p>
-   <text:p text:style-name="P7"/>
-   <text:p text:style-name="P5"><text:span text:style-name="T5">---</text:span><text:span text:style-name="T6"> </text:span></text:p>
+   <text:p text:style-name="P10"/>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">2. Economic efficiency of the component approach</text:h>
+   <text:p text:style-name="P11">With classical monolithic software development, companies face constantly rising costs: changes to the hardware platform, an operating system update, or modification of one of the modules force the entire software product to be rewritten, recompiled, and retested.</text:p>
+   <text:p text:style-name="P5"><text:span text:style-name="T1">The Eco Platform shifts software development to the industrial </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">LEGO construction principle</text:span></text:span><text:span text:style-name="T1">, where programs are assembled from ready-made, interchangeable binary blocks — </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">components</text:span></text:span><text:span text:style-name="T1">.</text:span></text:p>
+   <text:p text:style-name="P5"><text:soft-page-break/><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">What is the direct economic benefit for businesses and engineering teams:</text:span></text:span></text:p>
+   <table:table table:name="Table1" table:style-name="Table1">
+    <table:table-column table:style-name="Table1.A"/>
+    <table:table-column table:style-name="Table1.B"/>
+    <table:table-column table:style-name="Table1.C"/>
+    <table:table-row>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Cost-saving factor</text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Classical development</text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Development based on the Eco Platform (ACOM)</text:p>
+     </table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Reuse</text:span></text:span></text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Code is copied from project to project, producing duplication and errors</text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Ready-made components are reused in binary form without rebuilding</text:p>
+     </table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Investment protection (Law of Immutability)</text:span></text:span></text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P12"><text:span text:style-name="T1">A library API change breaks old applications (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">DEPRECATED</text:span></text:span><text:span text:style-name="T1">)</text:span></text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="Text_20_body"><text:span text:style-name="T1">A published interface </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">never changes</text:span></text:span><text:span text:style-name="T1"> — old clients work for decades</text:span></text:p>
+     </table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Hardware replacement and import substitution</text:span></text:span></text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Moving to another MCU/SoC requires rewriting a significant part of the code</text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">The business logic does not change — only the driver or computing component is replaced</text:p>
+     </table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Legacy code integration</text:span></text:span></text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Expensive rewriting of old libraries from scratch</text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A1" office:value-type="string">
+      <text:p text:style-name="P10">Existing code is wrapped in an ACOM interface in 1–2 days without modifying the kernel</text:p>
+     </table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Table1.A6" office:value-type="string">
+      <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Time-to-Market</text:span></text:span></text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A6" office:value-type="string">
+      <text:p text:style-name="P10">A long development cycle for all modules by a single team</text:p>
+     </table:table-cell>
+     <table:table-cell table:style-name="Table1.A6" office:value-type="string">
+      <text:p text:style-name="P10">Building a solution from a ready-made catalog of certified components</text:p>
+     </table:table-cell>
+    </table:table-row>
+   </table:table>
+   <text:p text:style-name="P10"/>
+   <text:p text:style-name="P10"/>
+   <text:h text:style-name="P13" text:outline-level="1" text:is-list-header="true">3. Adapted Component Object Model (ACOM)</text:h>
+   <text:p text:style-name="P5"><text:span text:style-name="T1">At the core of the entire Eco Platform lies </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">ACOM (Adapted Component Object Model)</text:span></text:span><text:span text:style-name="T1"> — a technological standard for building interchangeable software components.</text:span></text:p>
+   <text:p text:style-name="P14">How ACOM differs from classical COM (Microsoft) and XPCOM (Mozilla)</text:p>
+   <text:p text:style-name="P8"><text:span text:style-name="T1">Conceptually, ACOM relies on the time-tested principles of binary interfaces (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">QueryInterface</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">AddRef</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">Release</text:span></text:span><text:span text:style-name="T1">), but it is adapted to the modern requirements of embedded, high-load, and distributed systems:</text:span></text:p>
+   <text:list text:style-name="L3">
+    <text:list-item>
+     <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Support for both dynamic and static libraries:</text:span></text:span><text:span text:style-name="T1"> Classical COM works only with dynamically loaded libraries (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.dll</text:span></text:span><text:span text:style-name="T1"> / </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.so</text:span></text:span><text:span text:style-name="T1">), which makes it impossible to use on microcontrollers without a file system. ACOM components are distributed both as dynamic libraries (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.dll</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.so</text:span></text:span><text:span text:style-name="T1">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.dylib</text:span></text:span><text:span text:style-name="T1">), and as </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">static libraries (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.lib</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">, </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">.a</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">)</text:span></text:span><text:span text:style-name="T1">, allowing monolithic firmware to be built and written directly to Flash memory.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Unlimited </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">UGUID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1"> identifiers:</text:span></text:span><text:span text:style-name="T1"> Instead of a rigidly fixed 128-bit </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">GUID</text:span></text:span><text:span text:style-name="T1">, ACOM uses </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">UGUID (Unlimited Global Unique Identifier)</text:span></text:span><text:span text:style-name="T1"> with </text:span><text:soft-page-break/><text:span text:style-name="T1">a minimum size starting at 16 bits (to save memory on 8/16-bit MCUs) and an unlimited maximum length.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Support for generations (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">GID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">):</text:span></text:span><text:span text:style-name="T1"> Generation identifiers allow the architecture to evolve safely within a single system and provide backward compatibility between generations of microkernels and hardware.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P14">Three-dimensional space of component evolution</text:p>
+   <text:p text:style-name="P11">Component evolution in ACOM technology is described in a three-dimensional coordinate system:</text:p>
+   <text:list text:style-name="L4">
+    <text:list-item>
+     <text:p text:style-name="P16"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">X axis — </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">CID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1"> (Component ID):</text:span></text:span><text:span text:style-name="T1"> identifier of a specific implementation or manufacturer (for example, different implementations of the same algorithm: in pure C89, with SIMD optimization, or from different hardware suppliers).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P16"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Y axis — </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">IID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1"> (Interface ID):</text:span></text:span><text:span text:style-name="T1"> identifier of a functional contract (adding new capabilities by adding new interfaces without changing the old ones).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P16"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Z axis — </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">GID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1"> (Generation ID):</text:span></text:span><text:span text:style-name="T1"> identifier of a platform or operating system generation.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P12"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">Figure 1. Three-dimensional model of component evolution in ACOM technology (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">CID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">, </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">IID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">, </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T1">GID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T1">)</text:span></text:span></text:p>
+   <text:p text:style-name="P10"/>
+   <text:p text:style-name="P10"><draw:frame draw:style-name="fr1" draw:name="Image1" text:anchor-type="char" svg:x="0.0134in" svg:y="-0.0764in" svg:width="6.6665in" svg:height="3.4898in" draw:z-index="0"><draw:image draw:mime-type="image/svg+xml">
+      <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
+       dD0iMzM1IiB2aWV3Qm94PSIwIDAgNjQwIDMzNSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
+       ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
+       b250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBmaWxsOiAjMTExMTExOyB9DQogICAg
+       ICAuYXhpcy10aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlm
+       OyBmb250LXNpemU6IDExLjVweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGZpbGw6ICMxMTExMTE7IH0N
+       CiAgICAgIC5sYWJlbCB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlm
+       OyBmb250LXNpemU6IDEwLjVweDsgZmlsbDogIzExMTExMTsgfQ0KICAgICAgLnN1YmxhYmVsIHsg
+       Zm9udC1mYW1pbHk6IEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogOS41
+       cHg7IGZpbGw6ICMzMzMzMzM7IH0NCiAgICAgIC5heGlzIHsgc3Ryb2tlOiAjMTExMTExOyBzdHJv
+       a2Utd2lkdGg6IDI7IGZpbGw6IG5vbmU7IH0NCiAgICAgIC5ndWlkZSB7IHN0cm9rZTogIzg4ODg4
+       ODsgc3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiA0LDM7IGZpbGw6IG5vbmU7IH0N
+       CiAgICAgIC5jb21wLWJhc2UgeyBmaWxsOiAjZmZmZmZmOyBzdHJva2U6ICMxMTExMTE7IHN0cm9r
+       ZS13aWR0aDogMS41OyB9DQogICAgICAuY29tcC1leHQgeyBmaWxsOiAjZDlkOWQ5OyBzdHJva2U6
+       ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS41OyB9DQogICAgICAuY29tcC1nZW4geyBmaWxsOiAj
+       NGQ0ZDRkOyBzdHJva2U6ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS41OyB9DQogICAgICAudGV4
+       dC13aGl0ZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBmb250
+       LXNpemU6IDEwLjVweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGZpbGw6ICNmZmZmZmY7IH0NCiAgICAg
+       IC5sZWdlbmQtYm94IHsgZmlsbDogI2Y0ZjRmNDsgc3Ryb2tlOiAjMTExMTExOyBzdHJva2Utd2lk
+       dGg6IDEuMjsgfQ0KICAgIDwvc3R5bGU+DQogICAgPG1hcmtlciBpZD0iYXJyIiB2aWV3Qm94PSIw
+       IDAgMTAgMTAiIHJlZlg9IjgiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI2IiBtYXJrZXJIZWlnaHQ9
+       IjYiIG9yaWVudD0iYXV0byI+DQogICAgICA8cGF0aCBkPSJNIDAgMSBMIDEwIDUgTCAwIDkgeiIg
+       ZmlsbD0iIzExMTExMSIvPg0KICAgIDwvbWFya2VyPg0KICA8L2RlZnM+DQoNCiAgPCEtLSBBNCBk
+       cmF3aW5nIGZyYW1lIC0tPg0KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjM2IiBoZWlnaHQ9
+       IjMzMSIgZmlsbD0iI2ZhZmFmYSIgc3Ryb2tlPSIjODg4ODg4IiBzdHJva2Utd2lkdGg9IjEiLz4N
+       Cg0KICA8IS0tIFRpdGxlIC0tPg0KICA8dGV4dCB4PSIzMjAiIHk9IjIzIiB0ZXh0LWFuY2hvcj0i
+       bWlkZGxlIiBjbGFzcz0idGl0bGUiPkFDT00gY29tcG9uZW50IGV2b2x1dGlvbiBzcGFjZSAoQ0lE
+       IMOXIElJRCDDlyBHSUQpPC90ZXh0Pg0KDQogIDwhLS0gT3JpZ2luOiAoNjUsIDI3NSkg4oCUIHNo
+       aWZ0ZWQgZG93biBhbmQgbGVmdCAtLT4NCiAgPGNpcmNsZSBjeD0iNjUiIGN5PSIyNzUiIHI9IjMu
+       NSIgZmlsbD0iIzExMTExMSIvPg0KDQogIDwhLS0gWSBheGlzOiBJSUQgKHVwKSAtLT4NCiAgPGxp
+       bmUgeDE9IjY1IiB5MT0iMjc1IiB4Mj0iNjUiIHkyPSI2MiIgY2xhc3M9ImF4aXMiIG1hcmtlci1l
+       bmQ9InVybCgjYXJyKSIvPg0KICA8dGV4dCB4PSIyMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJzdGFy
+       dCIgY2xhc3M9ImF4aXMtdGl0bGUiPklJRCAoaW50ZXJmYWNlIGF4aXMpPC90ZXh0Pg0KDQogIDwh
+       LS0gWCBheGlzOiBDSUQgKHJpZ2h0KSAtLT4NCiAgPGxpbmUgeDE9IjY1IiB5MT0iMjc1IiB4Mj0i
+       MzY1IiB5Mj0iMjc1IiBjbGFzcz0iYXhpcyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+DQogIDx0
+       ZXh0IHg9IjIyNSIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iYXhpcy10aXRs
+       ZSI+Q0lEIChpbXBsZW1lbnRhdGlvbiAvIHZlbmRvciBheGlzKTwvdGV4dD4NCg0KICA8IS0tIFog
+       YXhpczogR0lEIChpbnRvIGRlcHRoLXJpZ2h0IGF0IGFuIGFuZ2xlKSAtLT4NCiAgPGxpbmUgeDE9
+       IjY1IiB5MT0iMjc1IiB4Mj0iMjI1IiB5Mj0iMTY1IiBjbGFzcz0iYXhpcyIgbWFya2VyLWVuZD0i
+       dXJsKCNhcnIpIi8+DQogIDx0ZXh0IHg9IjIzMiIgeT0iMTYyIiB0ZXh0LWFuY2hvcj0ic3RhcnQi
+       IGNsYXNzPSJheGlzLXRpdGxlIj5HSUQgKGdlbmVyYXRpb24gYXhpcyk8L3RleHQ+DQoNCiAgPCEt
+       LSBBdXhpbGlhcnkgZGFzaGVkIHByb2plY3Rpb25zIGZvciBwbGFuZSBBLUItQy1EIC0tPg0KICA8
+       bGluZSB4MT0iNjUiIHkxPSIxMTIiIHgyPSIyOTUiIHkyPSIxMTIiIGNsYXNzPSJndWlkZSIvPg0K
+       ICA8bGluZSB4MT0iMjk1IiB5MT0iMjc1IiB4Mj0iMjk1IiB5Mj0iMTEyIiBjbGFzcz0iZ3VpZGUi
+       Lz4NCg0KICA8IS0tIENvbXBvbmVudCBBIChCYXNlOiBJSURfWCwgQ0lEXzEsIEdJRF8xKSAtLT4N
+       CiAgPHJlY3QgeD0iNzgiIHk9IjIzMiIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjM2IiByeD0iMiIgY2xh
+       c3M9ImNvbXAtYmFzZSIvPg0KICA8dGV4dCB4PSIxMjAiIHk9IjI0OCIgdGV4dC1hbmNob3I9Im1p
+       ZGRsZSIgY2xhc3M9ImxhYmVsIiBzdHlsZT0iZm9udC13ZWlnaHQ6Ym9sZDsiPkNvbXBvbmVudCBB
+       PC90ZXh0Pg0KICA8dGV4dCB4PSIxMjAiIHk9IjI2MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xh
+       c3M9InN1YmxhYmVsIj5JWCAoR2VuLiAxKTwvdGV4dD4NCg0KICA8IS0tIENvbXBvbmVudCBCIChB
+       bm90aGVyIGltcGxlbWVudGF0aW9uIGFsb25nIHRoZSBDSUQgYXhpczogSUlEX1gsIENJRF8yLCBH
+       SURfMSkgLS0+DQogIDxyZWN0IHg9IjI1MiIgeT0iMjMyIiB3aWR0aD0iODgiIGhlaWdodD0iMzYi
+       IHJ4PSIyIiBjbGFzcz0iY29tcC1iYXNlIi8+DQogIDx0ZXh0IHg9IjI5NiIgeT0iMjQ4IiB0ZXh0
+       LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibGFiZWwiIHN0eWxlPSJmb250LXdlaWdodDpib2xkOyI+
+       Q29tcG9uZW50IEI8L3RleHQ+DQogIDx0ZXh0IHg9IjI5NiIgeT0iMjYxIiB0ZXh0LWFuY2hvcj0i
+       bWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPklYIChJbXBsLiAyKTwvdGV4dD4NCg0KICA8IS0tIENv
+       bXBvbmVudCBDIChGdW5jdGlvbmFsaXR5IGV4dGVuc2lvbiBhbG9uZyB0aGUgSUlEIGF4aXM6IElJ
+       RF9YICsgSUlEX1kpIC0tPg0KICA8cmVjdCB4PSI3OCIgeT0iOTQiIHdpZHRoPSI4NCIgaGVpZ2h0
+       PSIzNiIgcng9IjIiIGNsYXNzPSJjb21wLWV4dCIvPg0KICA8dGV4dCB4PSIxMjAiIHk9IjExMCIg
+       dGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImxhYmVsIiBzdHlsZT0iZm9udC13ZWlnaHQ6Ym9s
+       ZDsiPkNvbXBvbmVudCBDPC90ZXh0Pg0KICA8dGV4dCB4PSIxMjAiIHk9IjEyMyIgdGV4dC1hbmNo
+       b3I9Im1pZGRsZSIgY2xhc3M9InN1YmxhYmVsIj5JWCArIElZPC90ZXh0Pg0KDQogIDwhLS0gQ29t
+       cG9uZW50IEQgKEluY2x1c2lvbi9hZ2dyZWdhdGlvbiBhbG9uZyBDSUQgYW5kIElJRCkgLS0+DQog
+       IDxyZWN0IHg9IjI1MiIgeT0iOTQiIHdpZHRoPSI4OCIgaGVpZ2h0PSIzNiIgcng9IjIiIGNsYXNz
+       PSJjb21wLWV4dCIvPg0KICA8dGV4dCB4PSIyOTYiIHk9IjExMCIgdGV4dC1hbmNob3I9Im1pZGRs
+       ZSIgY2xhc3M9ImxhYmVsIiBzdHlsZT0iZm9udC13ZWlnaHQ6Ym9sZDsiPkNvbXBvbmVudCBEPC90
+       ZXh0Pg0KICA8dGV4dCB4PSIyOTYiIHk9IjEyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9
+       InN1YmxhYmVsIj5JWCArIElZIChBZ2dyLik8L3RleHQ+DQoNCiAgPCEtLSBDb21wb25lbnQgRiAo
+       TmV3IGdlbmVyYXRpb24gYWxvbmcgdGhlIEdJRCBheGlzIOKAlCBwbGFjZWQgYWxvbmcgdGhlIEdJ
+       RCByYXkgd2l0aG91dCBpbnRlcnNlY3Rpb25zKSAtLT4NCiAgPHJlY3QgeD0iMTcyIiB5PSIxODIi
+       IHdpZHRoPSI4NCIgaGVpZ2h0PSIzNCIgcng9IjIiIGNsYXNzPSJjb21wLWdlbiIvPg0KICA8dGV4
+       dCB4PSIyMTQiIHk9IjE5NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRleHQtd2hpdGUi
+       PkNvbXBvbmVudCBGPC90ZXh0Pg0KICA8dGV4dCB4PSIyMTQiIHk9IjIxMCIgdGV4dC1hbmNob3I9
+       Im1pZGRsZSIgY2xhc3M9InN1YmxhYmVsIiBzdHlsZT0iZmlsbDojZWVlZWVlOyI+SVggKEdlbi4g
+       Mik8L3RleHQ+DQoNCiAgPCEtLSBSaWdodCBwYW5lbDogTGVnZW5kIGFuZCBleHBsYW5hdGlvbnMg
+       LS0+DQogIDxyZWN0IHg9IjM5OCIgeT0iNDgiIHdpZHRoPSIyMjQiIGhlaWdodD0iMjY4IiByeD0i
+       NCIgY2xhc3M9ImxlZ2VuZC1ib3giLz4NCiAgPHRleHQgeD0iNTEwIiB5PSI3MCIgdGV4dC1hbmNo
+       b3I9Im1pZGRsZSIgY2xhc3M9InRpdGxlIj5EZXZlbG9wbWVudCBkaXJlY3Rpb25zPC90ZXh0Pg0K
+       DQogIDx0ZXh0IHg9IjQxMCIgeT0iOTQiIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImZvbnQtd2VpZ2h0
+       OmJvbGQ7Ij4xLiBBbG9uZyB0aGUgQ0lEIGF4aXMgKEEg4oaSIEIpOjwvdGV4dD4NCiAgPHRleHQg
+       eD0iNDEwIiB5PSIxMDkiIGNsYXNzPSJzdWJsYWJlbCI+RGlmZmVyZW50IHZlbmRvcnMgYW5kIGlt
+       cGxlbWVudGF0aW9uczwvdGV4dD4NCiAgPHRleHQgeD0iNDEwIiB5PSIxMjIiIGNsYXNzPSJzdWJs
+       YWJlbCI+b2Ygb25lIElYIGNvbnRyYWN0IChDODksIFNJTUQsIEdQVSkuPC90ZXh0Pg0KDQogIDx0
+       ZXh0IHg9IjQxMCIgeT0iMTQ4IiBjbGFzcz0ibGFiZWwiIHN0eWxlPSJmb250LXdlaWdodDpib2xk
+       OyI+Mi4gQWxvbmcgdGhlIElJRCBheGlzIChBIOKGkiBDKTo8L3RleHQ+DQogIDx0ZXh0IHg9IjQx
+       MCIgeT0iMTYzIiBjbGFzcz0ic3VibGFiZWwiPkFkZGluZyBuZXcgaW50ZXJmYWNlcyAoSVkpPC90
+       ZXh0Pg0KICA8dGV4dCB4PSI0MTAiIHk9IjE3NiIgY2xhc3M9InN1YmxhYmVsIj53aGlsZSBmdWxs
+       eSBwcmVzZXJ2aW5nIHRoZSBvbGQgb25lcyAoSVgpLjwvdGV4dD4NCg0KICA8dGV4dCB4PSI0MTAi
+       IHk9IjIwMiIgY2xhc3M9ImxhYmVsIiBzdHlsZT0iZm9udC13ZWlnaHQ6Ym9sZDsiPjMuIEFsb25n
+       IHRoZSBHSUQgYXhpcyAoQSDihpIgRik6PC90ZXh0Pg0KICA8dGV4dCB4PSI0MTAiIHk9IjIxNyIg
+       Y2xhc3M9InN1YmxhYmVsIj5Nb3ZpbmcgdG8gYSBuZXcgT1MvQ1BVIGdlbmVyYXRpb248L3RleHQ+
+       DQogIDx0ZXh0IHg9IjQxMCIgeT0iMjMwIiBjbGFzcz0ic3VibGFiZWwiPndoaWxlIG1haW50YWlu
+       aW5nIGJhY2t3YXJkIGNvbXBhdGliaWxpdHkuPC90ZXh0Pg0KDQogIDxsaW5lIHgxPSI0MTAiIHkx
+       PSIyNDgiIHgyPSI2MTAiIHkyPSIyNDgiIHN0cm9rZT0iI2JiYmJiYiIgc3Ryb2tlLXdpZHRoPSIx
+       Ii8+DQogIDx0ZXh0IHg9IjQxMCIgeT0iMjY3IiBjbGFzcz0ic3VibGFiZWwiIHN0eWxlPSJmb250
+       LXdlaWdodDpib2xkOyI+VGhlIG1haW4gQUNPTSBsYXc6PC90ZXh0Pg0KICA8dGV4dCB4PSI0MTAi
+       IHk9IjI4MiIgY2xhc3M9InN1YmxhYmVsIj5BIHB1Ymxpc2hlZCBpbnRlcmZhY2UgKElJRCk8L3Rl
+       eHQ+DQogIDx0ZXh0IHg9IjQxMCIgeT0iMjk1IiBjbGFzcz0ic3VibGFiZWwiPm11c3QgbmV2ZXIg
+       YmUgY2hhbmdlZC48L3RleHQ+DQo8L3N2Zz4NCg==
+      </office:binary-data>
+     </draw:image>
+    </draw:frame></text:p>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true"><text:soft-page-break/>4. Classical approach in C89 versus the ACOM component approach</text:h>
+   <text:p text:style-name="P8"><text:span text:style-name="T2">To understand the practical difference between a classical C library and an ACOM technology component, consider the simplest task: </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">print the string </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">&quot;Hello, World!&quot;</text:span></text:span></text:span><text:span text:style-name="T2">.</text:span></text:p>
+   <text:h text:style-name="P13" text:outline-level="1" text:is-list-header="true">4.1. Classical approach in C (C89)</text:h>
+   <text:p text:style-name="P8"><text:span text:style-name="T2">In classical C, we declare a function in the header file </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">greeter.h</text:span></text:span><text:span text:style-name="T2">, implement it in </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">greeter.c</text:span></text:span><text:span text:style-name="T2"> and call it from </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">main.c</text:span></text:span><text:span text:style-name="T2">:</text:span></text:p>
+   <text:p text:style-name="P17">/* greeter.h — classic header file */<text:line-break/>void print_hello(const char* name);<text:line-break/><text:line-break/>/* main.c — client code */<text:line-break/>#include &quot;greeter.h&quot;<text:line-break/><text:line-break/>int main(void) {<text:line-break/> <text:s text:c="3"/>print_hello(&quot;World&quot;);<text:line-break/> <text:s text:c="3"/>return 0;<text:line-break/>}<text:line-break/></text:p>
+   <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T6">What is the problem with the classical approach as a project grows:</text:span></text:span></text:p>
+   <text:list text:style-name="L5">
+    <text:list-item>
+     <text:p text:style-name="P18"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Tight coupling at the linking stage:</text:span></text:span><text:span text:style-name="T2"> The client </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">main.c</text:span></text:span><text:span text:style-name="T2"> is bound directly to the symbol name </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">print_hello</text:span></text:span><text:span text:style-name="T2">. The implementation cannot be replaced without relinking (rebuilding) the executable file.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P19"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Compiler incompatibility:</text:span></text:span><text:span text:style-name="T2"> Object files produced by different compilers (for example, MSVC and GCC) or with different calling conventions and structure alignment often cannot be linked together.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P19"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Fragility during updates:</text:span></text:span><text:span text:style-name="T2"> If the data structure or set of functions in the library changes, all client programs will have to be recompiled.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:h text:style-name="P13" text:outline-level="1" text:is-list-header="true">4.2. ACOM component approach (in C89)</text:h>
+   <text:p text:style-name="P8"><text:span text:style-name="T2">In ACOM technology, the client and the implementer are separated by a </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">binary contract (interface)</text:span></text:span><text:span text:style-name="T2"> </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">IEcoGreeter1</text:span></text:span><text:span text:style-name="T2">. Every interface in ACOM inherits three mandatory methods of the base interface </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">IEcoUnknown</text:span></text:span><text:span text:style-name="T2"> (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">QueryInterface</text:span></text:span><text:span text:style-name="T2">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">AddRef</text:span></text:span><text:span text:style-name="T2">, </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">Release</text:span></text:span><text:span text:style-name="T2">), followed by the application methods.</text:span></text:p>
+   <text:p text:style-name="P8"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">1. Contract description (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">IEcoGreeter1.h</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">):</text:span></text:span></text:p>
+   <text:p text:style-name="P17">#include &quot;IEcoBase1.h&quot;<text:line-break/><text:line-break/>/* Unique interface identifier (IID) */<text:line-break/>/* {11223344-5566-7788-99AA-BBCCDDEEFF00} */<text:line-break/><text:line-break/>typedef struct IEcoGreeter1* IEcoGreeter1Ptr_t;<text:line-break/><text:line-break/>/* Virtual function table (vtable) */<text:line-break/><text:soft-page-break/>typedef struct IEcoGreeter1VTbl {<text:line-break/> <text:s text:c="3"/>/* Mandatory methods of IEcoUnknown */<text:line-break/> <text:s text:c="3"/>int16_t (*QueryInterface)(IEcoGreeter1Ptr_t me, const UGUID* riid, void** ppv);<text:line-break/> <text:s text:c="3"/>uint32_t (*AddRef)(IEcoGreeter1Ptr_t me);<text:line-break/> <text:s text:c="3"/>uint32_t (*Release)(IEcoGreeter1Ptr_t me);<text:line-break/><text:line-break/> <text:s text:c="3"/>/* Application method of the contract */<text:line-break/> <text:s text:c="3"/>int16_t (*PrintHello)(IEcoGreeter1Ptr_t me, const char* name);<text:line-break/>} IEcoGreeter1VTbl;<text:line-break/><text:line-break/>/* The interface structure contains only a pointer to the function table */<text:line-break/>typedef struct IEcoGreeter1 {<text:line-break/> <text:s text:c="3"/>struct IEcoGreeter1VTbl *pVTbl;<text:line-break/>} IEcoGreeter1;<text:line-break/></text:p>
+   <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T7">2. Using the component on the client side (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">main.c</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T7">):</text:span></text:span></text:p>
+   <text:p text:style-name="P20"/>
+   <text:p text:style-name="P17">#include &quot;IEcoSystem1.h&quot;<text:line-break/>#include &quot;IEcoInterfaceBus1.h&quot;<text:line-break/>#include &quot;IEcoGreeter1.h&quot;<text:line-break/><text:line-break/>int16_t EcoMain(IEcoUnknown* pIUnk) {<text:line-break/> <text:s text:c="3"/>IEcoSystem1* pISys = 0;<text:line-break/> <text:s text:c="3"/>IEcoInterfaceBus1* pIBus = 0;<text:line-break/> <text:s text:c="3"/>IEcoGreeter1* pIGreeter = 0;<text:line-break/><text:line-break/> <text:s text:c="3"/>/* 1. Get the Interface Bus through the Eco.System1 system library */<text:line-break/> <text:s text:c="3"/>pIUnk-&gt;pVTbl-&gt;QueryInterface(pIUnk, &amp;IID_IEcoSystem1, (void**)&amp;pISys);<text:line-break/> <text:s text:c="3"/>pISys-&gt;pVTbl-&gt;get_InterfaceBus(pISys, &amp;pIBus);<text:line-break/><text:line-break/> <text:s text:c="3"/>/* 2. Request the component by its CID and the required contract by IID */<text:line-break/> <text:s text:c="3"/>pIBus-&gt;pVTbl-&gt;QueryComponent(pIBus, &amp;CID_EcoGreeter1, 0,<text:line-break/> <text:s text:c="32"/>&amp;IID_IEcoGreeter1, (void**)&amp;pIGreeter);<text:line-break/><text:line-break/> <text:s text:c="3"/>/* 3. Call the method through the virtual function table */<text:line-break/> <text:s text:c="3"/>if (pIGreeter != 0) {<text:line-break/> <text:s text:c="7"/>pIGreeter-&gt;pVTbl-&gt;PrintHello(pIGreeter, &quot;World&quot;);<text:line-break/> <text:s text:c="7"/>pIGreeter-&gt;pVTbl-&gt;Release(pIGreeter);<text:line-break/> <text:s text:c="3"/>}<text:line-break/><text:line-break/> <text:s text:c="3"/>pIBus-&gt;pVTbl-&gt;Release(pIBus);<text:line-break/> <text:s text:c="3"/>pISys-&gt;pVTbl-&gt;Release(pISys);<text:line-break/> <text:s text:c="3"/>return 0;<text:line-break/>}<text:line-break/></text:p>
+   <text:p text:style-name="P12"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T6">What this approach provides in practice:</text:span></text:span></text:p>
+   <text:list text:style-name="L6">
+    <text:list-item>
+     <text:p text:style-name="P21"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T6">Zero binding to function names at link time: </text:span></text:span><text:span text:style-name="T2">The client calls the method at a fixed offset in the table </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">pVTbl</text:span></text:span><text:span text:style-name="T2">.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P21"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Hot-swapping the implementation:</text:span></text:span><text:span text:style-name="T2"> You can replace the console output component with a component that outputs to a file, network, or graphical window (by changing only the component library with the same interface </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">IID_IEcoGreeter1</text:span></text:span><text:span text:style-name="T2">) — the file </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">main.exe</text:span></text:span><text:span text:style-name="T2"> itself will not even require recompilation.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P21"><text:soft-page-break/><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Full encapsulation:</text:span></text:span><text:span text:style-name="T2"> The component's internal data (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">m_cRef</text:span></text:span><text:span text:style-name="T2">, buffers, settings) are hidden in the instance structure </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">CEcoGreeter1</text:span></text:span><text:span text:style-name="T2"> behind the pointer </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">pVTbl</text:span></text:span><text:span text:style-name="T2"> and are inaccessible to accidental corruption by the client.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P12"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Figure 2. Layout of the ACOM interface in memory (double addressing via </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">pVTbl</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">)</text:span></text:span></text:p>
+   <text:p text:style-name="P22"><draw:frame draw:style-name="fr2" draw:name="Image2" text:anchor-type="char" svg:width="6.6665in" svg:height="2.8126in" draw:z-index="1"><draw:image draw:mime-type="image/svg+xml">
+      <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
+       dD0iMjcwIiB2aWV3Qm94PSIwIDAgNjQwIDI3MCI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
+       ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
+       b250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBmaWxsOiAjMTExMTExOyB9DQogICAg
+       ICAubGFiZWwgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9u
+       dC1zaXplOiAxMXB4OyBmaWxsOiAjMTExMTExOyB9DQogICAgICAuc3VibGFiZWwgeyBmb250LWZh
+       bWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiA5LjVweDsgZmls
+       bDogIzMzMzMzMzsgfQ0KICAgICAgLmJveC1jbGllbnQgeyBmaWxsOiAjZmZmZmZmOyBzdHJva2U6
+       ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS41OyB9DQogICAgICAuYm94LWluc3QgeyBmaWxsOiAj
+       ZjJmMmYyOyBzdHJva2U6ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS41OyB9DQogICAgICAuYm94
+       LXZ0YmwgeyBmaWxsOiAjZTZlNmU2OyBzdHJva2U6ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS41
+       OyB9DQogICAgICAuYm94LWNvZGUgeyBmaWxsOiAjNGQ0ZDRkOyBzdHJva2U6ICMxMTExMTE7IHN0
+       cm9rZS13aWR0aDogMS41OyB9DQogICAgICAuY29kZS10ZXh0IHsgZm9udC1mYW1pbHk6ICJDb3Vy
+       aWVyIE5ldyIsIENvdXJpZXIsIG1vbm9zcGFjZTsgZm9udC1zaXplOiAxMC41cHg7IGZvbnQtd2Vp
+       Z2h0OiBib2xkOyBmaWxsOiAjZmZmZmZmOyB9DQogICAgICAubW9ubyB7IGZvbnQtZmFtaWx5OiAi
+       Q291cmllciBOZXciLCBDb3VyaWVyLCBtb25vc3BhY2U7IGZvbnQtc2l6ZTogMTAuNXB4OyBmaWxs
+       OiAjMTExMTExOyB9DQogICAgICAuYXJyb3cgeyBzdHJva2U6ICMxMTExMTE7IHN0cm9rZS13aWR0
+       aDogMS41OyBmaWxsOiBub25lOyB9DQogICAgPC9zdHlsZT4NCiAgICA8bWFya2VyIGlkPSJhcnIi
+       IHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1h
+       cmtlckhlaWdodD0iNiIgb3JpZW50PSJhdXRvIj4NCiAgICAgIDxwYXRoIGQ9Ik0gMCAxIEwgMTAg
+       NSBMIDAgOSB6IiBmaWxsPSIjMTExMTExIi8+DQogICAgPC9tYXJrZXI+DQogIDwvZGVmcz4NCg0K
+       ICA8IS0tIEE0IGRyYXdpbmcgZnJhbWUgLS0+DQogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2
+       MzYiIGhlaWdodD0iMjY2IiBmaWxsPSIjZmFmYWZhIiBzdHJva2U9IiM4ODg4ODgiIHN0cm9rZS13
+       aWR0aD0iMSIvPg0KDQogIDx0ZXh0IHg9IjMyMCIgeT0iMjMiIHRleHQtYW5jaG9yPSJtaWRkbGUi
+       IGNsYXNzPSJ0aXRsZSI+QUNPTSBiaW5hcnkgc3RhbmRhcmQ6IG9iamVjdCBzdHJ1Y3R1cmUgYW5k
+       IHZpcnR1YWwgZnVuY3Rpb24gdGFibGUgaW4gbWVtb3J5PC90ZXh0Pg0KDQogIDwhLS0gQ29sdW1u
+       IDE6IENsaWVudCAtLT4NCiAgPHJlY3QgeD0iMTgiIHk9IjQ2IiB3aWR0aD0iMTI4IiBoZWlnaHQ9
+       IjcyIiByeD0iMyIgY2xhc3M9ImJveC1jbGllbnQiLz4NCiAgPHRleHQgeD0iODIiIHk9IjY2IiB0
+       ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibGFiZWwiIHN0eWxlPSJmb250LXdlaWdodDpib2xk
+       OyI+Q2xpZW50IChtYWluLmMpPC90ZXh0Pg0KICA8cmVjdCB4PSIyOCIgeT0iNzYiIHdpZHRoPSIx
+       MDgiIGhlaWdodD0iMzAiIHJ4PSIyIiBjbGFzcz0iYm94LXZ0YmwiLz4NCiAgPHRleHQgeD0iODIi
+       IHk9Ijk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibW9ubyIgc3R5bGU9ImZvbnQtd2Vp
+       Z2h0OmJvbGQ7Ij5wSUdyZWV0ZXI8L3RleHQ+DQoNCiAgPCEtLSBDb2x1bW4gMjogQ29tcG9uZW50
+       IGluc3RhbmNlIChDRWNvR3JlZXRlcjEpIC0tPg0KICA8cmVjdCB4PSIxNzQiIHk9IjQ2IiB3aWR0
+       aD0iMTQyIiBoZWlnaHQ9IjE0NSIgcng9IjMiIGNsYXNzPSJib3gtaW5zdCIvPg0KICA8dGV4dCB4
+       PSIyNDUiIHk9IjY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibGFiZWwiIHN0eWxlPSJm
+       b250LXdlaWdodDpib2xkOyI+T2JqZWN0IGluc3RhbmNlPC90ZXh0Pg0KICA8dGV4dCB4PSIyNDUi
+       IHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPihIaWRkZW4gZnJv
+       bSB0aGUgY2xpZW50KTwvdGV4dD4NCg0KICA8cmVjdCB4PSIxODQiIHk9Ijg2IiB3aWR0aD0iMTIy
+       IiBoZWlnaHQ9IjI4IiByeD0iMiIgY2xhc3M9ImJveC1jbGllbnQiLz4NCiAgPHRleHQgeD0iMjQ1
+       IiB5PSIxMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJtb25vIiBzdHlsZT0iZm9udC13
+       ZWlnaHQ6Ym9sZDsiPm1fcFZUYmw8L3RleHQ+DQoNCiAgPHJlY3QgeD0iMTg0IiB5PSIxMjAiIHdp
+       ZHRoPSIxMjIiIGhlaWdodD0iMjgiIHJ4PSIyIiBjbGFzcz0iYm94LXZ0YmwiLz4NCiAgPHRleHQg
+       eD0iMjQ1IiB5PSIxMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJtb25vIj5tX2NSZWYg
+       PSAxPC90ZXh0Pg0KDQogIDxyZWN0IHg9IjE4NCIgeT0iMTU0IiB3aWR0aD0iMTIyIiBoZWlnaHQ9
+       IjI4IiByeD0iMiIgY2xhc3M9ImJveC12dGJsIi8+DQogIDx0ZXh0IHg9IjI0NSIgeT0iMTcyIiB0
+       ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPkhpZGRlbiBkYXRhLi4uPC90ZXh0
+       Pg0KDQogIDwhLS0gQ29sdW1uIDM6IFZpcnR1YWwgZnVuY3Rpb24gdGFibGUgKFZUYmwpIC0tPg0K
+       ICA8cmVjdCB4PSIzNDQiIHk9IjQ2IiB3aWR0aD0iMTM0IiBoZWlnaHQ9IjE0NSIgcng9IjMiIGNs
+       YXNzPSJib3gtdnRibCIvPg0KICA8dGV4dCB4PSI0MTEiIHk9IjY1IiB0ZXh0LWFuY2hvcj0ibWlk
+       ZGxlIiBjbGFzcz0ibGFiZWwiIHN0eWxlPSJmb250LXdlaWdodDpib2xkOyI+VlRibCB0YWJsZTwv
+       dGV4dD4NCiAgPHRleHQgeD0iNDExIiB5PSI3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9
+       InN1YmxhYmVsIj4oTWV0aG9kIGFkZHJlc3Nlcyk8L3RleHQ+DQoNCiAgPHJlY3QgeD0iMzUyIiB5
+       PSI4NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSIyMiIgY2xhc3M9ImJveC1jbGllbnQiLz4NCiAgPHRl
+       eHQgeD0iNDExIiB5PSIxMDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJtb25vIj4mYW1w
+       O1F1ZXJ5SW50ZXJmYWNlPC90ZXh0Pg0KDQogIDxyZWN0IHg9IjM1MiIgeT0iMTExIiB3aWR0aD0i
+       MTE4IiBoZWlnaHQ9IjIyIiBjbGFzcz0iYm94LWNsaWVudCIvPg0KICA8dGV4dCB4PSI0MTEiIHk9
+       IjEyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im1vbm8iPiZhbXA7QWRkUmVmPC90ZXh0
+       Pg0KDQogIDxyZWN0IHg9IjM1MiIgeT0iMTM2IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjIyIiBjbGFz
+       cz0iYm94LWNsaWVudCIvPg0KICA8dGV4dCB4PSI0MTEiIHk9IjE1MSIgdGV4dC1hbmNob3I9Im1p
+       ZGRsZSIgY2xhc3M9Im1vbm8iPiZhbXA7UmVsZWFzZTwvdGV4dD4NCg0KICA8cmVjdCB4PSIzNTIi
+       IHk9IjE2MSIgd2lkdGg9IjExOCIgaGVpZ2h0PSIyNCIgY2xhc3M9ImJveC1jb2RlIi8+DQogIDx0
+       ZXh0IHg9IjQxMSIgeT0iMTc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iY29kZS10ZXh0
+       Ij4mYW1wO1ByaW50SGVsbG88L3RleHQ+DQoNCiAgPCEtLSBDb2x1bW4gNDogRnVuY3Rpb24gaW1w
+       bGVtZW50YXRpb24gaW4gbWVtb3J5IChUZXh0IC8gQ29kZSkgLS0+DQogIDxyZWN0IHg9IjUwNCIg
+       eT0iNDYiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTQ1IiByeD0iMyIgY2xhc3M9ImJveC1jb2RlIi8+
+       DQogIDx0ZXh0IHg9IjU2NCIgeT0iNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJjb2Rl
+       LXRleHQiPk1hY2hpbmUgY29kZTwvdGV4dD4NCiAgPHRleHQgeD0iNTY0IiB5PSI4MCIgdGV4dC1h
+       bmNob3I9Im1pZGRsZSIgY2xhc3M9InN1YmxhYmVsIiBzdHlsZT0iZmlsbDojZGRkZGRkOyI+KERM
+       TCAvIFNPIC8gRmxhc2gpPC90ZXh0Pg0KDQogIDx0ZXh0IHg9IjU2NCIgeT0iMTAzIiB0ZXh0LWFu
+       Y2hvcj0ibWlkZGxlIiBjbGFzcz0iY29kZS10ZXh0IiBzdHlsZT0iZm9udC1zaXplOjkuNXB4OyI+
+       UXVlcnlJbnRlcmZhY2UoKTwvdGV4dD4NCiAgPHRleHQgeD0iNTY0IiB5PSIxMjciIHRleHQtYW5j
+       aG9yPSJtaWRkbGUiIGNsYXNzPSJjb2RlLXRleHQiIHN0eWxlPSJmb250LXNpemU6OS41cHg7Ij5B
+       ZGRSZWYoKTwvdGV4dD4NCiAgPHRleHQgeD0iNTY0IiB5PSIxNTEiIHRleHQtYW5jaG9yPSJtaWRk
+       bGUiIGNsYXNzPSJjb2RlLXRleHQiIHN0eWxlPSJmb250LXNpemU6OS41cHg7Ij5SZWxlYXNlKCk8
+       L3RleHQ+DQogIDx0ZXh0IHg9IjU2NCIgeT0iMTc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFz
+       cz0iY29kZS10ZXh0IiBzdHlsZT0iZm9udC1zaXplOjkuNXB4OyI+UHJpbnRIZWxsbygpPC90ZXh0
+       Pg0KDQogIDwhLS0gUG9pbnRlciBhcnJvd3MgLS0+DQogIDxsaW5lIHgxPSIxMzYiIHkxPSI5MSIg
+       eDI9IjE4NCIgeTI9Ijk2IiBjbGFzcz0iYXJyb3ciIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPg0K
+       ICA8bGluZSB4MT0iMzA2IiB5MT0iMTAwIiB4Mj0iMzUyIiB5Mj0iMTAwIiBjbGFzcz0iYXJyb3ci
+       IG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPg0KICA8bGluZSB4MT0iNDcwIiB5MT0iMTczIiB4Mj0i
+       NTA0IiB5Mj0iMTczIiBjbGFzcz0iYXJyb3ciIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPg0KDQog
+       IDwhLS0gQm90dG9tIGZvb3Rub3RlIC0tPg0KICA8cmVjdCB4PSIxOCIgeT0iMjA2IiB3aWR0aD0i
+       NjA2IiBoZWlnaHQ9IjQ2IiByeD0iMyIgY2xhc3M9ImJveC1jbGllbnQiLz4NCiAgPHRleHQgeD0i
+       MzIwIiB5PSIyMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImZv
+       bnQtd2VpZ2h0OmJvbGQ7Ij5Db3N0IG9mIHRoZSBtZXRob2QgY2FsbCBwSUdyZWV0ZXItJmd0O3BW
+       VGJsLSZndDtQcmludEhlbGxvKHBJR3JlZXRlciwgIldvcmxkIik6PC90ZXh0Pg0KICA8dGV4dCB4
+       PSIzMjAiIHk9IjI0MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InN1YmxhYmVsIj5Pbmx5
+       IHR3byBwb2ludGVyIHJlYWRzIGluIG1lbW9yeSAocElHcmVldGVyIOKGkiBwVlRibCDihpIgZnVu
+       Y3Rpb24gYWRkcmVzcykuIEluZGVwZW5kZW50IG9mIHRoZSBjb21waWxlciBhbmQgcHJvZ3JhbW1p
+       bmcgbGFuZ3VhZ2UuPC90ZXh0Pg0KPC9zdmc+DQo=
+      </office:binary-data>
+     </draw:image>
+    </draw:frame></text:p>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">5. Brief overview of the development ecosystem</text:h>
+   <text:p text:style-name="P23">For the full cycle of designing, building, debugging, and distributing software products, the Eco Platform provides a ready-made set of tools:</text:p>
+   <text:list text:style-name="L7">
+    <text:list-item>
+     <text:p text:style-name="P24"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Component library </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">Eco.Framework</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">:</text:span></text:span><text:span text:style-name="T2"> A catalog of ready-made components — from basic system services (interface bus, memory, file system, and device managers, synchronization) to high-level libraries (network protocols, JSON/XML/ASN.1 parsers, graphics, sound, mathematics, tensors, and machine learning).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P24"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Template generator </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">Eco.Wizard</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3"> (VS Code plugin):</text:span></text:span><text:span text:style-name="T2"> Automatically generates the skeleton of a new application or ACOM component in C (C89) with all necessary build files and support for aggregation, connection points (events), and unit tests.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P25"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Cross-platform toolchains:</text:span></text:span><text:span text:style-name="T2"> Support for building for Windows (MSVC), Linux (GCC), macOS/iOS (Xcode/Clang), Android (NDK), as well as cross-compilation for embedded architectures </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">ARM, AArch64, RISC-V, and AVR</text:span></text:span><text:span text:style-name="T2"> with debugging in emulators (</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">QEMU</text:span></text:span><text:span text:style-name="T2">) and on real hardware (</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">OpenOCD</text:span></text:span><text:span text:style-name="T2">).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P24"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Eco OS Store and package manager </text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T4">eco-cli</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">:</text:span></text:span><text:span text:style-name="T2"> A unified component registry that lets the developer use a single command to download the required header </text:span><text:soft-page-break/><text:span text:style-name="T2">files (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">DEVKIT</text:span></text:span><text:span text:style-name="T2">) or compiled binary modules (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">DYNAMICLIB</text:span></text:span><text:span text:style-name="T2"> / </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">STATICLIB</text:span></text:span><text:span text:style-name="T2">) for the target OS and processor architecture.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P26"/>
   </office:text>
  </office:body>
 </office:document>

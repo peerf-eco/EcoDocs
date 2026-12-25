@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .container-uk { fill: #f2f2f2; stroke: #111111; stroke-width: 2; stroke-dasharray: 6,3; }
+      .box-app { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-sys { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-hal { fill: #bfbfbf; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Cadre de dessin A4 -->
+  <rect x="2" y="2" width="636" height="326" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Conteneur externe de l’image unique de l’Unikernel Application -->
+  <rect x="20" y="14" width="600" height="236" rx="4" class="container-uk"/>
+  <text x="320" y="33" text-anchor="middle" class="title">Unikernel Application (image statique unique .elf / .bin / .hex)</text>
+
+  <!-- Couche de logique applicative -->
+  <rect x="34" y="44" width="572" height="44" rx="3" class="box-app"/>
+  <text x="320" y="63" text-anchor="middle" class="title">Logique applicative et composants Eco.Framework</text>
+  <text x="320" y="78" text-anchor="middle" class="sublabel">Appels directs de méthodes via des pointeurs de table des fonctions virtuelles (pVTbl) dans un espace d’adressage unique</text>
+
+  <!-- Couche des composants système (2 rangées de 2 blocs) -->
+  <rect x="34" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="114" text-anchor="middle" class="title">Bus d’interfaces (Eco.InterfaceBus1)</text>
+  <text x="174" y="129" text-anchor="middle" class="sublabel">Registre des fabriques statiques de composants</text>
+
+  <rect x="326" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="114" text-anchor="middle" class="title">Gestionnaire mém. (Eco.MemoryManager1)</text>
+  <text x="466" y="129" text-anchor="middle" class="sublabel">Pools statiques et gestion du tas</text>
+
+  <rect x="34" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="162" text-anchor="middle" class="title">Ordonnanceur de tâches</text>
+  <text x="174" y="177" text-anchor="middle" class="sublabel">Multitâche coopératif ou préemptif</text>
+
+  <rect x="326" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="162" text-anchor="middle" class="title">Interruptions IRQ et temporisateurs système</text>
+  <text x="466" y="177" text-anchor="middle" class="sublabel">Gestion des événements matériels et tranches de temps</text>
+
+  <!-- Couche des pilotes et HAL -->
+  <rect x="34" y="194" width="572" height="46" rx="3" class="box-hal"/>
+  <text x="320" y="213" text-anchor="middle" class="title">Composants de pilotes de périphériques et couche HAL (Bare-Metal)</text>
+  <text x="320" y="229" text-anchor="middle" class="sublabel">Accès direct aux registres et contrôleurs : UART, SPI, I2C, CAN, GPIO, DMA, ADC/DAC</text>
+
+  <!-- Couche matériel / simulateurs / émulateurs -->
+  <rect x="20" y="262" width="600" height="52" rx="3" class="box-hw"/>
+  <text x="320" y="284" text-anchor="middle" class="hw-text">BARE-METAL, SIMULATEURS ET ÉMULATEURS</text>
+  <text x="320" y="301" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">Microcontrôleurs (AVR, ARM Cortex-M, RISC-V)  |  Ordinateurs monocartes (Lichee RV, Raspberry Pi)  |  Émulateurs (QEMU, etc.)</text>
+</svg>

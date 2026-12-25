@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="395" viewBox="0 0 640 395">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .box-client { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-syslib { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-env { fill: #efefef; stroke: #111111; stroke-width: 1.5; }
+      .box-comp { fill: #ffffff; stroke: #111111; stroke-width: 1.2; }
+      .box-bridge { fill: #ffffff; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 4,2; }
+      .box-osal { fill: #cccccc; stroke: #111111; stroke-width: 1.5; }
+      .box-os { fill: #b8b8b8; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Рамка чертежа под А4 -->
+  <rect x="2" y="2" width="636" height="391" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Левый столбец: Клиент и его системная библиотека Eco.System1 -->
+  <rect x="20" y="14" width="185" height="106" rx="3" class="box-client"/>
+  <text x="112" y="36" text-anchor="middle" class="title">Клиент / Приложение</text>
+  <text x="112" y="54" text-anchor="middle" class="sublabel">Точка входа программы</text>
+  <text x="112" y="69" text-anchor="middle" class="sublabel">(Не зависит от ЯП;</text>
+  <text x="112" y="83" text-anchor="middle" class="sublabel">пример: Си C89 / C++)</text>
+
+  <rect x="20" y="126" width="185" height="68" rx="3" class="box-syslib"/>
+  <text x="112" y="145" text-anchor="middle" class="title">Библиотека Eco.System1</text>
+  <text x="112" y="160" text-anchor="middle" class="sublabel">(Только для клиента)</text>
+  <text x="112" y="174" text-anchor="middle" class="sublabel">Поколение ОС, старт шины</text>
+  <text x="112" y="187" text-anchor="middle" class="sublabel">и загрузка компонентов</text>
+
+  <!-- Правый блок: Компонентная среда Eco.Framework -->
+  <rect x="216" y="14" width="404" height="180" rx="3" class="box-env"/>
+  <text x="418" y="33" text-anchor="middle" class="title">Компонентная среда Eco.Framework</text>
+  <text x="418" y="47" text-anchor="middle" class="sublabel">Унифицированные ACOM-интерфейсы (не вкомпилируют Eco.System1)</text>
+
+  <!-- Прикладные компоненты и мосты -->
+  <rect x="226" y="56" width="187" height="44" rx="2" class="box-comp"/>
+  <text x="319" y="74" text-anchor="middle" class="label" style="font-weight:bold;">Прикладные компоненты</text>
+  <text x="319" y="89" text-anchor="middle" class="sublabel">Бизнес-логика, алгоритмы, UI</text>
+
+  <rect x="423" y="56" width="187" height="44" rx="2" class="box-bridge"/>
+  <text x="516" y="74" text-anchor="middle" class="label" style="font-weight:bold;">Компоненты-мосты</text>
+  <text x="516" y="89" text-anchor="middle" class="sublabel">Python, Java (байт-код), JS и др.</text>
+
+  <!-- Системные компоненты Eco.Framework (2x2) -->
+  <rect x="226" y="106" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="319" y="121" text-anchor="middle" class="label" style="font-weight:bold;">Интерфейсная шина</text>
+  <text x="319" y="135" text-anchor="middle" class="sublabel">IEcoInterfaceBus1 (Реестр/Поиск)</text>
+
+  <rect x="423" y="106" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="516" y="121" text-anchor="middle" class="label" style="font-weight:bold;">Менеджер памяти</text>
+  <text x="516" y="135" text-anchor="middle" class="sublabel">IEcoMemoryManager1 (Пулы)</text>
+
+  <rect x="226" y="148" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="319" y="163" text-anchor="middle" class="label" style="font-weight:bold;">Файловый менеджер</text>
+  <text x="319" y="177" text-anchor="middle" class="sublabel">IEcoFileSystem1 (Работа с ФС)</text>
+
+  <rect x="423" y="148" width="187" height="36" rx="2" class="box-comp"/>
+  <text x="516" y="163" text-anchor="middle" class="label" style="font-weight:bold;">Менеджер устройств</text>
+  <text x="516" y="177" text-anchor="middle" class="sublabel">IEcoDeviceManager1 (Device Tree)</text>
+
+  <!-- Слой 3: OSAL Адаптеры -->
+  <rect x="20" y="204" width="600" height="42" rx="3" class="box-osal"/>
+  <text x="320" y="222" text-anchor="middle" class="title">OSAL — Слой абстракции операционной системы (Платформенные адаптеры)</text>
+  <text x="320" y="237" text-anchor="middle" class="sublabel">Трансляция унифицированных ACOM-вызовов в нативные системные вызовы (WinAPI / POSIX / Cocoa / NDK)</text>
+
+  <!-- Слой 4: Хостовые ОС -->
+  <rect x="20" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="76" y="280" text-anchor="middle" class="title">Windows</text>
+  <text x="76" y="296" text-anchor="middle" class="sublabel">Win32 / NT</text>
+
+  <rect x="142" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="198" y="280" text-anchor="middle" class="title">Linux</text>
+  <text x="198" y="296" text-anchor="middle" class="sublabel">GNU / POSIX</text>
+
+  <rect x="264" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="320" y="280" text-anchor="middle" class="title">macOS X</text>
+  <text x="320" y="296" text-anchor="middle" class="sublabel">Darwin / BSD</text>
+
+  <rect x="386" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="442" y="280" text-anchor="middle" class="title">iOS</text>
+  <text x="442" y="296" text-anchor="middle" class="sublabel">XNU / Cocoa</text>
+
+  <rect x="508" y="256" width="112" height="54" rx="3" class="box-os"/>
+  <text x="564" y="280" text-anchor="middle" class="title">Android</text>
+  <text x="564" y="296" text-anchor="middle" class="sublabel">Linux / Bionic</text>
+
+  <!-- Слой 5: Аппаратное обеспечение -->
+  <rect x="20" y="320" width="600" height="56" rx="3" class="box-hw"/>
+  <text x="320" y="344" text-anchor="middle" class="hw-text">АППАРАТНОЕ ОБЕСПЕЧЕНИЕ (Hardware)</text>
+  <text x="320" y="362" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">Архитектуры: x86, x86-64, ARM, AArch64, RISC-V, MIPS</text>
+</svg>

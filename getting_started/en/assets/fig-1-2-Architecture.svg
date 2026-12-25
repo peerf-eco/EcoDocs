@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .container-uk { fill: #f2f2f2; stroke: #111111; stroke-width: 2; stroke-dasharray: 6,3; }
+      .box-app { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-sys { fill: #d9d9d9; stroke: #111111; stroke-width: 1.5; }
+      .box-hal { fill: #bfbfbf; stroke: #111111; stroke-width: 1.5; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- A4 drawing frame -->
+  <rect x="2" y="2" width="636" height="326" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Outer container of the Unikernel Application single image -->
+  <rect x="20" y="14" width="600" height="236" rx="4" class="container-uk"/>
+  <text x="320" y="33" text-anchor="middle" class="title">Unikernel Application (single static image .elf / .bin / .hex)</text>
+
+  <!-- Application logic layer -->
+  <rect x="34" y="44" width="572" height="44" rx="3" class="box-app"/>
+  <text x="320" y="63" text-anchor="middle" class="title">Application logic and Eco.Framework components</text>
+  <text x="320" y="78" text-anchor="middle" class="sublabel">Direct method calls via virtual function table pointers (pVTbl) in a single address space</text>
+
+  <!-- System components layer (2 rows of 2 blocks) -->
+  <rect x="34" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="114" text-anchor="middle" class="title">Interface Bus (Eco.InterfaceBus1)</text>
+  <text x="174" y="129" text-anchor="middle" class="sublabel">Registry of static component factories</text>
+
+  <rect x="326" y="96" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="114" text-anchor="middle" class="title">Memory Manager (Eco.MemoryManager1)</text>
+  <text x="466" y="129" text-anchor="middle" class="sublabel">Static pools and heap management</text>
+
+  <rect x="34" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="174" y="162" text-anchor="middle" class="title">Task Scheduler</text>
+  <text x="174" y="177" text-anchor="middle" class="sublabel">Cooperative or preemptive multitasking</text>
+
+  <rect x="326" y="144" width="280" height="42" rx="3" class="box-sys"/>
+  <text x="466" y="162" text-anchor="middle" class="title">Interrupts (IRQ) and system timers</text>
+  <text x="466" y="177" text-anchor="middle" class="sublabel">Hardware event handling and time slices</text>
+
+  <!-- Drivers and HAL layer -->
+  <rect x="34" y="194" width="572" height="46" rx="3" class="box-hal"/>
+  <text x="320" y="213" text-anchor="middle" class="title">Peripheral driver components and HAL layer (Bare-Metal)</text>
+  <text x="320" y="229" text-anchor="middle" class="sublabel">Direct access to registers and controllers: UART, SPI, I2C, CAN, GPIO, DMA, ADC/DAC</text>
+
+  <!-- Hardware / simulators / emulators layer -->
+  <rect x="20" y="262" width="600" height="52" rx="3" class="box-hw"/>
+  <text x="320" y="284" text-anchor="middle" class="hw-text">BARE-METAL, SIMULATORS AND EMULATORS</text>
+  <text x="320" y="301" text-anchor="middle" class="hw-text" style="font-size: 10px; font-weight: normal;">Microcontrollers (AVR, ARM Cortex-M, RISC-V)  |  Single-board computers (Lichee RV, Raspberry Pi)  |  Emulators (QEMU, etc.)</text>
+</svg>

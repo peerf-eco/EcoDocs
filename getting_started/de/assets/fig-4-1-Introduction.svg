@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #333333; }
+      .box-client { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+      .box-inst { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; }
+      .box-vtbl { fill: #e6e6e6; stroke: #111111; stroke-width: 1.5; }
+      .box-code { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .code-text { font-family: "Courier New", Courier, monospace; font-size: 10.5px; font-weight: bold; fill: #ffffff; }
+      .mono { font-family: "Courier New", Courier, monospace; font-size: 10.5px; fill: #111111; }
+      .arrow { stroke: #111111; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- A4-Zeichnungsrahmen -->
+  <rect x="2" y="2" width="636" height="266" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <text x="320" y="23" text-anchor="middle" class="title">ACOM-Binärstandard: Objektstruktur und Tabelle virtueller Funktionen im Speicher</text>
+
+  <!-- Spalte 1: Client -->
+  <rect x="18" y="46" width="128" height="72" rx="3" class="box-client"/>
+  <text x="82" y="66" text-anchor="middle" class="label" style="font-weight:bold;">Client (main.c)</text>
+  <rect x="28" y="76" width="108" height="30" rx="2" class="box-vtbl"/>
+  <text x="82" y="95" text-anchor="middle" class="mono" style="font-weight:bold;">pIGreeter</text>
+
+  <!-- Spalte 2: Komponenteninstanz (CEcoGreeter1) -->
+  <rect x="174" y="46" width="142" height="145" rx="3" class="box-inst"/>
+  <text x="245" y="65" text-anchor="middle" class="label" style="font-weight:bold;">Objektinstanz</text>
+  <text x="245" y="78" text-anchor="middle" class="sublabel">(Für den Client unsichtbar)</text>
+
+  <rect x="184" y="86" width="122" height="28" rx="2" class="box-client"/>
+  <text x="245" y="104" text-anchor="middle" class="mono" style="font-weight:bold;">m_pVTbl</text>
+
+  <rect x="184" y="120" width="122" height="28" rx="2" class="box-vtbl"/>
+  <text x="245" y="138" text-anchor="middle" class="mono">m_cRef = 1</text>
+
+  <rect x="184" y="154" width="122" height="28" rx="2" class="box-vtbl"/>
+  <text x="245" y="172" text-anchor="middle" class="sublabel">Versteckte Daten...</text>
+
+  <!-- Spalte 3: Tabelle virtueller Funktionen (VTbl) -->
+  <rect x="344" y="46" width="134" height="145" rx="3" class="box-vtbl"/>
+  <text x="411" y="65" text-anchor="middle" class="label" style="font-weight:bold;">VTbl-Tabelle</text>
+  <text x="411" y="78" text-anchor="middle" class="sublabel">(Methodenadressen)</text>
+
+  <rect x="352" y="86" width="118" height="22" class="box-client"/>
+  <text x="411" y="101" text-anchor="middle" class="mono">&amp;QueryInterface</text>
+
+  <rect x="352" y="111" width="118" height="22" class="box-client"/>
+  <text x="411" y="126" text-anchor="middle" class="mono">&amp;AddRef</text>
+
+  <rect x="352" y="136" width="118" height="22" class="box-client"/>
+  <text x="411" y="151" text-anchor="middle" class="mono">&amp;Release</text>
+
+  <rect x="352" y="161" width="118" height="24" class="box-code"/>
+  <text x="411" y="177" text-anchor="middle" class="code-text">&amp;PrintHello</text>
+
+  <!-- Spalte 4: Funktionsimplementierung im Speicher (Text / Code) -->
+  <rect x="504" y="46" width="120" height="145" rx="3" class="box-code"/>
+  <text x="564" y="66" text-anchor="middle" class="code-text">Maschinencode</text>
+  <text x="564" y="80" text-anchor="middle" class="sublabel" style="fill:#dddddd;">(DLL / SO / Flash)</text>
+
+  <text x="564" y="103" text-anchor="middle" class="code-text" style="font-size:9.5px;">QueryInterface()</text>
+  <text x="564" y="127" text-anchor="middle" class="code-text" style="font-size:9.5px;">AddRef()</text>
+  <text x="564" y="151" text-anchor="middle" class="code-text" style="font-size:9.5px;">Release()</text>
+  <text x="564" y="177" text-anchor="middle" class="code-text" style="font-size:9.5px;">PrintHello()</text>
+
+  <!-- Zeigerpfeile -->
+  <line x1="136" y1="91" x2="184" y2="96" class="arrow" marker-end="url(#arr)"/>
+  <line x1="306" y1="100" x2="352" y2="100" class="arrow" marker-end="url(#arr)"/>
+  <line x1="470" y1="173" x2="504" y2="173" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Fußnote unten -->
+  <rect x="18" y="206" width="606" height="46" rx="3" class="box-client"/>
+  <text x="320" y="225" text-anchor="middle" class="label" style="font-weight:bold;">Aufrufkosten der Methode pIGreeter-&gt;pVTbl-&gt;PrintHello(pIGreeter, "World"):</text>
+  <text x="320" y="241" text-anchor="middle" class="sublabel">Nur zwei Zeigerzugriffe im Speicher (pIGreeter → pVTbl → Funktionsadresse). Unabhängig von Compiler und Programmiersprache.</text>
+</svg>

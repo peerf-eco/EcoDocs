@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="415" viewBox="0 0 640 415">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .group-box { fill: #f4f4f4; stroke: #111111; stroke-width: 1.5; }
+      .box-white { fill: #ffffff; stroke: #111111; stroke-width: 1.3; }
+      .box-gray { fill: #e0e0e0; stroke: #111111; stroke-width: 1.3; }
+      .box-opt { fill: #ffffff; stroke: #111111; stroke-width: 1.2; stroke-dasharray: 4,2; }
+      .box-kernel { fill: #cccccc; stroke: #111111; stroke-width: 1.8; }
+      .box-boot { fill: #e6e6e6; stroke: #111111; stroke-width: 1.3; }
+      .box-hw { fill: #4d4d4d; stroke: #111111; stroke-width: 1.5; }
+      .hw-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+      .arrow { stroke: #111111; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Рамка чертежа под А4 -->
+  <rect x="2" y="2" width="636" height="411" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Блок Клиент (Пространство пользователя) -->
+  <rect x="20" y="16" width="235" height="205" rx="4" class="group-box"/>
+  <text x="137" y="34" text-anchor="middle" class="title">Клиент (Прикладной уровень)</text>
+
+  <rect x="32" y="46" width="100" height="46" rx="2" class="box-white"/>
+  <text x="82" y="66" text-anchor="middle" class="label" style="font-weight:bold;">Прикладная</text>
+  <text x="82" y="80" text-anchor="middle" class="label" style="font-weight:bold;">программа 1</text>
+
+  <rect x="143" y="46" width="100" height="46" rx="2" class="box-white"/>
+  <text x="193" y="66" text-anchor="middle" class="label" style="font-weight:bold;">Прикладная</text>
+  <text x="193" y="80" text-anchor="middle" class="label" style="font-weight:bold;">программа 2</text>
+
+  <rect x="32" y="106" width="211" height="102" rx="2" class="box-gray"/>
+  <text x="137" y="125" text-anchor="middle" class="label" style="font-weight:bold;">Оболочка ОС / Системные обёртки</text>
+  <rect x="44" y="136" width="187" height="58" rx="2" class="box-opt"/>
+  <text x="137" y="157" text-anchor="middle" class="label" style="font-weight:bold;">POSIX / Стандарт C89</text>
+  <text x="137" y="172" text-anchor="middle" class="sublabel">(Опциональный слой совместимости</text>
+  <text x="137" y="185" text-anchor="middle" class="sublabel">для портируемых приложений)</text>
+
+  <!-- Блок Сервер (Системные и прикладные компоненты в пространстве пользователя) -->
+  <rect x="270" y="16" width="275" height="205" rx="4" class="group-box"/>
+  <text x="407" y="34" text-anchor="middle" class="title">Сервер (Компонентная среда)</text>
+
+  <rect x="284" y="44" width="247" height="23" rx="2" class="box-white"/>
+  <text x="407" y="59" text-anchor="middle" class="label">Файловый менеджер (FileSystem)</text>
+
+  <rect x="284" y="72" width="247" height="23" rx="2" class="box-white"/>
+  <text x="407" y="87" text-anchor="middle" class="label">Менеджер памяти (MemoryManager)</text>
+
+  <rect x="284" y="100" width="247" height="23" rx="2" class="box-white"/>
+  <text x="407" y="115" text-anchor="middle" class="label">Менеджер дисплея (Graphics / CGI)</text>
+
+  <rect x="284" y="128" width="247" height="30" rx="2" class="box-white"/>
+  <text x="407" y="142" text-anchor="middle" class="label" style="font-weight:bold;">Менеджер устройств (Драйверы)</text>
+  <text x="407" y="154" text-anchor="middle" class="sublabel">Конфигурация оборудования: Device Tree</text>
+
+  <rect x="284" y="164" width="247" height="46" rx="2" class="box-gray"/>
+  <text x="407" y="181" text-anchor="middle" class="label" style="font-weight:bold;">Прикладные и сервисные компоненты</text>
+  <text x="407" y="194" text-anchor="middle" class="sublabel">Сеть (TCP/UDP), Криптография, Аудио/Видео,</text>
+  <text x="407" y="205" text-anchor="middle" class="sublabel">Парсеры, Математика, ИИ/ML (изолированы)</text>
+
+  <!-- Блок Микроядро -->
+  <rect x="20" y="247" width="525" height="86" rx="4" class="box-kernel"/>
+  <text x="282" y="267" text-anchor="middle" class="title">Микроядро Эко ОС (EcoOS.Microkernel — Контейнер базовых компонентов)</text>
+
+  <rect x="34" y="277" width="160" height="44" rx="2" class="box-white"/>
+  <text x="114" y="297" text-anchor="middle" class="label" style="font-weight:bold;">Интерфейсная Шина</text>
+  <text x="114" y="311" text-anchor="middle" class="sublabel">(Неизменяемые контракты)</text>
+
+  <rect x="206" y="277" width="160" height="44" rx="2" class="box-white"/>
+  <text x="286" y="297" text-anchor="middle" class="label" style="font-weight:bold;">Планировщик</text>
+  <text x="286" y="311" text-anchor="middle" class="sublabel">(Задачи и синхронизация)</text>
+
+  <rect x="378" y="277" width="153" height="44" rx="2" class="box-white"/>
+  <text x="454" y="297" text-anchor="middle" class="label" style="font-weight:bold;">Обработчик IRQ</text>
+  <text x="454" y="311" text-anchor="middle" class="sublabel">(Делегирование прерываний)</text>
+
+  <!-- Блок Загрузчик -->
+  <rect x="280" y="351" width="265" height="46" rx="4" class="box-boot"/>
+  <text x="412" y="371" text-anchor="middle" class="title">Загрузчик (Bootloader)</text>
+  <text x="412" y="386" text-anchor="middle" class="sublabel">Инициализация платы, передача DevTree и старт ядра</text>
+
+  <!-- Вертикальный блок Аппаратура справа -->
+  <rect x="562" y="16" width="60" height="381" rx="4" class="box-hw"/>
+  <text x="592" y="206" text-anchor="middle" class="hw-text" transform="rotate(-90 592 206)">АППАРАТУРА (CPU, MCU, SoC, RAM, ROM, Периферия)</text>
+
+  <!-- Стрелки связей -->
+  <line x1="137" y1="221" x2="137" y2="247" class="arrow" marker-start="url(#arrow-end)" marker-end="url(#arrow-end)"/>
+  <line x1="407" y1="221" x2="407" y2="247" class="arrow" marker-start="url(#arrow-end)" marker-end="url(#arrow-end)"/>
+  <line x1="412" y1="333" x2="412" y2="351" class="arrow" marker-end="url(#arrow-end)"/>
+  <line x1="545" y1="118" x2="562" y2="118" class="arrow" marker-end="url(#arrow-end)"/>
+  <line x1="545" y1="290" x2="562" y2="290" class="arrow" marker-end="url(#arrow-end)"/>
+  <line x1="545" y1="374" x2="562" y2="374" class="arrow" marker-end="url(#arrow-end)"/>
+</svg>

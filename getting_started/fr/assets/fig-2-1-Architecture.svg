@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg"  width="640" height="340" viewBox="0 0 640 340">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #333333; }
+      .panel { fill: #f4f4f4; stroke: #111111; stroke-width: 1.5; }
+      .box-white { fill: #ffffff; stroke: #111111; stroke-width: 1.3; }
+      .box-gray { fill: #d9d9d9; stroke: #111111; stroke-width: 1.3; }
+      .box-dark { fill: #4d4d4d; stroke: #111111; stroke-width: 1.3; }
+      .text-white { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      .arrow { stroke: #111111; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Cadre de dessin A4 -->
+  <rect x="2" y="2" width="636" height="336" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <!-- Moitié gauche : OOA (avec état) -->
+  <rect x="16" y="14" width="296" height="312" rx="4" class="panel"/>
+  <text x="164" y="34" text-anchor="middle" class="title">1. Approche OOA (objet avec état)</text>
+  <text x="164" y="49" text-anchor="middle" class="sublabel">Chaque instance stocke ses données dans le tas</text>
+
+  <!-- Client OOA -->
+  <rect x="30" y="62" width="268" height="36" rx="2" class="box-white"/>
+  <text x="164" y="84" text-anchor="middle" class="label" style="font-weight:bold;">Client : crée 1..N instances d’objet</text>
+
+  <!-- Instance 1 -->
+  <rect x="30" y="114" width="128" height="94" rx="2" class="box-white"/>
+  <text x="94" y="131" text-anchor="middle" class="label" style="font-weight:bold;">Instance #1</text>
+  <rect x="38" y="138" width="112" height="18" class="box-gray"/>
+  <text x="94" y="151" text-anchor="middle" class="sublabel">pVTbl (méthodes)</text>
+  <rect x="38" y="160" width="112" height="18" class="box-white"/>
+  <text x="94" y="173" text-anchor="middle" class="sublabel">m_cRef = 1</text>
+  <rect x="38" y="182" width="112" height="20" class="box-dark"/>
+  <text x="94" y="196" text-anchor="middle" class="text-white" style="font-size:10px;">Données A (état)</text>
+
+  <!-- Instance 2 -->
+  <rect x="170" y="114" width="128" height="94" rx="2" class="box-white"/>
+  <text x="234" y="131" text-anchor="middle" class="label" style="font-weight:bold;">Instance #2</text>
+  <rect x="178" y="138" width="112" height="18" class="box-gray"/>
+  <text x="234" y="151" text-anchor="middle" class="sublabel">pVTbl (méthodes)</text>
+  <rect x="178" y="160" width="112" height="18" class="box-white"/>
+  <text x="234" y="173" text-anchor="middle" class="sublabel">m_cRef = 1</text>
+  <rect x="178" y="182" width="112" height="20" class="box-dark"/>
+  <text x="234" y="196" text-anchor="middle" class="text-white" style="font-size:10px;">Données B (état)</text>
+
+  <line x1="94" y1="98" x2="94" y2="114" class="arrow" marker-end="url(#arr)"/>
+  <line x1="234" y1="98" x2="234" y2="114" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Résumé OOA -->
+  <rect x="30" y="222" width="268" height="90" rx="2" class="box-gray"/>
+  <text x="164" y="241" text-anchor="middle" class="label" style="font-weight:bold;">Caractéristiques OOA :</text>
+  <text x="40" y="258" class="sublabel">+ Pratique pour les entités avec état</text>
+  <text x="40" y="273" class="sublabel">+ Encapsulation et gestion de la durée de vie (AddRef)</text>
+  <text x="40" y="288" class="sublabel">- Coût mémoire par instance</text>
+  <text x="40" y="303" class="sublabel">- Nécessite une synchronisation en multithread</text>
+
+  <!-- Moitié droite : SOA (sans état) -->
+  <rect x="328" y="14" width="296" height="312" rx="4" class="panel"/>
+  <text x="476" y="34" text-anchor="middle" class="title">2. Approche SOA (service sans état)</text>
+  <text x="476" y="49" text-anchor="middle" class="sublabel">Une instance de service traite des données externes</text>
+
+  <!-- Client et données externes -->
+  <rect x="342" y="62" width="268" height="52" rx="2" class="box-white"/>
+  <text x="476" y="80" text-anchor="middle" class="label" style="font-weight:bold;">Client / threads (thread 1 .. thread N)</text>
+  <rect x="354" y="88" width="244" height="20" class="box-dark"/>
+  <text x="476" y="102" text-anchor="middle" class="text-white" style="font-size:10px;">Tampon externe / tableau / tenseur (zéro-copie)</text>
+
+  <!-- Service unique -->
+  <rect x="342" y="132" width="268" height="76" rx="2" class="box-white"/>
+  <text x="476" y="150" text-anchor="middle" class="label" style="font-weight:bold;">Service SOA unique (singleton sans état)</text>
+  <rect x="354" y="158" width="244" height="20" class="box-gray"/>
+  <text x="476" y="172" text-anchor="middle" class="sublabel">pVTbl -> appel direct de fonction (1 saut)</text>
+  <text x="476" y="196" text-anchor="middle" class="sublabel" style="font-weight:bold;">Aucun état interne (0 octet)</text>
+
+  <line x1="476" y1="114" x2="476" y2="132" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Résumé SOA -->
+  <rect x="342" y="222" width="268" height="90" rx="2" class="box-gray"/>
+  <text x="476" y="241" text-anchor="middle" class="label" style="font-weight:bold;">Pourquoi SOA est ultra-rapide :</text>
+  <text x="352" y="258" class="sublabel">+ Aucune allocation mémoire par appel (zéro-allocation)</text>
+  <text x="352" y="273" class="sublabel">+ Accès direct au tampon dans le cache L1/L2 (SIMD)</text>
+  <text x="352" y="288" class="sublabel">+ Sûreté des threads sans verrouillage (sans verrou)</text>
+  <text x="352" y="303" class="sublabel">+ Taille minimale pour MCU / Flash</text>
+</svg>
