@@ -556,13 +556,13 @@ jobs:
         fi
         
         # Create target directories for all supported languages
-        for lang in en ru fr de; do
+        for lang in en ru fr de cn; do
           mkdir -p "docs-vitepress/docs/$lang/components"
           mkdir -p "docs-vitepress/docs/$lang/libraries"
           mkdir -p "docs-vitepress/docs/$lang/guides"
           mkdir -p "docs-vitepress/docs/$lang/getting_started"
         done
-        echo "📁 Created target directories for languages: en, ru, fr, de"
+        echo "📁 Created target directories for languages: en, ru, fr, de, cn"
         
         filesCopied=0
         filesSkipped=0

@@ -374,18 +374,29 @@ if [[ ${#source_files[@]} -gt 0 ]]; then
       
       original_file="$source_file"
       
-      # Detect language from filename prefix
+      # Detect language:
+      # - getting_started/* and guides/* encode language in the first path
+      #   segment (e.g. getting_started/cn/Introduction.fodt)
+      # - components/* and libraries/* encode language in the filename prefix
       lang_code="en"  # Default to English
-      if [[ "$base_name" =~ ^RU[._-] ]]; then
-        lang_code="ru"
-      elif [[ "$base_name" =~ ^(US|EN)[._-] ]]; then
-        lang_code="en"
-      elif [[ "$base_name" =~ ^FR[._-] ]]; then
-        lang_code="fr"
-      elif [[ "$base_name" =~ ^DE[._-] ]]; then
-        lang_code="de"
+      if [[ "$original_file" == getting_started/* || "$original_file" == guides/* ]]; then
+        rel_path="${original_file#*/}"
+        if [[ "$rel_path" == */* ]]; then
+          lang_code="${rel_path%%/*}"
+        fi
+        echo "🌐 Detected language: $lang_code (from path: $original_file)"
+      else
+        if [[ "$base_name" =~ ^RU[._-] ]]; then
+          lang_code="ru"
+        elif [[ "$base_name" =~ ^(US|EN)[._-] ]]; then
+          lang_code="en"
+        elif [[ "$base_name" =~ ^FR[._-] ]]; then
+          lang_code="fr"
+        elif [[ "$base_name" =~ ^DE[._-] ]]; then
+          lang_code="de"
+        fi
+        echo "🌐 Detected language: $lang_code (from filename: $base_name)"
       fi
-      echo "🌐 Detected language: $lang_code (from filename: $base_name)"
       
       # Determine output path based on original source location and language
       if [[ "$original_file" == components/* ]]; then

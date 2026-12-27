@@ -11,7 +11,7 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 - UTF-8 encoding normalization and VitePress-compatible metadata
 - Automatic image extraction and folder handling
 - Retry logic for failed conversions
-- Multi-language support with automatic routing based on filename prefixes (RU, US/EN, FR, DE)
+- Multi-language support with automatic routing: `getting_started/` and `guides/` use the language directory (`en`, `ru`, `fr`, `de`, `cn`), while `components/` and `libraries/` use filename prefixes (RU, US/EN, FR, DE)
 
 ## Workflow Architecture
 
@@ -27,7 +27,7 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 ### Workflow Sequence
 1. **Load State**: Retrieves `.conversion-state.json` from target repository
 2. **Change Detection**: Identifies modified FODT files since last successful run
-3. **Language Detection**: Analyzes filename prefixes to determine target language directory
+3. **Language Detection**: Uses the path language segment for `getting_started/` and `guides/`, and filename prefixes for `components/` and `libraries/`
 4. **Conversion**: Processes files through direct FODT/ODT→Markdown pipeline
 5. **Image Extension Normalization**: Renames images whose extension does not match their content and updates Markdown references
 6. **State Update**: Creates new state file with success/failure tracking
@@ -40,7 +40,7 @@ even if the pre-built container image lags behind extension changes.
 
 ### Conversion Pipeline
 1. **Direct Processing**: LibreOffice DocExport extension handles both .fodt and .odt files directly
-2. **Language Detection**: Filename prefix analysis to determine target language directory
+2. **Language Detection**: Path-based for `getting_started/` and `guides/`; filename-prefix-based for `components/` and `libraries/`
 3. **ODT→Markdown**: DocExport extension using `ExportDir` macro
 4. **UTF-8 Encoding**: Python-based encoding normalization
 5. **Metadata Addition**: VitePress frontmatter injection with CID-based renaming
@@ -83,7 +83,9 @@ python3 .github/workflows/normalize_image_extensions.py converted_docs/ --check
 
 ### Language Detection Mechanism
 
-**Automatic Language Routing**: The workflow automatically detects the document language from filename prefixes and routes files to appropriate language subdirectories in the target repository.
+**Automatic Language Routing**: The workflow detects the document language differently depending on the source root:
+- `getting_started/*` and `guides/*` derive the language from the path segment after the root folder (for example `getting_started/ru/Introduction.fodt` → Russian, `getting_started/cn/Introduction.fodt` → Chinese).
+- `components/*` and `libraries/*` detect the language from filename prefixes.
 
 **Supported Language Prefixes**:
 - `RU` - Russian (Cyrillic) → `docs/ru/`
@@ -91,7 +93,7 @@ python3 .github/workflows/normalize_image_extensions.py converted_docs/ --check
 - `FR` - French → `docs/fr/`
 - `DE` - German → `docs/de/`
 
-**Detection Pattern**: The script uses regex matching on the base filename:
+**Detection Pattern**: For components/library files, the script uses regex matching on the base filename:
 ```bash
 # Examples of detected patterns:
 RU.ECO.Component.fodt  # Matches ^RU[._-] → ru
@@ -116,18 +118,19 @@ ECO.Component.fodt     # No prefix match → en (default)
    - Example: `libraries/auth/US.Library.fodt` → `docs/en/libraries/auth/US.Library.md`
 
 3. **Guides** (preserves structure):
-    - Source: `guides/**/*.fodt`
+    - Source: `guides/{lang}/**/*.fodt` (language from path segment)
     - Target: `docs/{language}/guides/{subfolder}/filename.md`
-    - Example: `guides/tutorials/FR.Guide.fodt` → `docs/fr/guides/tutorials/FR.Guide.md`
+    - Example: `guides/fr/Introduction.fodt` → `docs/fr/guides/Introduction.md`
 
  4. **Getting Started** (preserves structure):
-    - Source: `getting_started/**/*.fodt`
+    - Source: `getting_started/{lang}/**/*.fodt` (language from path segment)
     - Target: `docs/{language}/getting_started/{subfolder}/filename.md`
     - Example: `getting_started/en/Installation.fodt` → `docs/en/getting_started/Installation.md`
+    - Example: `getting_started/cn/Installation.fodt` → `docs/cn/getting_started/Installation.md`
 
 **Image Folder Routing**: Image folders (`img_filename/`) are placed in the same directory as their corresponding markdown file, following the same language routing.
 
-**Default Behavior**: Files without a recognized language prefix default to English (`en`) directory.
+**Default Behavior**: Files without a recognized language prefix (or without a language path segment for `getting_started/`/`guides/`) default to English (`en`).
 
 ### State Tracking
 - **State File**: `.conversion-state.json` in target repository root
@@ -399,7 +402,7 @@ components/deep/nested/file.fodt → docs/{language}/components/file.md
 
 # Libraries, Guides & Getting Started: Preserve nested structure
 libraries/subfolder/file.fodt → docs/{language}/libraries/subfolder/file.md
-guides/deep/nested/file.fodt → docs/{language}/guides/deep/nested/file.md
+guides/en/deep/nested/file.fodt → docs/en/guides/deep/nested/file.md
 getting_started/en/Installation.fodt → docs/en/getting_started/Installation.md
 ```
 
@@ -412,37 +415,46 @@ getting_started/en/Installation.fodt → docs/en/getting_started/Installation.md
 **Pattern Matching Fix**: Changed from `components/*/*.fodt` (exactly one level) to `components/**/*.fodt` (zero or multiple levels) to allow files directly in root directories.
 
 ### Multi-Language Support (Current Session)
-**Enhancement**: Added automatic language detection and routing based on filename prefixes
+**Enhancement**: Added automatic language detection and routing based on filename prefixes (`components/`, `libraries/`) and directory paths (`guides/`, `getting_started/`)
 
 **Language Detection Logic**:
-Files are automatically routed to language-specific subdirectories based on their filename prefix:
-- **RU prefix** (e.g., `RU.ECO.Component.fodt`) → `docs/ru/{section}/`
-- **US or EN prefix** (e.g., `US.ECO.Component.fodt`, `EN.ECO.Component.fodt`) → `docs/en/{section}/`
-- **FR prefix** (e.g., `FR.ECO.Component.fodt`) → `docs/fr/{section}/`
-- **DE prefix** (e.g., `DE.ECO.Component.fodt`) → `docs/de/{section}/`
-- **No prefix or unknown prefix** → defaults to `docs/en/{section}/`
+- **Components and Libraries**: Language is detected from the filename prefix:
+  - **RU prefix** (e.g., `RU.ECO.Component.fodt`) → `docs/ru/{section}/`
+  - **US or EN prefix** (e.g., `US.ECO.Component.fodt`, `EN.ECO.Component.fodt`) → `docs/en/{section}/`
+  - **FR prefix** (e.g., `FR.ECO.Component.fodt`) → `docs/fr/{section}/`
+  - **DE prefix** (e.g., `DE.ECO.Component.fodt`) → `docs/de/{section}/`
+  - **No prefix or unknown prefix** → defaults to `docs/en/{section}/`
+- **Guides and Getting Started**: Language is taken from the first path segment after the root directory:
+  - `guides/{lang}/...` → `docs/{lang}/guides/...`
+  - `getting_started/{lang}/...` → `docs/{lang}/getting_started/...`
+  - Supported language directories: `en`, `ru`, `fr`, `de`, `cn`
 
 **Target Directory Structure**:
 ```bash
-# Components (flattened)
+# Components (flattened, filename prefix detection)
 RU.ECO.Component.fodt → docs/ru/components/RU.ECO.Component.md
 US.ECO.Component.fodt → docs/en/components/US.ECO.Component.md
 FR.ECO.Component.fodt → docs/fr/components/FR.ECO.Component.md
 
-# Libraries (preserves structure)
-RU.Library.fodt in libraries/subfolder/ → docs/ru/libraries/subfolder/RU.Library.md
-US.Library.fodt in libraries/subfolder/ → docs/en/libraries/subfolder/US.Library.md
+# Libraries (preserves structure, filename prefix detection)
+libraries/subfolder/RU.Library.fodt → docs/ru/libraries/subfolder/RU.Library.md
+libraries/subfolder/US.Library.fodt → docs/en/libraries/subfolder/US.Library.md
 
-# Guides (preserves structure)
-RU.Guide.fodt in guides/subfolder/ → docs/ru/guides/subfolder/RU.Guide.md
-EN.Guide.fodt in guides/subfolder/ → docs/en/guides/subfolder/EN.Guide.md
+# Guides (preserves structure, path-based language detection)
+guides/en/Introduction.fodt → docs/en/guides/Introduction.md
+guides/ru/Introduction.fodt → docs/ru/guides/Introduction.md
+
+# Getting Started (preserves structure, path-based language detection)
+getting_started/en/Installation.fodt → docs/en/getting_started/Installation.md
+getting_started/cn/Installation.fodt → docs/cn/getting_started/Installation.md
 ```
 
 **Implementation Details**:
-- **Prefix Detection**: Uses regex pattern matching on filename (e.g., `^RU[._-]`, `^(US|EN)[._-]`)
-- **Automatic Directory Creation**: Creates language-specific directories (`docs/{lang}/components/`, etc.)
+- **Prefix Detection**: Uses regex pattern matching on filename (e.g., `^RU[._-]`, `^(US|EN)[._-]`) for `components/` and `libraries/`
+- **Path Detection**: Uses the first directory segment under `guides/` and `getting_started/` as the language code
+- **Automatic Directory Creation**: Creates language-specific directories (`docs/{lang}/components/`, etc.) for `en`, `ru`, `fr`, `de`, and `cn`
 - **Image Folder Handling**: Image folders follow the same language routing as their parent markdown files
-- **Deployment**: Copies all language directories while preserving structure (`docs/*/components/`, `docs/*/libraries/`, `docs/*/guides/`)
+- **Deployment**: Copies all language directories while preserving structure (`docs/*/components/`, `docs/*/libraries/`, `docs/*/guides/`, `docs/*/getting_started/`)
 
 ### VitePress Frontmatter Integration (Current Session)
 **Enhancement**: Inlined metadata processing with CID-based file renaming
@@ -566,8 +578,8 @@ US.ECO.00007-01 : Eco.Stack1 : 18129B1DCF9248D9A7787F9206E2D6DC : implements in 
 - **Git Change Detection**: Ensure sufficient fetch depth and proper glob pattern handling
 - **Directory Structure Issues**: Verify source directory patterns match expected nesting levels
 - **File Path Conflicts**: Check for filename collisions when flattening components structure
-- **Language Detection Issues**: Verify filename follows prefix pattern (e.g., `RU.`, `US.`, `EN.`, `FR.`, `DE.`)
-- **Wrong Language Directory**: Check that filename prefix uses supported language codes and proper separators (`.`, `_`, or `-`)
+- **Language Detection Issues**: For `components/` and `libraries/`, verify filename follows the prefix pattern (e.g., `RU.`, `US.`, `EN.`, `FR.`, `DE.`); for `guides/` and `getting_started/`, verify the first path segment is a supported language directory (`en`, `ru`, `fr`, `de`, `cn`)
+- **Wrong Language Directory**: Check that filename prefixes use supported language codes and proper separators (`.`, `_`, or `-`) for `components/`/`libraries/`, or that the language directory exists under `guides/`/`getting_started/`
 - **Registry Shows N/A Values**: Verify frontmatter exists in target repository markdown files and fields match expected names
 - **Registry Not Updated**: Check that target repository was cloned before registry generation step
 
