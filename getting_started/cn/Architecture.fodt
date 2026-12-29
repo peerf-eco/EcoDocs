@@ -3520,6 +3520,22 @@
    </text:sequence-decls>
    <text:h text:style-name="P2" text:outline-level="1" text:is-list-header="true">架构<text:span text:style-name="T1"/></text:h>
    <text:h text:style-name="P3" text:outline-level="1" text:is-list-header="true">第 1 节 架构部署模型 </text:h>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">Eco 平台的架构经过设计，使同一份按照 ACOM 标准编写的组件代码能够在整个计算系统范围内运行——从没有操作系统的最简单微控制器，到复杂的多核片上系统（SoC）和用户操作系统。</text:span></text:p>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">根据硬件资源和任务要求（实时运行、进程隔离或在现有操作系统之上运行），采用三种基本部署模型：</text:span></text:p>
+   <text:list text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">OSAL（Operating System Abstraction Layer）：</text:span></text:span><text:span text:style-name="T2">通过统一的 </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">Eco.Framework</text:span></text:span><text:span text:style-name="T2"> 契约，在主流宿主操作系统（</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Windows、Linux、macOS、iOS、Android</text:span></text:span><text:span text:style-name="T2">）之上运行应用程序和组件。</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Unikernel Application：</text:span></text:span><text:span text:style-name="T2">将应用程序和最少必要的系统组件静态链接为单一固件镜像，以便在</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">裸机（bare-metal）</text:span></text:span><text:span text:style-name="T2">、模拟器和仿真器（</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">QEMU</text:span></text:span><text:span text:style-name="T2"> 等）上运行。</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Eco OS Microkernel：</text:span></text:span><text:span text:style-name="T2">完整的实时微内核操作系统（俄罗斯专利第 2718235 号），具备服务隔离、微内核代际支持和内核级故障保护（</text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Kernel Panic</text:span></text:span><text:span text:style-name="T2">）。</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P5"/>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">所有模型贯穿始终的原则是</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">按需组合统一接口和专用接口（</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">QueryInterface</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">）</text:span></text:span><text:span text:style-name="T2">：通用功能被提取到统一契约中，而特定操作系统或特定芯片（MCU/SoC）的独特能力则实现为独立的专用接口，无需对业务逻辑进行分支或改写。</text:span></text:p>
+   <text:p text:style-name="P5"/>
    <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">1.1. 操作系统抽象层（OSAL）</text:h>
    <text:p text:style-name="P5"/>
    <text:p text:style-name="P6"><text:span text:style-name="T2">为经典的用户和服务器操作系统（</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Windows、Linux、macOS、iOS、Android</text:span></text:span><text:span text:style-name="T2">）开发软件时，开发者会遇到系统应用程序接口（API）不兼容的问题。在 WinAPI、POSIX/Linux 和 Cocoa 中，对内存、文件系统、线程、套接字或外设的操作由不同的函数和数据结构实现。</text:span></text:p>
@@ -3686,7 +3702,9 @@
      <text:p text:style-name="P17"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">优势：</text:span></text:span><text:span text:style-name="T7">最小的 Flash 存储占用（从几十 KB 起）、确定性的响应时间，以及在烧录真实芯片之前便于在仿真器和模拟器上调试。</text:span></text:p>
     </text:list-item>
    </text:list>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="P18"><text:span text:style-name="Strong_20_Emphasis">图 2. 面向 Bare-Metal、模拟器和仿真器的 Unikernel Application 架构</text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="Text_20_body"><draw:frame draw:style-name="fr1" draw:name="Image2" text:anchor-type="char" svg:width="6.6665in" svg:height="3.4374in" draw:z-index="1"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzMwIiB2aWV3Qm94PSIwIDAgNjQwIDMzMCI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -3778,6 +3796,7 @@
    </text:list>
    <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"/></text:p>
    <text:p text:style-name="Text_20_body"><text:soft-page-break/><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T11">图 3. Eco OS Microkernel 操作系统架构</text:span></text:span><text:span text:style-name="T12"> </text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="P12"><draw:frame draw:style-name="fr1" draw:name="Image3" text:anchor-type="char" svg:width="6.6665in" svg:height="4.3228in" draw:z-index="2"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iNDE1IiB2aWV3Qm94PSIwIDAgNjQwIDQxNSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -3928,6 +3947,7 @@
    </text:list>
    <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis"/></text:p>
    <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis">图 4. MCU 和 SoC 的统一接口与硬件专用接口组合</text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="Text_20_body"><draw:frame draw:style-name="fr1" draw:name="Image4" text:anchor-type="char" svg:width="6.6665in" svg:height="3.4898in" draw:z-index="3"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzM1IiB2aWV3Qm94PSIwIDAgNjQwIDMzNSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -4098,7 +4118,8 @@
    </text:list>
    <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"/></text:p>
    <text:p text:style-name="P43"><text:span text:style-name="Strong_20_Emphasis">图 5. OOA 与 SOA 模型在内存和调用执行时的比较</text:span></text:p>
-   <text:p text:style-name="P44"><draw:frame draw:style-name="fr1" draw:name="Image5" text:anchor-type="char" svg:width="6.6665in" svg:height="3.5417in" draw:z-index="4"><draw:image draw:mime-type="image/svg+xml">
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P69"><draw:frame draw:style-name="fr1" draw:name="Image5" text:anchor-type="char" svg:width="6.6665in" svg:height="3.5417in" draw:z-index="4"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzQwIiB2aWV3Qm94PSIwIDAgNjQwIDM0MCI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
        ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
@@ -4488,7 +4509,8 @@
    </text:list>
    <text:p text:style-name="P69"/>
    <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">图 7. 架构图：一个接口（</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T10">IID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">）——多个实现（</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T10">CID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">），面向不同的计算单元</text:span></text:span></text:p>
-   <text:p text:style-name="P40"><draw:frame draw:style-name="fr2" draw:name="Image7" text:anchor-type="char" svg:x="0.0134in" svg:y="0.1146in" svg:width="6.6665in" svg:height="3.802in" draw:z-index="6"><draw:image draw:mime-type="image/svg+xml">
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P69"><draw:frame draw:style-name="fr2" draw:name="Image7" text:anchor-type="char" svg:x="0.0134in" svg:y="0.1146in" svg:width="6.6665in" svg:height="3.802in" draw:z-index="6"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzY1IiB2aWV3Qm94PSIwIDAgNjQwIDM2NSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
        ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
@@ -4635,6 +4657,7 @@
    </text:list>
    <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T12"/></text:span></text:p>
    <text:p text:style-name="P73"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T12">图 8. 客户端 ACOM（OSAL）与原生 API 的结合：构建时的可移植性边界</text:span></text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="P69"><draw:frame draw:style-name="fr2" draw:name="Image8" text:anchor-type="char" svg:x="0.0134in" svg:y="0.1862in" svg:width="6.6665in" svg:height="3.698in" draw:z-index="7"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzU1IiB2aWV3Qm94PSIwIDAgNjQwIDM1NSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -4741,6 +4764,145 @@
     </text:list-item>
    </text:list>
    <text:p text:style-name="P69"/>
+   <text:h text:style-name="P30" text:outline-level="1" text:is-list-header="true">第 6 节 组件安全：数字签名与完整性控制</text:h>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">在由独立二进制模块构建系统时，信息安全的一项关键要求是保证组件来自可信来源、未被攻击者篡改，并且有权与系统服务交互。</text:span></text:p>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">在 Eco 平台中，组件级保护参照现代操作系统中可执行模块的数字签名校验方式实现（例如 Windows 中的 </text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Authenticode</text:span></text:span><text:span text:style-name="T2">），但直接内建于</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">接口总线（</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">IEcoInterfaceBus1</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">）</text:span></text:span><text:span text:style-name="T2">和 </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Eco OS 商店</text:span></text:span><text:span text:style-name="T2">基础设施中。</text:span></text:p>
+   <text:p text:style-name="P5"/>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">6.1. 组件加载时的数字签名验证机制</text:h>
+   <text:list xml:id="list2475353720" text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">由开发者/发布者签署组件：</text:span></text:span><text:span text:style-name="T2">在发布组件时（或在本地构建可信软件时），其二进制文件和元数据由开发者或证书颁发机构的私有加密密钥签名（并记录 SHA-256 校验和）。在 Eco OS 商店目录中，已验证的组件将获得“已认证”（</text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Certified</text:span></text:span><text:span text:style-name="T2">）状态。</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">接口总线（</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">IEcoInterfaceBus1</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">）在加载时的验证：</text:span></text:span><text:span text:style-name="T2">当客户端通过 </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">QueryComponent</text:span></text:span><text:span text:style-name="T2"> 方法请求组件时，接口总线在将库加载到内存并调用工厂（</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">IEcoComponentFactory::Alloc</text:span></text:span><text:span text:style-name="T2">）之前执行以下检查：</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:list text:style-name="L1">
+    <text:list-item>
+     <text:list>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">计算待加载文件的哈希值，以防止其被替换和损坏；</text:span></text:p>
+      </text:list-item>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">通过系统或安全策略中登记的受信任根证书链（公钥）校验数字签名。</text:span></text:p>
+      </text:list-item>
+     </text:list>
+    </text:list-item>
+   </text:list>
+   <text:list xml:id="list150213245778213" text:continue-list="list2475353720" text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">响应策略：</text:span></text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:list text:style-name="L1">
+    <text:list-item>
+     <text:list>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">如果签名有效且密钥位于受信任列表中，接口总线会加载组件并将控制权交给其工厂。</text:span></text:p>
+      </text:list-item>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">如果签名缺失、损坏或由不受信任的密钥签名，接口总线会</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">阻止加载该组件</text:span></text:span><text:span text:style-name="T2">并向客户端返回安全错误代码（不允许外部代码在进程或操作系统的地址空间中执行）。</text:span></text:p>
+      </text:list-item>
+     </text:list>
+    </text:list-item>
+   </text:list>
+   <text:list text:continue-list="list150213245778213" text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">静态构建（Bare-Metal / Unikernel）的验证：</text:span></text:span><text:span text:style-name="T2">在将代码静态链接到固件时，整个最终镜像（</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">.bin</text:span></text:span><text:span text:style-name="T2"> / </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">.elf</text:span></text:span><text:span text:style-name="T2">）都会被签名，而</text:span><text:soft-page-break/><text:span text:style-name="T2">控制权移交前的签名验证由</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">引导加载程序（Bootloader）</text:span></text:span><text:span text:style-name="T2">使用硬件信任根（Secure Boot）完成。</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T12">图 9. 接口总线中组件数字签名与完整性校验示意图</text:span></text:span></text:p>
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P69"><draw:frame draw:style-name="fr2" draw:name="Image9" text:anchor-type="char" svg:x="0.0134in" svg:y="0.0547in" svg:width="6.6665in" svg:height="3.4898in" draw:z-index="8"><draw:image draw:mime-type="image/svg+xml">
+      <office:binary-data>
+      PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMzM1IiB2aWV3
+      Qm94PSIwIDAgNjQwIDMzNSIgd2lkdGg9IjY0MCI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
+      ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
+      b250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBmaWxsOiAjMTExMTExOyB9DQogICAg
+      ICAubGFiZWwgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9u
+      dC1zaXplOiAxMXB4OyBmaWxsOiAjMTExMTExOyB9DQogICAgICAuc3VibGFiZWwgeyBmb250LWZh
+      bWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiA5LjVweDsgZmls
+      bDogIzMzMzMzMzsgfQ0KICAgICAgLmJveC13aGl0ZSB7IGZpbGw6ICNmZmZmZmY7IHN0cm9rZTog
+      IzExMTExMTsgc3Ryb2tlLXdpZHRoOiAxLjQ7IH0NCiAgICAgIC5ib3gtZ3JheSB7IGZpbGw6ICNl
+      NmU2ZTY7IHN0cm9rZTogIzExMTExMTsgc3Ryb2tlLXdpZHRoOiAxLjU7IH0NCiAgICAgIC5ib3gt
+      c3RvcmUgeyBmaWxsOiAjZjJmMmYyOyBzdHJva2U6ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS4z
+      OyBzdHJva2UtZGFzaGFycmF5OiA0LDI7IH0NCiAgICAgIC5ib3gtZGFyayB7IGZpbGw6ICM0ZDRk
+      NGQ7IHN0cm9rZTogIzExMTExMTsgc3Ryb2tlLXdpZHRoOiAxLjQ7IH0NCiAgICAgIC50ZXh0LXdo
+      aXRlIHsgZm9udC1mYW1pbHk6IEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6
+      ZTogMTFweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGZpbGw6ICNmZmZmZmY7IH0NCiAgICAgIC5zdWIt
+      d2hpdGUgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1z
+      aXplOiA5LjVweDsgZmlsbDogI2VlZWVlZTsgfQ0KICAgICAgLmFycm93IHsgc3Ryb2tlOiAjMTEx
+      MTExOyBzdHJva2Utd2lkdGg6IDEuNDsgZmlsbDogbm9uZTsgfQ0KICAgIDwvc3R5bGU+DQogICAg
+      PG1hcmtlciBpZD0iYXJyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjgiIHJlZlk9IjUiIG1h
+      cmtlcldpZHRoPSI2IiBtYXJrZXJIZWlnaHQ9IjYiIG9yaWVudD0iYXV0byI+DQogICAgICA8cGF0
+      aCBkPSJNIDAgMSBMIDEwIDUgTCAwIDkgeiIgZmlsbD0iIzExMTExMSIvPg0KICAgIDwvbWFya2Vy
+      Pg0KICA8L2RlZnM+DQoNCiAgPCEtLSBBNCDlm77nurjovrnmoYYgLS0+DQogIDxyZWN0IHg9IjIi
+      IHk9IjIiIHdpZHRoPSI2MzYiIGhlaWdodD0iMzMxIiBmaWxsPSIjZmFmYWZhIiBzdHJva2U9IiM4
+      ODg4ODgiIHN0cm9rZS13aWR0aD0iMSIvPg0KDQogIDx0ZXh0IHg9IjMyMCIgeT0iMjMiIHRleHQt
+      YW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aXRsZSI+5Yqg6L29IEFDT00g57uE5Lu25pe255qE5a6M
+      5pW05oCn5LiO5pWw5a2X562+5ZCN5qCh6aqMPC90ZXh0Pg0KDQogIDwhLS0g5LiK5o6S77ya5a6i
+      5oi356uv5LiO5Y+X5L+h5Lu75a+G6ZKl5a2Y5YKoIC0tPg0KICA8cmVjdCB4PSIyMCIgeT0iNDIi
+      IHdpZHRoPSIyNzUiIGhlaWdodD0iNTQiIHJ4PSIzIiBjbGFzcz0iYm94LXdoaXRlIi8+DQogIDx0
+      ZXh0IHg9IjE1NyIgeT0iNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aXRsZSI+MS4g
+      5a6i5oi356uv5bqU55So56iL5bqPPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTciIHk9Ijc5IiB0ZXh0
+      LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPuiwg+eUqCBRdWVyeUNvbXBvbmVudCgm
+      YW1wO0NJRF9Gb28sICZhbXA7SUlEX0lGb28pPC90ZXh0Pg0KDQogIDxyZWN0IHg9IjM0NSIgeT0i
+      NDIiIHdpZHRoPSIyNzUiIGhlaWdodD0iNTQiIHJ4PSIzIiBjbGFzcz0iYm94LXN0b3JlIi8+DQog
+      IDx0ZXh0IHg9IjQ4MiIgeT0iNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aXRsZSI+
+      5Y+X5L+h5Lu76K+B5Lmm5rOo5YaM6KGoPC90ZXh0Pg0KICA8dGV4dCB4PSI0ODIiIHk9Ijc5IiB0
+      ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPuW8gOWPkeiAheWFrOmSpSAvIEVj
+      byBPUyDor4HkuabpooHlj5HmnLrmnoQ8L3RleHQ+DQoNCiAgPCEtLSDkuK3pl7TmqKHlnZfvvJrm
+      jqXlj6PmgLvnur8gLS0+DQogIDxyZWN0IHg9IjIwIiB5PSIxMTgiIHdpZHRoPSI2MDAiIGhlaWdo
+      dD0iODQiIHJ4PSI0IiBjbGFzcz0iYm94LWdyYXkiLz4NCiAgPHRleHQgeD0iMzIwIiB5PSIxMzgi
+      IHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aXRsZSI+Mi4g5o6l5Y+j5oC757q/77yIRWNv
+      LkludGVyZmFjZUJ1czHvvInigJTigJTpqozor4HmqKHlnZc8L3RleHQ+DQogIDx0ZXh0IHg9IjMy
+      MCIgeT0iMTU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibGFiZWwiPuKAoiDmoKHpqozn
+      u4Tku7bkuozov5vliLbmlofku7bnmoQgU0hBLTI1NiDmoKHpqozlkow8L3RleHQ+DQogIDx0ZXh0
+      IHg9IjMyMCIgeT0iMTcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibGFiZWwiPuKAoiDk
+      vb/nlKjlj5fkv6Hku7vlhazpkqXmoKHpqozmlbDlrZfnrb7lkI08L3RleHQ+DQogIDx0ZXh0IHg9
+      IjMyMCIgeT0iMTg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPuWcqOWw
+      huS7o+eggeWKoOi9veWIsOWGheWtmOW5tuiwg+eUqOe7hOS7tuW3peWOgu+8iEFsbG9j77yJ5LmL
+      5YmN5omn6KGMPC90ZXh0Pg0KDQogIDxsaW5lIHgxPSIxNTciIHkxPSI5NiIgeDI9IjE1NyIgeTI9
+      IjExOCIgY2xhc3M9ImFycm93IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4NCiAgPGxpbmUgeDE9
+      IjQ4MiIgeTE9Ijk2IiB4Mj0iNDgyIiB5Mj0iMTE4IiBjbGFzcz0iYXJyb3ciIG1hcmtlci1lbmQ9
+      InVybCgjYXJyKSIvPg0KDQogIDwhLS0g5LiL5o6S77ya5Lik56eN5qCh6aqM57uT5p6cIC0tPg0K
+      ICA8IS0tIOW3puS+p+e7k+aenO+8muaIkOWKnyAtLT4NCiAgPHJlY3QgeD0iMjAiIHk9IjIyNiIg
+      d2lkdGg9IjI5MCIgaGVpZ2h0PSI5MiIgcng9IjMiIGNsYXNzPSJib3gtZGFyayIvPg0KICA8dGV4
+      dCB4PSIxNjUiIHk9IjI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRleHQtd2hpdGUi
+      PjNBLiDnrb7lkI3mnInmlYjvvIjlj5fkv6Hku7vlr4bpkqXvvIk8L3RleHQ+DQogIDx0ZXh0IHg9
+      IjE2NSIgeT0iMjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3ViLXdoaXRlIj7igKIg
+      5bCG5qih5Z2X77yILmRsbCAvIC5zb++8ieWKoOi9veWIsOWGheWtmDwvdGV4dD4NCiAgPHRleHQg
+      eD0iMTY1IiB5PSIyODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJzdWItd2hpdGUiPuKA
+      oiDosIPnlKggSUVjb0NvbXBvbmVudEZhY3Rvcnk6OkFsbG9jKCk8L3RleHQ+DQogIDx0ZXh0IHg9
+      IjE2NSIgeT0iMjk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3ViLXdoaXRlIj7igKIg
+      5ZCR5a6i5oi356uv6L+U5ZueIHBWVGJsIOaMh+mSiDwvdGV4dD4NCg0KICA8IS0tIOWPs+S+p+e7
+      k+aenO+8muaLkue7nSAtLT4NCiAgPHJlY3QgeD0iMzMwIiB5PSIyMjYiIHdpZHRoPSIyOTAiIGhl
+      aWdodD0iOTIiIHJ4PSIzIiBjbGFzcz0iYm94LXdoaXRlIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOjI7
+      Ii8+DQogIDx0ZXh0IHg9IjQ3NSIgeT0iMjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0i
+      dGl0bGUiPjNCLiDnrb7lkI3ml6DmlYjmiJbnvLrlpLE8L3RleHQ+DQogIDx0ZXh0IHg9IjQ3NSIg
+      eT0iMjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPuKAoiDpmLvmraLl
+      sIbmqKHlnZfliqDovb3liLDlhoXlrZg8L3RleHQ+DQogIDx0ZXh0IHg9IjQ3NSIgeT0iMjgxIiB0
+      ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPuKAoiDlsIbkuovku7blhpnlhaXl
+      rqHorqHml6Xlv5fvvIhFY28uTG9nMe+8iTwvdGV4dD4NCiAgPHRleHQgeD0iNDc1IiB5PSIyOTYi
+      IHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJzdWJsYWJlbCIgc3R5bGU9ImZvbnQtd2VpZ2h0
+      OmJvbGQ7Ij7igKIg6L+U5Zue5a6J5YWo6ZSZ6K+v5Luj56CBPC90ZXh0Pg0KDQogIDxsaW5lIHgx
+      PSIxNjUiIHkxPSIyMDIiIHgyPSIxNjUiIHkyPSIyMjYiIGNsYXNzPSJhcnJvdyIgbWFya2VyLWVu
+      ZD0idXJsKCNhcnIpIi8+DQogIDxsaW5lIHgxPSI0NzUiIHkxPSIyMDIiIHgyPSI0NzUiIHkyPSIy
+      MjYiIGNsYXNzPSJhcnJvdyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+DQo8L3N2Zz4=
+    </office:binary-data>
+     </draw:image>
+    </draw:frame></text:p>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">6.2. ACOM 模型中的附加安全防线</text:h>
+   <text:list text:style-name="L1">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">二进制层面的封装：</text:span></text:span><text:span text:style-name="T2">客户端无法访问组件实例的内部数据结构——交互严格通过类型化方法表 </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">pVTbl</text:span></text:span><text:span text:style-name="T2"> 进行，从而避免内部状态被未经授权修改。</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">接口层面的访问隔离（</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">QueryInterface</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">）：</text:span></text:span><text:span text:style-name="T2">组件在请求特权接口时可以校验调用上下文的权限（</text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">保护代理 / Protection Proxy</text:span></text:span><text:span text:style-name="T2"> 模式），并向未经授权的客户端返回 </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">NULL</text:span></text:span><text:span text:style-name="T2"> 和拒绝访问错误码。</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P5"/>
   </office:text>
  </office:body>
 </office:document>
