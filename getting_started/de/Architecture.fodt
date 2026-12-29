@@ -3520,6 +3520,22 @@
    </text:sequence-decls>
    <text:h text:style-name="P2" text:outline-level="1" text:is-list-header="true">Architektur<text:span text:style-name="T1"/></text:h>
    <text:h text:style-name="P3" text:outline-level="1" text:is-list-header="true">Abschnitt 1. Architektonische Deployment-Modelle </text:h>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">Die Architektur der Eco-Plattform ist so gestaltet, dass derselbe Komponentencode, geschrieben nach dem ACOM-Standard, auf dem gesamten Spektrum der Rechensysteme arbeiten kann — von den einfachsten Mikrocontrollern ohne Betriebssystem bis zu komplexen Mehrkern-System-on-Chip (SoC) und Benutzer-Betriebssystemen.</text:span></text:p>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">Je nach Hardware-Ressourcen und Aufgabenanforderungen (Echtzeitbetrieb, Prozessisolation, Betrieb auf einem vorhandenen Betriebssystem) kommen drei grundlegende Deployment-Modelle zum Einsatz:</text:span></text:p>
+   <text:list text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">OSAL (Operating System Abstraction Layer):</text:span></text:span><text:span text:style-name="T2"> Ausführen von Anwendungen und Komponenten auf gängigen Host-Betriebssystemen (</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Windows, Linux, macOS, iOS, Android</text:span></text:span><text:span text:style-name="T2">) über einheitliche </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">Eco.Framework</text:span></text:span><text:span text:style-name="T2">-Verträge.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Unikernel Application:</text:span></text:span><text:span text:style-name="T2"> statisches Linken der Anwendung und der minimal erforderlichen Systemkomponenten zu einem einzelnen Firmware-Image für den Betrieb auf </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Bare-Metal</text:span></text:span><text:span text:style-name="T2">, in Simulatoren und Emulatoren (</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">QEMU</text:span></text:span><text:span text:style-name="T2"> u. a.).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Eco OS Microkernel:</text:span></text:span><text:span text:style-name="T2"> ein vollwertiges Echtzeit-Microkernel-Betriebssystem (russisches Patent Nr. 2718235) mit Dienstisolation, Unterstützung von Microkernel-Generationen und Schutz vor Fehlern auf Kernel-Ebene (</text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Kernel Panic</text:span></text:span><text:span text:style-name="T2">).</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P5"/>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">Ein übergreifendes Prinzip für alle Modelle ist die </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Kombination einheitlicher und spezialisierter Schnittstellen auf Anfrage (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">QueryInterface</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">)</text:span></text:span><text:span text:style-name="T2">: Gemeinsame Funktionalität wird in einheitliche Verträge ausgelagert, während die einzigartigen Fähigkeiten eines bestimmten Betriebssystems oder eines bestimmten Chips (MCU/SoC) als separate spezialisierte Schnittstellen umgesetzt werden, ohne die Geschäftslogik zu verzweigen oder neu zu schreiben.</text:span></text:p>
+   <text:p text:style-name="P5"/>
    <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">1.1. Betriebssystem-Abstraktionsschicht (OSAL)</text:h>
    <text:p text:style-name="P5"/>
    <text:p text:style-name="P6"><text:span text:style-name="T2">Bei der Entwicklung von Software für klassische Benutzer- und Server-Betriebssysteme (</text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Windows, Linux, macOS, iOS, Android</text:span></text:span><text:span text:style-name="T2">) trifft ein Entwickler auf Inkompatibilitäten der System-Programmierschnittstellen (API). Die Arbeit mit Speicher, Dateisystem, Threads, Sockets oder Peripherie in WinAPI, POSIX/Linux und Cocoa wird durch unterschiedliche Funktionen und Datenstrukturen umgesetzt.</text:span></text:p>
@@ -3688,7 +3704,9 @@
      <text:p text:style-name="P17"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">Vorteile:</text:span></text:span><text:span text:style-name="T7"> Minimaler Flash-Speicherbedarf (ab einigen Dutzend Kilobyte), deterministische Reaktionszeit und einfaches Debugging in Emulatoren und Simulatoren vor dem Flashen eines realen Chips.</text:span></text:p>
     </text:list-item>
    </text:list>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="P18"><text:span text:style-name="Strong_20_Emphasis">Abbildung 2. Architektur der Unikernel Application für Bare-Metal, Simulatoren und Emulatoren</text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="Text_20_body"><draw:frame draw:style-name="fr1" draw:name="Image2" text:anchor-type="char" svg:width="6.6665in" svg:height="3.4374in" draw:z-index="1"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzMwIiB2aWV3Qm94PSIwIDAgNjQwIDMzMCI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -3783,6 +3801,7 @@
    </text:list>
    <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"/></text:p>
    <text:p text:style-name="Text_20_body"><text:soft-page-break/><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T11">Abbildung 3. Architektur des Betriebssystems Eco OS Microkernel</text:span></text:span><text:span text:style-name="T12"> </text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="P12"><draw:frame draw:style-name="fr1" draw:name="Image3" text:anchor-type="char" svg:width="6.6665in" svg:height="4.3228in" draw:z-index="2"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iNDE1IiB2aWV3Qm94PSIwIDAgNjQwIDQxNSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -3934,6 +3953,7 @@
    </text:list>
    <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis"/></text:p>
    <text:p text:style-name="P15"><text:span text:style-name="Strong_20_Emphasis">Abbildung 4. Kombination einheitlicher und hardwarespezifischer Schnittstellen für MCU und SoC</text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="Text_20_body"><draw:frame draw:style-name="fr1" draw:name="Image4" text:anchor-type="char" svg:width="6.6665in" svg:height="3.4898in" draw:z-index="3"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzM1IiB2aWV3Qm94PSIwIDAgNjQwIDMzNSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -4107,7 +4127,8 @@
    </text:list>
    <text:p text:style-name="Text_20_body"><text:span text:style-name="Strong_20_Emphasis"/></text:p>
    <text:p text:style-name="P43"><text:span text:style-name="Strong_20_Emphasis">Abbildung 5. Vergleich der OOA- und SOA-Modelle im Speicher und bei der Ausführung von Aufrufen</text:span></text:p>
-   <text:p text:style-name="P44"><draw:frame draw:style-name="fr1" draw:name="Image5" text:anchor-type="char" svg:width="6.6665in" svg:height="3.5417in" draw:z-index="4"><draw:image draw:mime-type="image/svg+xml">
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P69"><draw:frame draw:style-name="fr1" draw:name="Image5" text:anchor-type="char" svg:width="6.6665in" svg:height="3.5417in" draw:z-index="4"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB3aWR0aD0iNjQwIiBoZWln
        aHQ9IjM0MCIgdmlld0JveD0iMCAwIDY0MCAzNDAiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQog
        ICAgICAudGl0bGUgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsg
@@ -4500,7 +4521,8 @@
    </text:list>
    <text:p text:style-name="P69"/>
    <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">Abbildung 7. Architekturschema: eine Schnittstelle (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T10">IID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">) — mehrere Implementierungen (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T10">CID</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T8">) für unterschiedliche Recheneinheiten</text:span></text:span></text:p>
-   <text:p text:style-name="P40"><draw:frame draw:style-name="fr2" draw:name="Image7" text:anchor-type="char" svg:x="0.0134in" svg:y="0.1146in" svg:width="6.6665in" svg:height="3.802in" draw:z-index="6"><draw:image draw:mime-type="image/svg+xml">
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P69"><draw:frame draw:style-name="fr2" draw:name="Image7" text:anchor-type="char" svg:x="0.0134in" svg:y="0.1146in" svg:width="6.6665in" svg:height="3.802in" draw:z-index="6"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzY1IiB2aWV3Qm94PSIwIDAgNjQwIDM2NSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
        ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
@@ -4648,6 +4670,7 @@
    </text:list>
    <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T12"/></text:span></text:p>
    <text:p text:style-name="P73"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T12">Abbildung 8. Kombination von ACOM (OSAL) und nativer API auf der Client-Seite: Portabilitätsgrenzen beim Build</text:span></text:span></text:p>
+   <text:p text:style-name="P9"/>
    <text:p text:style-name="P69"><draw:frame draw:style-name="fr2" draw:name="Image8" text:anchor-type="char" svg:x="0.0134in" svg:y="0.1862in" svg:width="6.6665in" svg:height="3.698in" draw:z-index="7"><draw:image draw:mime-type="image/svg+xml">
       <office:binary-data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdo
        dD0iMzU1IiB2aWV3Qm94PSIwIDAgNjQwIDM1NSI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
@@ -4756,6 +4779,149 @@
     </text:list-item>
    </text:list>
    <text:p text:style-name="P69"/>
+   <text:h text:style-name="P30" text:outline-level="1" text:is-list-header="true">Abschnitt 6. Komponentensicherheit: digitale Signatur und Integritätskontrolle</text:h>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">Beim Aufbau von Systemen aus unabhängigen Binärmodulen ist eine zentrale Anforderung der Informationssicherheit die Gewährleistung, dass eine Komponente aus einer vertrauenswürdigen Quelle stammt, nicht von einem Angreifer verändert wurde und berechtigt ist, mit Systemdiensten zu interagieren.</text:span></text:p>
+   <text:p text:style-name="P6"><text:span text:style-name="T2">In der Eco-Plattform wird der Schutz auf Komponentenebene analog zur Prüfung digitaler Signaturen ausführbarer Module in modernen Betriebssystemen umgesetzt (zum Beispiel </text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Authenticode</text:span></text:span><text:span text:style-name="T2"> in Windows), ist aber direkt in den </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Schnittstellenbus (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">IEcoInterfaceBus1</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">)</text:span></text:span><text:span text:style-name="T2"> und die Infrastruktur des </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Eco-OS-Stores</text:span></text:span><text:span text:style-name="T2"> integriert.</text:span></text:p>
+   <text:p text:style-name="P5"/>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">6.1. Mechanismus zur Prüfung der digitalen Signatur beim Laden einer Komponente</text:h>
+   <text:list xml:id="list2475353720" text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Signierung der Komponente durch Entwickler / Herausgeber:</text:span></text:span><text:span text:style-name="T2"> Bei der Veröffentlichung einer Komponente (oder bei einem lokalen Build vertrauenswürdiger Software) werden ihre Binärdatei und ihre Metadaten mit dem privaten kryptografischen Schlüssel des Entwicklers oder einer Zertifizierungsstelle signiert (mit protokollierter SHA-256-Prüfsumme). Im Katalog des Eco-OS-Stores erhalten verifizierte Komponenten den Status „zertifiziert“ (</text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Certified</text:span></text:span><text:span text:style-name="T2">).</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Verifikation durch den Schnittstellenbus (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">IEcoInterfaceBus1</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">) beim Laden:</text:span></text:span><text:span text:style-name="T2"> Wenn der Client eine Komponente über die Methode </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">QueryComponent</text:span></text:span><text:span text:style-name="T2"> anfordert, führt der Schnittstellenbus vor dem Laden der Bibliothek in den Speicher und dem Aufruf der Fabrik (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">IEcoComponentFactory::Alloc</text:span></text:span><text:span text:style-name="T2">) folgende Prüfungen durch:</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:list text:style-name="L1">
+    <text:list-item>
+     <text:list>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">berechnet den Hashwert der zu ladenden Datei zum Schutz vor Austausch und Beschädigung;</text:span></text:p>
+      </text:list-item>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">prüft die digitale Signatur anhand der Kette vertrauenswürdiger Stammzertifikate (öffentlicher Schlüssel), die im System oder in der Sicherheitsrichtlinie registriert sind.</text:span></text:p>
+      </text:list-item>
+     </text:list>
+    </text:list-item>
+   </text:list>
+   <text:list xml:id="list150213245778213" text:continue-list="list2475353720" text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Reaktionsrichtlinie:</text:span></text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:list text:style-name="L1">
+    <text:list-item>
+     <text:list>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">Wenn die Signatur gültig ist und der Schlüssel in der Vertrauensliste steht, lädt der Bus die Komponente und übergibt die Kontrolle an ihre Fabrik.</text:span></text:p>
+      </text:list-item>
+      <text:list-item>
+       <text:p text:style-name="P7"><text:span text:style-name="T2">Wenn die Signatur fehlt, beschädigt oder mit einem nicht vertrauenswürdigen Schlüssel signiert ist, </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">blockiert der Schnittstellenbus das Laden der Komponente</text:span></text:span><text:span text:style-name="T2"> und liefert dem Client einen Sicherheitsfehlercode (wobei die Ausführung fremden Codes im Adressraum des Prozesses oder Betriebssystems verhindert wird).</text:span></text:p>
+      </text:list-item>
+     </text:list>
+    </text:list-item>
+   </text:list>
+   <text:list text:continue-list="list150213245778213" text:style-name="L20">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Prüfung für statische Builds (Bare-Metal / Unikernel):</text:span></text:span><text:span text:style-name="T2"> Bei statischer Verknüpfung in die Firmware wird das gesamte Endabbild (</text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">.bin</text:span></text:span><text:span text:style-name="T2"> / </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">.elf</text:span></text:span><text:span text:style-name="T2">) signiert, während </text:span><text:soft-page-break/><text:span text:style-name="T2">die Signaturprüfung vor der Übergabe der Kontrolle vom </text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Bootloader</text:span></text:span><text:span text:style-name="T2"> unter Verwendung eines Hardware-Vertrauensankers (Secure Boot) durchgeführt wird.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P20"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T12">Abbildung 9. Schema zur Prüfung der digitalen Signatur und Integrität einer Komponente im Schnittstellenbus</text:span></text:span></text:p>
+   <text:p text:style-name="P9"/>
+   <text:p text:style-name="P69"><draw:frame draw:style-name="fr2" draw:name="Image9" text:anchor-type="char" svg:x="0.0134in" svg:y="0.0547in" svg:width="6.6665in" svg:height="3.4898in" draw:z-index="8"><draw:image draw:mime-type="image/svg+xml">
+      <office:binary-data>
+      PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMzM1IiB2aWV3
+      Qm94PSIwIDAgNjQwIDMzNSIgd2lkdGg9IjY0MCI+DQogIDxkZWZzPg0KICAgIDxzdHlsZT4NCiAg
+      ICAgIC50aXRsZSB7IGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
+      b250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBmaWxsOiAjMTExMTExOyB9DQogICAg
+      ICAubGFiZWwgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9u
+      dC1zaXplOiAxMXB4OyBmaWxsOiAjMTExMTExOyB9DQogICAgICAuc3VibGFiZWwgeyBmb250LWZh
+      bWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiA5LjVweDsgZmls
+      bDogIzMzMzMzMzsgfQ0KICAgICAgLmJveC13aGl0ZSB7IGZpbGw6ICNmZmZmZmY7IHN0cm9rZTog
+      IzExMTExMTsgc3Ryb2tlLXdpZHRoOiAxLjQ7IH0NCiAgICAgIC5ib3gtZ3JheSB7IGZpbGw6ICNl
+      NmU2ZTY7IHN0cm9rZTogIzExMTExMTsgc3Ryb2tlLXdpZHRoOiAxLjU7IH0NCiAgICAgIC5ib3gt
+      c3RvcmUgeyBmaWxsOiAjZjJmMmYyOyBzdHJva2U6ICMxMTExMTE7IHN0cm9rZS13aWR0aDogMS4z
+      OyBzdHJva2UtZGFzaGFycmF5OiA0LDI7IH0NCiAgICAgIC5ib3gtZGFyayB7IGZpbGw6ICM0ZDRk
+      NGQ7IHN0cm9rZTogIzExMTExMTsgc3Ryb2tlLXdpZHRoOiAxLjQ7IH0NCiAgICAgIC50ZXh0LXdo
+      aXRlIHsgZm9udC1mYW1pbHk6IEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6
+      ZTogMTFweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGZpbGw6ICNmZmZmZmY7IH0NCiAgICAgIC5zdWIt
+      d2hpdGUgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1z
+      aXplOiA5LjVweDsgZmlsbDogI2VlZWVlZTsgfQ0KICAgICAgLmFycm93IHsgc3Ryb2tlOiAjMTEx
+      MTExOyBzdHJva2Utd2lkdGg6IDEuNDsgZmlsbDogbm9uZTsgfQ0KICAgIDwvc3R5bGU+DQogICAg
+      PG1hcmtlciBpZD0iYXJyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjgiIHJlZlk9IjUiIG1h
+      cmtlcldpZHRoPSI2IiBtYXJrZXJIZWlnaHQ9IjYiIG9yaWVudD0iYXV0byI+DQogICAgICA8cGF0
+      aCBkPSJNIDAgMSBMIDEwIDUgTCAwIDkgeiIgZmlsbD0iIzExMTExMSIvPg0KICAgIDwvbWFya2Vy
+      Pg0KICA8L2RlZnM+DQoNCiAgPCEtLSBaZWljaG51bmdzcmFobWVuIGbDvHIgQTQgLS0+DQogIDxy
+      ZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MzYiIGhlaWdodD0iMzMxIiBmaWxsPSIjZmFmYWZhIiBz
+      dHJva2U9IiM4ODg4ODgiIHN0cm9rZS13aWR0aD0iMSIvPg0KDQogIDx0ZXh0IHg9IjMyMCIgeT0i
+      MjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aXRsZSI+SW50ZWdyaXTDpHRzLSB1bmQg
+      U2lnbmF0dXJwcsO8ZnVuZyBiZWltIExhZGVuIGVpbmVyIEFDT00tS29tcG9uZW50ZTwvdGV4dD4N
+      Cg0KICA8IS0tIE9iZXJlIFJlaWhlOiBDbGllbnQgdW5kIFNwZWljaGVyIHZlcnRyYXVlbnN3w7xy
+      ZGlnZXIgU2NobMO8c3NlbCAtLT4NCiAgPHJlY3QgeD0iMjAiIHk9IjQyIiB3aWR0aD0iMjc1IiBo
+      ZWlnaHQ9IjU0IiByeD0iMyIgY2xhc3M9ImJveC13aGl0ZSIvPg0KICA8dGV4dCB4PSIxNTciIHk9
+      IjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0idGl0bGUiPjEuIENsaWVudC1BbndlbmR1
+      bmc8L3RleHQ+DQogIDx0ZXh0IHg9IjE1NyIgeT0iNzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNs
+      YXNzPSJzdWJsYWJlbCI+QXVmcnVmIFF1ZXJ5Q29tcG9uZW50KCZhbXA7Q0lEX0ZvbywgJmFtcDtJ
+      SURfSUZvbyk8L3RleHQ+DQoNCiAgPHJlY3QgeD0iMzQ1IiB5PSI0MiIgd2lkdGg9IjI3NSIgaGVp
+      Z2h0PSI1NCIgcng9IjMiIGNsYXNzPSJib3gtc3RvcmUiLz4NCiAgPHRleHQgeD0iNDgyIiB5PSI2
+      MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRpdGxlIj5SZWdpc3RyeSBkZXIgVmVydHJh
+      dWVuc3plcnRpZmlrYXRlPC90ZXh0Pg0KICA8dGV4dCB4PSI0ODIiIHk9Ijc5IiB0ZXh0LWFuY2hv
+      cj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPkVudHdpY2tsZXItUHVibGljLUtleXMgLyBFY28t
+      T1MtQ0E8L3RleHQ+DQoNCiAgPCEtLSBNaXR0bGVyZXIgQmxvY2s6IFNjaG5pdHRzdGVsbGVuYnVz
+      IC0tPg0KICA8cmVjdCB4PSIyMCIgeT0iMTE4IiB3aWR0aD0iNjAwIiBoZWlnaHQ9Ijg0IiByeD0i
+      NCIgY2xhc3M9ImJveC1ncmF5Ii8+DQogIDx0ZXh0IHg9IjMyMCIgeT0iMTM4IiB0ZXh0LWFuY2hv
+      cj0ibWlkZGxlIiBjbGFzcz0idGl0bGUiPjIuIFNjaG5pdHRzdGVsbGVuYnVzIChFY28uSW50ZXJm
+      YWNlQnVzMSkg4oCUIFZlcmlmaWthdGlvbnNtb2R1bDwvdGV4dD4NCiAgPHRleHQgeD0iMzIwIiB5
+      PSIxNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJsYWJlbCI+4oCiIFByw7xmdW5nIGRl
+      ciBTSEEtMjU2LVByw7xmc3VtbWUgZGVyIEtvbXBvbmVudGVuLUJpbsOkcmRhdGVpPC90ZXh0Pg0K
+      ICA8dGV4dCB4PSIzMjAiIHk9IjE3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImxhYmVs
+      Ij7igKIgUHLDvGZ1bmcgZGVyIGRpZ2l0YWxlbiBTaWduYXR1ciBtaXQgZWluZW0gdmVydHJhdWVu
+      c3fDvHJkaWdlbiDDtmZmZW50bGljaGVuIFNjaGzDvHNzZWw8L3RleHQ+DQogIDx0ZXh0IHg9IjMy
+      MCIgeT0iMTg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3VibGFiZWwiPkVyZm9sZ3Qg
+      Vk9SIGRlbSBMYWRlbiBkZXMgQ29kZXMgaW4gZGVuIFNwZWljaGVyIHVuZCBkZW0gQXVmcnVmIGRl
+      ciBLb21wb25lbnRlbmZhYnJpayAoQWxsb2MpPC90ZXh0Pg0KDQogIDxsaW5lIHgxPSIxNTciIHkx
+      PSI5NiIgeDI9IjE1NyIgeTI9IjExOCIgY2xhc3M9ImFycm93IiBtYXJrZXItZW5kPSJ1cmwoI2Fy
+      cikiLz4NCiAgPGxpbmUgeDE9IjQ4MiIgeTE9Ijk2IiB4Mj0iNDgyIiB5Mj0iMTE4IiBjbGFzcz0i
+      YXJyb3ciIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPg0KDQogIDwhLS0gVW50ZXJlIFJlaWhlOiB6
+      d2VpIFByw7xmdW5nc2VyZ2Vibmlzc2UgLS0+DQogIDwhLS0gTGlua2VzIEVyZ2VibmlzOiBFcmZv
+      bGcgLS0+DQogIDxyZWN0IHg9IjIwIiB5PSIyMjYiIHdpZHRoPSIyOTAiIGhlaWdodD0iOTIiIHJ4
+      PSIzIiBjbGFzcz0iYm94LWRhcmsiLz4NCiAgPHRleHQgeD0iMTY1IiB5PSIyNDgiIHRleHQtYW5j
+      aG9yPSJtaWRkbGUiIGNsYXNzPSJ0ZXh0LXdoaXRlIj4zQS4gU2lnbmF0dXIgZ8O8bHRpZyAoVmVy
+      dHJhdWVuc3NjaGzDvHNzZWwpPC90ZXh0Pg0KICA8dGV4dCB4PSIxNjUiIHk9IjI2NiIgdGV4dC1h
+      bmNob3I9Im1pZGRsZSIgY2xhc3M9InN1Yi13aGl0ZSI+4oCiIE1vZHVsICguZGxsIC8gLnNvKSBp
+      biBkZW4gU3BlaWNoZXIgbGFkZW48L3RleHQ+DQogIDx0ZXh0IHg9IjE2NSIgeT0iMjgxIiB0ZXh0
+      LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3ViLXdoaXRlIj7igKIgSUVjb0NvbXBvbmVudEZhY3Rv
+      cnk6OkFsbG9jKCkgYXVmcnVmZW48L3RleHQ+DQogIDx0ZXh0IHg9IjE2NSIgeT0iMjk2IiB0ZXh0
+      LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ic3ViLXdoaXRlIj7igKIgcFZUYmwtWmVpZ2VyIGFuIGRl
+      biBDbGllbnQgenVyw7xja2dlYmVuPC90ZXh0Pg0KDQogIDwhLS0gUmVjaHRlcyBFcmdlYm5pczog
+      QWJsZWhudW5nIC0tPg0KICA8cmVjdCB4PSIzMzAiIHk9IjIyNiIgd2lkdGg9IjI5MCIgaGVpZ2h0
+      PSI5MiIgcng9IjMiIGNsYXNzPSJib3gtd2hpdGUiIHN0eWxlPSJzdHJva2Utd2lkdGg6MjsiLz4N
+      CiAgPHRleHQgeD0iNDc1IiB5PSIyNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aXRs
+      ZSI+M0IuIFNpZ25hdHVyIHVuZ8O8bHRpZyBvZGVyIGZlaGx0PC90ZXh0Pg0KICA8dGV4dCB4PSI0
+      NzUiIHk9IjI2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InN1YmxhYmVsIj7igKIgTGFk
+      ZW4gZGVzIE1vZHVscyBpbiBkZW4gU3BlaWNoZXIgYmxvY2tpZXJlbjwvdGV4dD4NCiAgPHRleHQg
+      eD0iNDc1IiB5PSIyODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJzdWJsYWJlbCI+4oCi
+      IEVyZWlnbmlzIGluIGRhcyBBdWRpdC1Qcm90b2tvbGwgc2NocmVpYmVuIChFY28uTG9nMSk8L3Rl
+      eHQ+DQogIDx0ZXh0IHg9IjQ3NSIgeT0iMjk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0i
+      c3VibGFiZWwiIHN0eWxlPSJmb250LXdlaWdodDpib2xkOyI+4oCiIFNpY2hlcmhlaXRzZmVobGVy
+      Y29kZSB6dXLDvGNrZ2ViZW48L3RleHQ+DQoNCiAgPGxpbmUgeDE9IjE2NSIgeTE9IjIwMiIgeDI9
+      IjE2NSIgeTI9IjIyNiIgY2xhc3M9ImFycm93IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4NCiAg
+      PGxpbmUgeDE9IjQ3NSIgeTE9IjIwMiIgeDI9IjQ3NSIgeTI9IjIyNiIgY2xhc3M9ImFycm93IiBt
+      YXJrZXItZW5kPSJ1cmwoI2FycikiLz4NCjwvc3ZnPg==
+    </office:binary-data>
+     </draw:image>
+    </draw:frame></text:p>
+   <text:h text:style-name="P4" text:outline-level="1" text:is-list-header="true">6.2. Weitere Schutzschichten im ACOM-Modell</text:h>
+   <text:list text:style-name="L1">
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Kapselung auf Binärebene:</text:span></text:span><text:span text:style-name="T2"> Der Client hat keinen Zugriff auf die internen Datenstrukturen der Komponenteninstanz — die Interaktion erfolgt ausschließlich über die typisierte Methodentabelle </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">pVTbl</text:span></text:span><text:span text:style-name="T2">, was eine unautorisierte Änderung des internen Zustands ausschließt.</text:span></text:p>
+    </text:list-item>
+    <text:list-item>
+     <text:p text:style-name="P7"><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">Zugriffstrennung auf Schnittstellenebene (</text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="Source_20_Text"><text:span text:style-name="T6">QueryInterface</text:span></text:span></text:span><text:span text:style-name="Strong_20_Emphasis"><text:span text:style-name="T3">):</text:span></text:span><text:span text:style-name="T2"> Eine Komponente kann die Rechte des aufrufenden Kontexts beim Anfordern privilegierter Schnittstellen prüfen (Muster </text:span><text:span text:style-name="Emphasis"><text:span text:style-name="T2">Schutzproxy / Protection Proxy</text:span></text:span><text:span text:style-name="T2">) und nicht autorisierten Clients </text:span><text:span text:style-name="Source_20_Text"><text:span text:style-name="T5">NULL</text:span></text:span><text:span text:style-name="T2"> sowie einen Code für die Zugriffsverweigerung zurückgeben.</text:span></text:p>
+    </text:list-item>
+   </text:list>
+   <text:p text:style-name="P5"/>
   </office:text>
  </office:body>
 </office:document>

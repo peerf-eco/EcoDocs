@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="335" viewBox="0 0 640 335" width="640">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #333333; }
+      .box-white { fill: #ffffff; stroke: #111111; stroke-width: 1.4; }
+      .box-gray { fill: #e6e6e6; stroke: #111111; stroke-width: 1.5; }
+      .box-store { fill: #f2f2f2; stroke: #111111; stroke-width: 1.3; stroke-dasharray: 4,2; }
+      .box-dark { fill: #4d4d4d; stroke: #111111; stroke-width: 1.4; }
+      .text-white { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      .sub-white { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #eeeeee; }
+      .arrow { stroke: #111111; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- A4 图纸边框 -->
+  <rect x="2" y="2" width="636" height="331" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <text x="320" y="23" text-anchor="middle" class="title">加载 ACOM 组件时的完整性与数字签名校验</text>
+
+  <!-- 上排：客户端与受信任密钥存储 -->
+  <rect x="20" y="42" width="275" height="54" rx="3" class="box-white"/>
+  <text x="157" y="62" text-anchor="middle" class="title">1. 客户端应用程序</text>
+  <text x="157" y="79" text-anchor="middle" class="sublabel">调用 QueryComponent(&amp;CID_Foo, &amp;IID_IFoo)</text>
+
+  <rect x="345" y="42" width="275" height="54" rx="3" class="box-store"/>
+  <text x="482" y="62" text-anchor="middle" class="title">受信任证书注册表</text>
+  <text x="482" y="79" text-anchor="middle" class="sublabel">开发者公钥 / Eco OS 证书颁发机构</text>
+
+  <!-- 中间模块：接口总线 -->
+  <rect x="20" y="118" width="600" height="84" rx="4" class="box-gray"/>
+  <text x="320" y="138" text-anchor="middle" class="title">2. 接口总线（Eco.InterfaceBus1）——验证模块</text>
+  <text x="320" y="156" text-anchor="middle" class="label">• 校验组件二进制文件的 SHA-256 校验和</text>
+  <text x="320" y="172" text-anchor="middle" class="label">• 使用受信任公钥校验数字签名</text>
+  <text x="320" y="188" text-anchor="middle" class="sublabel">在将代码加载到内存并调用组件工厂（Alloc）之前执行</text>
+
+  <line x1="157" y1="96" x2="157" y2="118" class="arrow" marker-end="url(#arr)"/>
+  <line x1="482" y1="96" x2="482" y2="118" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- 下排：两种校验结果 -->
+  <!-- 左侧结果：成功 -->
+  <rect x="20" y="226" width="290" height="92" rx="3" class="box-dark"/>
+  <text x="165" y="248" text-anchor="middle" class="text-white">3A. 签名有效（受信任密钥）</text>
+  <text x="165" y="266" text-anchor="middle" class="sub-white">• 将模块（.dll / .so）加载到内存</text>
+  <text x="165" y="281" text-anchor="middle" class="sub-white">• 调用 IEcoComponentFactory::Alloc()</text>
+  <text x="165" y="296" text-anchor="middle" class="sub-white">• 向客户端返回 pVTbl 指针</text>
+
+  <!-- 右侧结果：拒绝 -->
+  <rect x="330" y="226" width="290" height="92" rx="3" class="box-white" style="stroke-width:2;"/>
+  <text x="475" y="248" text-anchor="middle" class="title">3B. 签名无效或缺失</text>
+  <text x="475" y="266" text-anchor="middle" class="sublabel">• 阻止将模块加载到内存</text>
+  <text x="475" y="281" text-anchor="middle" class="sublabel">• 将事件写入审计日志（Eco.Log1）</text>
+  <text x="475" y="296" text-anchor="middle" class="sublabel" style="font-weight:bold;">• 返回安全错误代码</text>
+
+  <line x1="165" y1="202" x2="165" y2="226" class="arrow" marker-end="url(#arr)"/>
+  <line x1="475" y1="202" x2="475" y2="226" class="arrow" marker-end="url(#arr)"/>
+</svg>

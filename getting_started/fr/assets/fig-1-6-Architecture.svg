@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="335" viewBox="0 0 640 335" width="640">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #333333; }
+      .box-white { fill: #ffffff; stroke: #111111; stroke-width: 1.4; }
+      .box-gray { fill: #e6e6e6; stroke: #111111; stroke-width: 1.5; }
+      .box-store { fill: #f2f2f2; stroke: #111111; stroke-width: 1.3; stroke-dasharray: 4,2; }
+      .box-dark { fill: #4d4d4d; stroke: #111111; stroke-width: 1.4; }
+      .text-white { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      .sub-white { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #eeeeee; }
+      .arrow { stroke: #111111; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Cadre de dessin A4 -->
+  <rect x="2" y="2" width="636" height="331" fill="#fafafa" stroke="#888888" stroke-width="1"/>
+
+  <text x="320" y="23" text-anchor="middle" class="title">Contrôle d’intégrité et de signature numérique au chargement d’un composant ACOM</text>
+
+  <!-- Ligne supérieure : client et magasin de clés de confiance -->
+  <rect x="20" y="42" width="275" height="54" rx="3" class="box-white"/>
+  <text x="157" y="62" text-anchor="middle" class="title">1. Application cliente</text>
+  <text x="157" y="79" text-anchor="middle" class="sublabel">Appel QueryComponent(&amp;CID_Foo, &amp;IID_IFoo)</text>
+
+  <rect x="345" y="42" width="275" height="54" rx="3" class="box-store"/>
+  <text x="482" y="62" text-anchor="middle" class="title">Registre des certificats de confiance</text>
+  <text x="482" y="79" text-anchor="middle" class="sublabel">Clés publiques des développeurs / AC Eco OS</text>
+
+  <!-- Bloc central : bus d’interfaces -->
+  <rect x="20" y="118" width="600" height="84" rx="4" class="box-gray"/>
+  <text x="320" y="138" text-anchor="middle" class="title">2. Bus d’interfaces (Eco.InterfaceBus1) — Module de vérification</text>
+  <text x="320" y="156" text-anchor="middle" class="label">• Vérification de l’empreinte SHA-256 du fichier binaire du composant</text>
+  <text x="320" y="172" text-anchor="middle" class="label">• Vérification de la signature numérique avec une clé publique de confiance</text>
+  <text x="320" y="188" text-anchor="middle" class="sublabel">Effectué AVANT le chargement du code en mémoire et l’appel de la fabrique du composant (Alloc)</text>
+
+  <line x1="157" y1="96" x2="157" y2="118" class="arrow" marker-end="url(#arr)"/>
+  <line x1="482" y1="96" x2="482" y2="118" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Ligne inférieure : deux résultats de vérification -->
+  <!-- Résultat de gauche : succès -->
+  <rect x="20" y="226" width="290" height="92" rx="3" class="box-dark"/>
+  <text x="165" y="248" text-anchor="middle" class="text-white">3A. Signature valide (clé de confiance)</text>
+  <text x="165" y="266" text-anchor="middle" class="sub-white">• Chargement du module (.dll / .so) en mémoire</text>
+  <text x="165" y="281" text-anchor="middle" class="sub-white">• Appel de IEcoComponentFactory::Alloc()</text>
+  <text x="165" y="296" text-anchor="middle" class="sub-white">• Retour du pointeur pVTbl au client</text>
+
+  <!-- Résultat de droite : refus -->
+  <rect x="330" y="226" width="290" height="92" rx="3" class="box-white" style="stroke-width:2;"/>
+  <text x="475" y="248" text-anchor="middle" class="title">3B. Signature invalide ou absente</text>
+  <text x="475" y="266" text-anchor="middle" class="sublabel">• Blocage du chargement du module en mémoire</text>
+  <text x="475" y="281" text-anchor="middle" class="sublabel">• Consigner l’événement dans le journal d’audit (Eco.Log1)</text>
+  <text x="475" y="296" text-anchor="middle" class="sublabel" style="font-weight:bold;">• Renvoyer un code d’erreur de sécurité</text>
+
+  <line x1="165" y1="202" x2="165" y2="226" class="arrow" marker-end="url(#arr)"/>
+  <line x1="475" y1="202" x2="475" y2="226" class="arrow" marker-end="url(#arr)"/>
+</svg>
