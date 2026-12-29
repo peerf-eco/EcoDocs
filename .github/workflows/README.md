@@ -11,7 +11,7 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 - UTF-8 encoding normalization and VitePress-compatible metadata
 - Automatic image extraction and folder handling
 - Retry logic for failed conversions
-- Multi-language support with automatic routing based on filename prefixes (RU, US/EN, FR, DE)
+- Multi-language support with automatic routing: `getting_started/` and `guides/` use the language directory (`en`, `ru`, `fr`, `de`, `cn`), while `components/` and `libraries/` use filename prefixes (RU, US/EN, FR, DE)
 
 ## Workflow Architecture
 
@@ -21,28 +21,71 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 - **`.github/workflows/create_metadata.py`**: Adds VitePress-compatible frontmatter
 - **`.github/workflows/update_state.py`**: Manages conversion state tracking
 - **`.github/workflows/generate_registry.py`**: Generates USPD document registry
+- **`.github/workflows/normalize_image_extensions.py`**: Repairs and validates image extensions against file content
 - **`.github/workflows/DocExport.oxt`**: LibreOffice extension for ODT→Markdown conversion
 
 ### Workflow Sequence
 1. **Load State**: Retrieves `.conversion-state.json` from target repository
 2. **Change Detection**: Identifies modified FODT files since last successful run
-3. **Language Detection**: Analyzes filename prefixes to determine target language directory
+3. **Language Detection**: Uses the path language segment for `getting_started/` and `guides/`, and filename prefixes for `components/` and `libraries/`
 4. **Conversion**: Processes files through direct FODT/ODT→Markdown pipeline
-5. **State Update**: Creates new state file with success/failure tracking
-6. **Deployment**: Copies markdown files to language-specific directories and updates state
-7. **Registry Generation**: Creates USPD_REGISTRY.md from all deployed markdown files
+5. **Image Extension Normalization**: Renames images whose extension does not match their content and updates Markdown references
+6. **State Update**: Creates new state file with success/failure tracking
+7. **Deployment**: Copies markdown files to language-specific directories and updates state
+8. **Registry Generation**: Creates USPD_REGISTRY.md from all deployed markdown files
+
+The conversion job always installs `.github/workflows/DocExport.oxt` from the
+checkout before converting, so the exporter used in CI matches the source tree
+even if the pre-built container image lags behind extension changes.
 
 ### Conversion Pipeline
 1. **Direct Processing**: LibreOffice DocExport extension handles both .fodt and .odt files directly
-2. **Language Detection**: Filename prefix analysis to determine target language directory
+2. **Language Detection**: Path-based for `getting_started/` and `guides/`; filename-prefix-based for `components/` and `libraries/`
 3. **ODT→Markdown**: DocExport extension using `ExportDir` macro
 4. **UTF-8 Encoding**: Python-based encoding normalization
 5. **Metadata Addition**: VitePress frontmatter injection with CID-based renaming
 6. **Image Handling**: Automatic extraction to `img_filename/` folders
+7. **Image Extension Normalization**: Verifies magic bytes/SVG content and repairs extensions before deployment
+
+### Image Extension Handling
+
+LibreOffice reports embedded drawings with their original MIME type (for
+example `image/svg+xml`). A file named after the graphic object
+(`Рисунок1.png`) can therefore contain SVG bytes. VitePress trusts the
+extension, serves the file as `image/png`, and the browser fails to render it
+(issue #6).
+
+Two layers keep the exported files consistent:
+
+1. **Exporter** (`DocExport.oxt`, `DocView.xba`): chooses the output extension
+   from `Graphic.MimeType`, falls back to the original file name, and replaces
+   incorrect existing extensions. SVG content is written as `.svg`.
+2. **Workflow guard** (`normalize_image_extensions.py`): scans
+   `converted_docs/` after conversion, renames any remaining mismatched image,
+   updates the generated Markdown references, and then validates the result. CI
+   fails before deployment if a mismatch cannot be repaired.
+
+The regression test in `tests/regression_image_export.sh` converts
+`components/87DCE41D006D4F4685F6401FB5E63D50` (the Eco.JSON1 source documents)
+and asserts that every extracted figure has a content-matching extension and
+that every Markdown reference resolves. It runs in the
+`.github/workflows/test-image-export.yml` workflow.
+
+To inspect or validate a converted tree locally:
+
+```bash
+# Repair mismatches in place
+python3 .github/workflows/normalize_image_extensions.py converted_docs/
+
+# Validate only (non-zero exit code on mismatch)
+python3 .github/workflows/normalize_image_extensions.py converted_docs/ --check
+```
 
 ### Language Detection Mechanism
 
-**Automatic Language Routing**: The workflow automatically detects the document language from filename prefixes and routes files to appropriate language subdirectories in the target repository.
+**Automatic Language Routing**: The workflow detects the document language differently depending on the source root:
+- `getting_started/*` and `guides/*` derive the language from the path segment after the root folder (for example `getting_started/ru/Introduction.fodt` → Russian, `getting_started/cn/Introduction.fodt` → Chinese).
+- `components/*` and `libraries/*` detect the language from filename prefixes.
 
 **Supported Language Prefixes**:
 - `RU` - Russian (Cyrillic) → `docs/ru/`
@@ -50,7 +93,7 @@ Automated workflow that converts FODT (Flat XML ODT) documentation files to Mark
 - `FR` - French → `docs/fr/`
 - `DE` - German → `docs/de/`
 
-**Detection Pattern**: The script uses regex matching on the base filename:
+**Detection Pattern**: For components/library files, the script uses regex matching on the base filename:
 ```bash
 # Examples of detected patterns:
 RU.ECO.Component.fodt  # Matches ^RU[._-] → ru
@@ -75,18 +118,19 @@ ECO.Component.fodt     # No prefix match → en (default)
    - Example: `libraries/auth/US.Library.fodt` → `docs/en/libraries/auth/US.Library.md`
 
 3. **Guides** (preserves structure):
-    - Source: `guides/**/*.fodt`
+    - Source: `guides/{lang}/**/*.fodt` (language from path segment)
     - Target: `docs/{language}/guides/{subfolder}/filename.md`
-    - Example: `guides/tutorials/FR.Guide.fodt` → `docs/fr/guides/tutorials/FR.Guide.md`
+    - Example: `guides/fr/Introduction.fodt` → `docs/fr/guides/Introduction.md`
 
  4. **Getting Started** (preserves structure):
-    - Source: `getting_started/**/*.fodt`
+    - Source: `getting_started/{lang}/**/*.fodt` (language from path segment)
     - Target: `docs/{language}/getting_started/{subfolder}/filename.md`
     - Example: `getting_started/en/Installation.fodt` → `docs/en/getting_started/Installation.md`
+    - Example: `getting_started/cn/Installation.fodt` → `docs/cn/getting_started/Installation.md`
 
 **Image Folder Routing**: Image folders (`img_filename/`) are placed in the same directory as their corresponding markdown file, following the same language routing.
 
-**Default Behavior**: Files without a recognized language prefix default to English (`en`) directory.
+**Default Behavior**: Files without a recognized language prefix (or without a language path segment for `getting_started/`/`guides/`) default to English (`en`).
 
 ### State Tracking
 - **State File**: `.conversion-state.json` in target repository root
@@ -97,14 +141,49 @@ ECO.Component.fodt     # No prefix match → en (default)
 ## Container Environment
 
 **Pre-built Container**: `ghcr.io/{repository}/ecodocs-libreoffice:latest`
-- Ubuntu 22.04 with LibreOffice pre-installed
-- DocExport.oxt extension (shared and user contexts)
-- Python 3 with required packages
+- Ubuntu 22.04 with the latest stable LibreOffice Writer from The Document Foundation
+  (currently 26.8.3, installed under `/opt/libreoffice26.8`)
+- DocExport.oxt extension installed in the shared UNO context (provides the
+  `ExportDir` macro used by `convert_docs_extension.sh`)
+- Python 3 with required packages, plus fonts for Word-compatible layout
 - Fast startup (~30 seconds vs ~5 minutes installation)
 
 **Container Build**: Manual trigger via `build-container.yml` workflow
+```bash
+gh workflow run build-container.yml
+```
 - Rebuilds when Dockerfile or DocExport.oxt changes
 - Uses GitHub Container Registry with layer caching
+- Pushes a single-platform, single-manifest image (`provenance: false`).
+  Older builds used Buildx provenance, which adds untagged child manifests to
+  the OCI index. If those children are deleted while the tagged index remains,
+  the tag points at a missing image (Docker error:
+  `content at .../manifests/sha256:... not found`). Do **not** delete untagged
+  versions of this GHCR package.
+- To upgrade LibreOffice, bump `LIBREOFFICE_VERSION` and `LIBREOFFICE_SERIES`
+  in `.github/workflows/Dockerfile`, then run the build workflow.
+- **Visibility**: the GHCR package is currently **private**, so pulls require
+  authentication (the workflow supplies `GITHUB_TOKEN`). GitHub no longer
+  exposes package-visibility changes through its REST API; to allow anonymous
+  pulls, change it in the package settings:
+  `https://github.com/orgs/peerf-eco/packages/container/ecodocs-libreoffice/settings`
+  → **Danger Zone** → **Change visibility** → **Public**.
+
+### Container Image Recovery (2026-12-10)
+
+- **Symptom**: `convert-and-sync` failed during *Initialize containers* with
+  `content at .../manifests/sha256:d542a34e... not found`.
+- **Cause**: `:latest` still pointed to an old OCI index
+  (`sha256:18895437...`), but the platform image and attestation child
+  manifests referenced by that index had been deleted. The index was dangling.
+- **Fix**: rebuilt the image with LibreOffice **26.8.3.1** (latest stable from
+  The Document Foundation) and the existing `DocExport.oxt`; pushed it as a
+  single image manifest with `provenance: false`; re-ran the failed workflow
+  successfully.
+- **Cleanup**: removed the broken version/tag
+  `ghcr.io/peerf-eco/ecodocs-libreoffice:bbd3e02b3c5bf509844a52dff01723c971c1d9ee`
+  (digest `sha256:18895437...`). The current tags are `latest` and
+  `lo-26.8.3`, both pointing to the same image manifest.
 
 ## Key Technical Insights
 
@@ -323,7 +402,7 @@ components/deep/nested/file.fodt → docs/{language}/components/file.md
 
 # Libraries, Guides & Getting Started: Preserve nested structure
 libraries/subfolder/file.fodt → docs/{language}/libraries/subfolder/file.md
-guides/deep/nested/file.fodt → docs/{language}/guides/deep/nested/file.md
+guides/en/deep/nested/file.fodt → docs/en/guides/deep/nested/file.md
 getting_started/en/Installation.fodt → docs/en/getting_started/Installation.md
 ```
 
@@ -336,37 +415,46 @@ getting_started/en/Installation.fodt → docs/en/getting_started/Installation.md
 **Pattern Matching Fix**: Changed from `components/*/*.fodt` (exactly one level) to `components/**/*.fodt` (zero or multiple levels) to allow files directly in root directories.
 
 ### Multi-Language Support (Current Session)
-**Enhancement**: Added automatic language detection and routing based on filename prefixes
+**Enhancement**: Added automatic language detection and routing based on filename prefixes (`components/`, `libraries/`) and directory paths (`guides/`, `getting_started/`)
 
 **Language Detection Logic**:
-Files are automatically routed to language-specific subdirectories based on their filename prefix:
-- **RU prefix** (e.g., `RU.ECO.Component.fodt`) → `docs/ru/{section}/`
-- **US or EN prefix** (e.g., `US.ECO.Component.fodt`, `EN.ECO.Component.fodt`) → `docs/en/{section}/`
-- **FR prefix** (e.g., `FR.ECO.Component.fodt`) → `docs/fr/{section}/`
-- **DE prefix** (e.g., `DE.ECO.Component.fodt`) → `docs/de/{section}/`
-- **No prefix or unknown prefix** → defaults to `docs/en/{section}/`
+- **Components and Libraries**: Language is detected from the filename prefix:
+  - **RU prefix** (e.g., `RU.ECO.Component.fodt`) → `docs/ru/{section}/`
+  - **US or EN prefix** (e.g., `US.ECO.Component.fodt`, `EN.ECO.Component.fodt`) → `docs/en/{section}/`
+  - **FR prefix** (e.g., `FR.ECO.Component.fodt`) → `docs/fr/{section}/`
+  - **DE prefix** (e.g., `DE.ECO.Component.fodt`) → `docs/de/{section}/`
+  - **No prefix or unknown prefix** → defaults to `docs/en/{section}/`
+- **Guides and Getting Started**: Language is taken from the first path segment after the root directory:
+  - `guides/{lang}/...` → `docs/{lang}/guides/...`
+  - `getting_started/{lang}/...` → `docs/{lang}/getting_started/...`
+  - Supported language directories: `en`, `ru`, `fr`, `de`, `cn`
 
 **Target Directory Structure**:
 ```bash
-# Components (flattened)
+# Components (flattened, filename prefix detection)
 RU.ECO.Component.fodt → docs/ru/components/RU.ECO.Component.md
 US.ECO.Component.fodt → docs/en/components/US.ECO.Component.md
 FR.ECO.Component.fodt → docs/fr/components/FR.ECO.Component.md
 
-# Libraries (preserves structure)
-RU.Library.fodt in libraries/subfolder/ → docs/ru/libraries/subfolder/RU.Library.md
-US.Library.fodt in libraries/subfolder/ → docs/en/libraries/subfolder/US.Library.md
+# Libraries (preserves structure, filename prefix detection)
+libraries/subfolder/RU.Library.fodt → docs/ru/libraries/subfolder/RU.Library.md
+libraries/subfolder/US.Library.fodt → docs/en/libraries/subfolder/US.Library.md
 
-# Guides (preserves structure)
-RU.Guide.fodt in guides/subfolder/ → docs/ru/guides/subfolder/RU.Guide.md
-EN.Guide.fodt in guides/subfolder/ → docs/en/guides/subfolder/EN.Guide.md
+# Guides (preserves structure, path-based language detection)
+guides/en/Introduction.fodt → docs/en/guides/Introduction.md
+guides/ru/Introduction.fodt → docs/ru/guides/Introduction.md
+
+# Getting Started (preserves structure, path-based language detection)
+getting_started/en/Installation.fodt → docs/en/getting_started/Installation.md
+getting_started/cn/Installation.fodt → docs/cn/getting_started/Installation.md
 ```
 
 **Implementation Details**:
-- **Prefix Detection**: Uses regex pattern matching on filename (e.g., `^RU[._-]`, `^(US|EN)[._-]`)
-- **Automatic Directory Creation**: Creates language-specific directories (`docs/{lang}/components/`, etc.)
+- **Prefix Detection**: Uses regex pattern matching on filename (e.g., `^RU[._-]`, `^(US|EN)[._-]`) for `components/` and `libraries/`
+- **Path Detection**: Uses the first directory segment under `guides/` and `getting_started/` as the language code
+- **Automatic Directory Creation**: Creates language-specific directories (`docs/{lang}/components/`, etc.) for `en`, `ru`, `fr`, `de`, and `cn`
 - **Image Folder Handling**: Image folders follow the same language routing as their parent markdown files
-- **Deployment**: Copies all language directories while preserving structure (`docs/*/components/`, `docs/*/libraries/`, `docs/*/guides/`)
+- **Deployment**: Copies all language directories while preserving structure (`docs/*/components/`, `docs/*/libraries/`, `docs/*/guides/`, `docs/*/getting_started/`)
 
 ### VitePress Frontmatter Integration (Current Session)
 **Enhancement**: Inlined metadata processing with CID-based file renaming
@@ -490,8 +578,8 @@ US.ECO.00007-01 : Eco.Stack1 : 18129B1DCF9248D9A7787F9206E2D6DC : implements in 
 - **Git Change Detection**: Ensure sufficient fetch depth and proper glob pattern handling
 - **Directory Structure Issues**: Verify source directory patterns match expected nesting levels
 - **File Path Conflicts**: Check for filename collisions when flattening components structure
-- **Language Detection Issues**: Verify filename follows prefix pattern (e.g., `RU.`, `US.`, `EN.`, `FR.`, `DE.`)
-- **Wrong Language Directory**: Check that filename prefix uses supported language codes and proper separators (`.`, `_`, or `-`)
+- **Language Detection Issues**: For `components/` and `libraries/`, verify filename follows the prefix pattern (e.g., `RU.`, `US.`, `EN.`, `FR.`, `DE.`); for `guides/` and `getting_started/`, verify the first path segment is a supported language directory (`en`, `ru`, `fr`, `de`, `cn`)
+- **Wrong Language Directory**: Check that filename prefixes use supported language codes and proper separators (`.`, `_`, or `-`) for `components/`/`libraries/`, or that the language directory exists under `guides/`/`getting_started/`
 - **Registry Shows N/A Values**: Verify frontmatter exists in target repository markdown files and fields match expected names
 - **Registry Not Updated**: Check that target repository was cloned before registry generation step
 
